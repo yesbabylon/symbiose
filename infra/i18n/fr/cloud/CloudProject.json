@@ -23,6 +23,16 @@
             "description": "Code technique du fournisseur cloud qui héberge le projet.",
             "help": "Cette valeur est déduite du fournisseur cloud sélectionné."
         },
+        "cloud_provider_credential_type_id": {
+            "label": "Type d’identifiants du fournisseur cloud",
+            "description": "Type d’identifiants requis par le fournisseur cloud sélectionné.",
+            "help": "Cette valeur est déduite du fournisseur cloud sélectionné."
+        },
+        "cloud_project_credential_id": {
+            "label": "Identifiants du projet cloud",
+            "description": "Identifiants utilisés pour accéder à ce projet cloud.",
+            "help": "Sélectionnez des identifiants correspondant au type requis par le fournisseur cloud."
+        },
         "servers_ids": {
             "label": "Serveurs",
             "description": "Serveurs hébergés dans le projet cloud.",

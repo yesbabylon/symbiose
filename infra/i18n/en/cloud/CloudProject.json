@@ -23,6 +23,16 @@
             "description": "Technical code of the cloud provider hosting the project.",
             "help": "This value is derived from the selected cloud provider."
         },
+        "cloud_provider_credential_type_id": {
+            "label": "Cloud provider credential type",
+            "description": "Credential type required by the selected cloud provider.",
+            "help": "This value is derived from the selected cloud provider."
+        },
+        "cloud_project_credential_id": {
+            "label": "Cloud project credentials",
+            "description": "Credentials used to access this cloud project.",
+            "help": "Select credentials matching the type required by the cloud provider."
+        },
         "servers_ids": {
             "label": "Servers",
             "description": "Servers hosted in the cloud project.",

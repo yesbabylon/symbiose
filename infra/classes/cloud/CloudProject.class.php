@@ -33,7 +33,8 @@ class CloudProject extends Model {
                 'type'              => 'many2one',
                 'foreign_object'    => 'infra\cloud\CloudProvider',
                 'description'       => 'Cloud provider operating the region.',
-                'required'          => true
+                'required'          => true,
+                'dependents'        => ['cloud_provider_code', 'cloud_provider_credential_type_id']
             ],
 
             'cloud_provider_code' => [
@@ -58,11 +59,22 @@ class CloudProject extends Model {
                 'description'       => 'JSON object with credentials for cloud provider APIs.'
             ],
 
-            'cloud_provider_credential_id' => [
+            'cloud_provider_credential_type_id' => [
+                'type'              => 'computed',
+                'result_type'       => 'many2one',
+                'relation'          => ['cloud_provider_id' => 'credential_type_id'],
+                'foreign_object'    => 'core\security\CredentialType',
+                'description'       => 'Cloud provider API credentials.',
+                'store'             => true,
+                'readonly'          => true
+            ],
+
+            'cloud_project_credential_id' => [
                 'type'              => 'many2one',
                 'foreign_object'    => 'core\security\Credential',
                 'description'       => 'Cloud provider API credentials.',
-                'required'          => true
+                'required'          => true,
+                'domain'            => ["credential_type_id", "=", "object.cloud_provider_credential_type_id"]
             ],
 
             'provider_catalog' => [
@@ -94,12 +106,17 @@ class CloudProject extends Model {
     public static function onchange($event, $values): array {
         $result = parent::onchange($event, $values);
 
-        if(isset($event['cloud_provider_id'])) {
+        if(array_key_exists('cloud_provider_id', $event)) {
             $cloud_provider = CloudProvider::id($event['cloud_provider_id'])
-                ->read(['code'])
+                ->read([
+                    'code',
+                    'credential_type_id' => ['name']
+                ])
                 ->first();
 
-            if($cloud_provider && $cloud_provider['code'] === 'ovh') {
+            $result['cloud_provider_credential_type_id'] = $cloud_provider['credential_type_id'] ?? null;
+
+            if(($cloud_provider['code'] ?? null) === 'ovh') {
                 $result['api_credentials'] = json_encode([
                     'application_key'    => '',
                     'application_secret' => '',

@@ -61,6 +61,11 @@
                                                 "type": "field",
                                                 "value": "cloud_provider_code",
                                                 "visible": false
+                                            },
+                                            {
+                                                "type": "field",
+                                                "value": "cloud_provider_credential_type_id",
+                                                "visible": false
                                             }
                                         ]
                                     }
@@ -134,8 +139,9 @@
                                             },
                                             {
                                                 "type": "field",
-                                                "value": "cloud_provider_credential_id",
+                                                "value": "cloud_project_credential_id",
                                                 "width": "100%"
+
                                             },
                                             {
                                                 "type": "field",
