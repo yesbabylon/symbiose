@@ -116,13 +116,6 @@ class CloudProject extends Model {
 
             $result['cloud_provider_credential_type_id'] = $cloud_provider['credential_type_id'] ?? null;
 
-            if(($cloud_provider['code'] ?? null) === 'ovh') {
-                $result['api_credentials'] = json_encode([
-                    'application_key'    => '',
-                    'application_secret' => '',
-                    'consumer_key'       => ''
-                ], JSON_PRETTY_PRINT);
-            }
         }
 
         return $result;
