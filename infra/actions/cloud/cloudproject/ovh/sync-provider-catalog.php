@@ -176,6 +176,7 @@ $configured_deployment_zones = DeploymentZone::search([
         ['cloud_provider_id', '=', $cloud_project['cloud_provider_id']]
     ])
     ->read([
+        'code',
         'type',
         'region_id' => ['code']
     ]);
