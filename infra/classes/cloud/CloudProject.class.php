@@ -73,12 +73,11 @@ class CloudProject extends Model {
 
             'cloud_project_credential_id' => [
                 'type'              => 'many2one',
-                // 'foreign_object'    => 'infra\cloud\CloudProjectCredential',
-                'foreign_object'    => 'core\security\Credential',
+                'foreign_object'    => 'infra\cloud\CloudProjectCredential',
                 'description'       => 'Cloud provider credentials.',
                 'domain'            => [
                     ['credential_type_id', '=', 'object.cloud_provider_credential_type_id'],
-//                    ['cloud_project_id', '=', 'object.id']
+                    ['cloud_project_id', '=', 'object.id']
                 ],
                 'onupdate'          => 'onupdateCloudProjectCredentialId'
             ],
