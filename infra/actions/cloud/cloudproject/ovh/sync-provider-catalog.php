@@ -149,8 +149,8 @@ $api_credentials = is_array($cloud_project['api_credentials'])
     : json_decode($cloud_project['api_credentials'], true);
 */
 
-$cloudProviderCredentials = Credential::id($cloud_project['cloud_provider_credential_id'])->read(['secret'])->first();
-$api_credentials = json_decode($cloudProviderCredentials['secret'], true);
+$cloudProjectCredentials = Credential::id($cloud_project['cloud_project_credential_id'])->read(['secret'])->first();
+$api_credentials = json_decode($cloudProjectCredentials['secret'], true);
 
 if(
     !is_array($api_credentials)

@@ -56,6 +56,7 @@ class CloudProject extends Model {
                 'type'              => 'string',
                 'usage'             => 'text/json',
                 'default'           => '{}',
+                'deprecated'        => true,
                 'description'       => 'JSON object with credentials for cloud provider APIs.'
             ],
 
@@ -73,7 +74,6 @@ class CloudProject extends Model {
                 'type'              => 'many2one',
                 'foreign_object'    => 'core\security\Credential',
                 'description'       => 'Cloud provider API credentials.',
-                'required'          => true,
                 'domain'            => ["credential_type_id", "=", "object.cloud_provider_credential_type_id"]
             ],
 

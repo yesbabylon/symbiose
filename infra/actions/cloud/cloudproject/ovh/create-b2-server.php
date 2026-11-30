@@ -232,8 +232,6 @@ $cloudProject = CloudProject::id($params['id'])
     ->read([
         'extref_project_id',
         'api_credentials',
-        'api_access_token',
-        'api_access_token_expiry',
         'provider_catalog',
         'cloud_provider_id' => ['code']
     ])
