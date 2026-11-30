@@ -4,7 +4,6 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2026
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
-
 use core\security\Credential;
 use equal\http\HttpRequest;
 use infra\cloud\CloudProject;
@@ -61,10 +60,10 @@ $getOvhTimestamp = function(): int {
     return (int) $body;
 };
 
-$signOvhRequest = function(array $api_credentials, string $method, string $url, int $timestamp): string {
-    $fingerprint = $api_credentials['application_secret']
+$signOvhRequest = function(array $project_credentials, string $method, string $url, int $timestamp): string {
+    $fingerprint = $project_credentials['application_secret']
         . '+'
-        . $api_credentials['consumer_key']
+        . $project_credentials['consumer_key']
         . '+'
         . strtoupper($method)
         . '+'
@@ -75,7 +74,7 @@ $signOvhRequest = function(array $api_credentials, string $method, string $url, 
     return '$1$' . sha1($fingerprint);
 };
 
-$getOvhCollection = function(array $api_credentials, string $path, array $query = []) use($getOvhTimestamp, $signOvhRequest): array {
+$getOvhCollection = function(array $project_credentials, string $path, array $query = []) use($getOvhTimestamp, $signOvhRequest): array {
     $method = 'GET';
     $base_url = 'https://eu.api.ovh.com/1.0' . $path;
     $query_string = http_build_query($query);
@@ -83,12 +82,12 @@ $getOvhCollection = function(array $api_credentials, string $path, array $query 
     // trailing question mark when the body is empty. Sign that effective URL.
     $url = $base_url . '?' . $query_string;
     $timestamp = $getOvhTimestamp();
-    $signature = $signOvhRequest($api_credentials, $method, $url, $timestamp);
+    $signature = $signOvhRequest($project_credentials, $method, $url, $timestamp);
 
     $request = (new HttpRequest("$method $base_url"))
         ->header('Accept', 'application/json')
-        ->header('X-Ovh-Application', $api_credentials['application_key'])
-        ->header('X-Ovh-Consumer', $api_credentials['consumer_key'])
+        ->header('X-Ovh-Application', $project_credentials['application_key'])
+        ->header('X-Ovh-Consumer', $project_credentials['consumer_key'])
         ->header('X-Ovh-Timestamp', (string) $timestamp)
         ->header('X-Ovh-Signature', $signature)
         ->body($query);
@@ -140,32 +139,26 @@ if(empty($cloud_project['extref_project_id'])) {
     throw new Exception('missing_extref_project_id', EQ_ERROR_INVALID_PARAM);
 }
 
-if(empty($cloud_project['api_credentials'])) {
-    throw new Exception('missing_api_credentials', EQ_ERROR_INVALID_PARAM);
+if(empty($cloud_project['cloud_project_credential_id'])) {
+    throw new Exception('missing_project_credentials', EQ_ERROR_INVALID_PARAM);
 }
 
-/*
-$api_credentials = is_array($cloud_project['api_credentials'])
-    ? $cloud_project['api_credentials']
-    : json_decode($cloud_project['api_credentials'], true);
-*/
-
 $cloudProjectCredentials = Credential::id($cloud_project['cloud_project_credential_id'])->read(['secret'])->first();
-$api_credentials = json_decode($cloudProjectCredentials['secret'], true);
+$project_credentials = json_decode($cloudProjectCredentials['secret'], true);
 
 if(
-    !is_array($api_credentials)
-    || empty($api_credentials['application_key'])
-    || empty($api_credentials['application_secret'])
-    || empty($api_credentials['consumer_key'])
+    !is_array($project_credentials)
+    || empty($project_credentials['application_key'])
+    || empty($project_credentials['application_secret'])
+    || empty($project_credentials['consumer_key'])
 ) {
-    throw new Exception('invalid_api_credentials', EQ_ERROR_INVALID_PARAM);
+    throw new Exception('invalid_project_credentials', EQ_ERROR_INVALID_PARAM);
 }
 
 $project_id = rawurlencode($cloud_project['extref_project_id']);
 $base_path = "/cloud/project/$project_id";
 
-$ovh_region_codes = $getOvhCollection($api_credentials, "$base_path/region");
+$ovh_region_codes = $getOvhCollection($project_credentials, "$base_path/region");
 $ovh_region_codes = array_fill_keys(
     array_filter($ovh_region_codes, fn($code) => is_string($code) && $code !== ''),
     true
@@ -195,9 +188,9 @@ if(empty($configured_region_codes)) {
     throw new Exception('missing_provider_catalog_regions', EQ_ERROR_INVALID_PARAM);
 }
 
-$flavors = $getOvhCollection($api_credentials, "$base_path/flavor");
-$images = $getOvhCollection($api_credentials, "$base_path/image", ['osType' => 'linux']);
-$ssh_keys = $getOvhCollection($api_credentials, "$base_path/sshkey");
+$flavors = $getOvhCollection($project_credentials, "$base_path/flavor");
+$images = $getOvhCollection($project_credentials, "$base_path/image", ['osType' => 'linux']);
+$ssh_keys = $getOvhCollection($project_credentials, "$base_path/sshkey");
 
 $catalog = [
     'provider'  => 'ovh',
@@ -207,7 +200,7 @@ $catalog = [
 
 foreach(array_keys($configured_region_codes) as $region_code) {
     $region_info = $getOvhCollection(
-        $api_credentials,
+        $project_credentials,
         "$base_path/region/".rawurlencode($region_code)
     );
 
@@ -246,7 +239,7 @@ foreach(array_keys($configured_region_codes) as $region_code) {
     ];
 
     $regional_networks = $getOvhCollection(
-        $api_credentials,
+        $project_credentials,
         "$base_path/region/".rawurlencode($region_code).'/network'
     );
     foreach($regional_networks as $network) {
