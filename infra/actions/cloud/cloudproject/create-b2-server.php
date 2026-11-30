@@ -89,6 +89,7 @@ if(!$cloudProject) {
 
 $controllers = [
     'ovh' => 'infra_cloud_cloudproject_ovh_create-b2-server'
+    // #todo - update list for supporting additional providers
 ];
 
 if(!isset($controllers[$cloudProject['cloud_provider_code']])) {

@@ -7,6 +7,7 @@
 
 namespace infra\cloud;
 
+use core\security\Credential;
 use equal\orm\Model;
 
 class CloudProject extends Model {
@@ -74,7 +75,8 @@ class CloudProject extends Model {
                 'type'              => 'many2one',
                 'foreign_object'    => 'core\security\Credential',
                 'description'       => 'Cloud provider API credentials.',
-                'domain'            => ["credential_type_id", "=", "object.cloud_provider_credential_type_id"]
+                'domain'            => ["credential_type_id", "=", "object.cloud_provider_credential_type_id"],
+                'onupdate'          => 'onupdateCloudProjectCredentialId'
             ],
 
             'provider_catalog' => [
@@ -103,6 +105,25 @@ class CloudProject extends Model {
         ];
     }
 
+    public static function getActions(): array {
+        return array_merge(parent::getActions(), [
+            'sync_cloud_project_credential_name' => [
+                'description'       => 'Synchronize the cloud project credential name.',
+                'policies'          => ['cloud_project_credential_name_syncable'],
+                'function'          => 'doSyncCloudProjectCredentialName'
+            ]
+        ]);
+    }
+
+    public static function getPolicies(): array {
+        return array_merge(parent::getPolicies(), [
+            'cloud_project_credential_name_syncable' => [
+                'description'       => 'Ensure all parts required for the cloud project credential name are available.',
+                'function'          => 'policyCloudProjectCredentialNameSyncable'
+            ]
+        ]);
+    }
+
     public static function onchange($event, $values): array {
         $result = parent::onchange($event, $values);
 
@@ -119,6 +140,59 @@ class CloudProject extends Model {
         }
 
         return $result;
+    }
+
+    protected static function onupdateCloudProjectCredentialId($self): void {
+        $self->do('sync_cloud_project_credential_name');
+    }
+
+    protected static function policyCloudProjectCredentialNameSyncable($self): array {
+        $result = [];
+        $self->read([
+            'name',
+            'cloud_provider_code',
+            'cloud_provider_credential_type_id' => ['code'],
+            'cloud_project_credential_id'
+        ]);
+
+        foreach($self as $id => $project) {
+            if(!$project['cloud_project_credential_id']) {
+                continue;
+            }
+
+            if(
+                !$project['name']
+                || !$project['cloud_provider_code']
+                || !($project['cloud_provider_credential_type_id']['code'] ?? null)
+            ) {
+                $result[$id]['incomplete_credential_name'] = 'The cloud project credential name cannot be generated.';
+            }
+        }
+
+        return $result;
+    }
+
+    protected static function doSyncCloudProjectCredentialName($self): void {
+        $self->read([
+            'name',
+            'cloud_provider_code',
+            'cloud_provider_credential_type_id' => ['code'],
+            'cloud_project_credential_id'
+        ]);
+
+        foreach($self as $project) {
+            if(!$project['cloud_project_credential_id']) {
+                continue;
+            }
+
+            Credential::id($project['cloud_project_credential_id'])->update([
+                'name' => implode(' - ', [
+                    $project['name'],
+                    $project['cloud_provider_code'],
+                    $project['cloud_provider_credential_type_id']['code']
+                ])
+            ]);
+        }
     }
 
     protected static function calcAvailableRegions($self): array {
