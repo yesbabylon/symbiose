@@ -41,7 +41,7 @@ class Holiday extends \equal\orm\Model {
         ];
     }
 
-    public static function onupdateDate($orm, $oids, $values, $lang) {
+    protected static function onupdateDate($orm, $oids, $values, $lang) {
         $orm->update(self::getType(), $oids, ['year' => null], $lang);
     }
 
