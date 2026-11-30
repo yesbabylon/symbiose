@@ -6,8 +6,8 @@
 */
 
 [$params, $providers] = eQual::announce([
-    'description'       => "Processes the alert triggers to generate the alerts when checks fail.",
-    'params'            => [
+    'description'   => "Processes the alert triggers to generate the alerts when checks fail.",
+    'params'        => [
         'id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\server\AlertTrigger',
@@ -21,12 +21,12 @@
             'default'           => []
         ]
     ],
-    'response'          => [
-        'content-type'      => 'application/json',
-        'charset'           => 'utf-8',
-        'accept-origin'     => '*'
+    'response'      => [
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
+        'accept-origin' => '*'
     ],
-    'providers'         => ['context', 'self', 'dispatch']
+    'providers'     => ['context', 'self', 'dispatch']
 ]);
 
 /**

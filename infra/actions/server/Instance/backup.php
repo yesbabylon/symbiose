@@ -21,8 +21,8 @@ use infra\Access;
             'type'              => 'one2many',
             'foreign_object'    => 'infra\server\Instance',
             'description'       => 'Identifiers of the instances to back up.',
-            'default'           => [],
-            'visible'           => false
+            'visible'           => false,
+            'default'           => []
         ],
         'encrypt' => [
             'type'              => 'boolean',
@@ -32,12 +32,12 @@ use infra\Access;
         'send_to_backup_host' => [
             'type'              => 'boolean',
             'description'       => 'Send the created backup to the configured backup host.',
-            'default'           => true,
-            'required'          => true
+            'required'          => true,
+            'default'           => true
         ]
     ],
     'access'        => [
-        'visibility' => 'protected'
+        'visibility'    => 'protected'
     ],
     'response'      => [
         'content-type'  => 'application/json',

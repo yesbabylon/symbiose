@@ -1,31 +1,30 @@
 <?php
 use Dompdf\Dompdf;
 use Dompdf\Options as DompdfOptions;
-use learn\UserAccess;
 use learn\Module;
+use learn\UserAccess;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Returns a fully loaded JSON formatted single module.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Module identifier (id field).',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Module identifier (id field).',
             'required'      => true
         ],
-        'mode' =>  [
-            'description'   => 'Rendering mode (pdf or html).',
+        'mode' => [
             'type'          => 'string',
+            'description'   => 'Rendering mode (pdf or html).',
             'default'       => 'pdf'
         ],
-        'lang' =>  [
-            'description'   => 'Language requested for multilang values.',
+        'lang' => [
             'type'          => 'string',
+            'description'   => 'Language requested for multilang values.',
             'default'       => constant('DEFAULT_LANG')
         ]
     ],
     'response'      => [
-        'accept-origin' => '*',
-        // 'cacheable'     => true
+        'accept-origin' => '*'
     ],
     'providers'     => ['context', 'orm', 'auth']
 ]);
@@ -135,19 +134,21 @@ $output = $dompdf->output();
 
 
 if($params['mode'] == 'pdf') {
-    $context->httpResponse()
-    ->header('Content-Type', 'application/pdf')
-    // ->header('Content-Disposition', 'attachment; filename="document.pdf"')
-    ->header('Content-Disposition', 'inline; filename="document.pdf"')
-    ->body($output)
-    ->send();
+    $context
+        ->httpResponse()
+        ->header('Content-Type', 'application/pdf')
+        // ->header('Content-Disposition', 'attachment; filename="document.pdf"')
+        ->header('Content-Disposition', 'inline; filename="document.pdf"')
+        ->body($output)
+        ->send();
 
 }
 else {
-    $context->httpResponse()
-    ->header('Content-Type', 'text/html')
-    ->body($html)
-    ->send();
+    $context
+        ->httpResponse()
+        ->header('Content-Type', 'text/html')
+        ->body($html)
+        ->send();
 }
 
 

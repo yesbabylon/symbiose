@@ -7,28 +7,24 @@
 
 use equal\orm\Domain;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Receivables Queues: returns a collection of Reports according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
+        'entity' => [
             'type'              => 'string',
             'description'       => 'Full name (including namespace) of the class to return.',
             'default'           => 'sale\receivable\ReceivablesQueue'
         ],
-
         'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
             'description'       => 'Customer of the subscription.'
         ],
-
         'has_pending_receivables' => [
             'type'              => 'boolean',
             'description'       => 'Has open receivables waiting to be allocated.'
         ]
-
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -38,8 +34,10 @@ list($params, $providers) = eQual::announce([
     'providers'     => [ 'context' ]
 ]);
 
-/** @var \equal\php\Context $context */
-list('context' => $context) = $providers;
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $domain = [];
 
@@ -65,6 +63,7 @@ if(isset($params['has_pending_receivables']) && $params['has_pending_receivables
     );
 }
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

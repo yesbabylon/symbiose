@@ -7,16 +7,16 @@
 
 use infra\service\Subscription;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Verify the columns expiration of the subscription.',
-    'params'      => [
-        'id' =>  [
-            'description' => 'ID of the subscription.',
-            'type'        => 'integer',
-            'required'    => true
+[$params, $providers] = eQual::announce([
+    'description'   => 'Verify the columns expiration of the subscription.',
+    'params'        => [
+        'id' => [
+            'type'          => 'integer',
+            'description'   => 'ID of the subscription.',
+            'required'      => true
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
@@ -25,10 +25,10 @@ list($params, $providers) = eQual::announce([
 ]);
 
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\dispatch\Dispatcher          $dispatch
+ * @var \equal\php\Context          $context
+ * @var \equal\dispatch\Dispatcher  $dispatch
  */
-list($context, $dispatch) = [ $providers['context'], $providers['dispatch']];
+['context' => $context, 'dispatch' => $dispatch] = $providers;
 
 $subscription = Subscription::id($params['id'])
     ->read([
@@ -45,7 +45,7 @@ if ($subscription){
     if($subscription['is_expired'] || $subscription['has_upcoming_expiry']) {
         $result = $subscription['id'];
         $dispatch->dispatch('infra.subscription.check.expiration', 'infra\service\Subscription', $subscription['id'], 'important', 'infra_service_check-expiration', ['id' => $params['id']], [], null, null);
-        $httpResponse->status(qn_error_http(QN_ERROR_NOT_ALLOWED));
+        $httpResponse->status(qn_error_http(EQ_ERROR_NOT_ALLOWED));
     }
     else {
         $dispatch->cancel('infra.subscription.check.expiration', 'infra\service\Subscription', $subscription['id']);
@@ -55,4 +55,3 @@ if ($subscription){
 
 $httpResponse->body($result)
              ->send();
-

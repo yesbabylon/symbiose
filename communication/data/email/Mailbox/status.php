@@ -8,21 +8,21 @@
 use communication\email\Mailbox;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Return an object with the status of the given mailbox.',
-    'params'      => [
+    'description'   => 'Return an object with the status of the given mailbox.',
+    'params'        => [
         'id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'communication\email\Mailbox',
-            'description'    => 'Identifier of the mailbox.',
-            'required'       => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\email\Mailbox',
+            'description'       => 'Identifier of the mailbox.',
+            'required'          => true
         ]
     ],
-    'response' => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
 /**
@@ -43,6 +43,7 @@ if(!$mailbox) {
     throw new Exception('unknown_mailbox', EQ_ERROR_INVALID_PARAM);
 }
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body($mailbox)
     ->send();

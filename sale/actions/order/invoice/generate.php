@@ -5,38 +5,41 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
+use core\setting\Setting;
 use sale\accounting\invoice\SaleInvoice;
 use sale\accounting\invoice\SaleInvoiceLine;
 use sale\accounting\invoice\SaleInvoiceLineGroup;
+use sale\catalog\Product;
 use sale\order\Order;
 use sale\pay\Funding;
-use sale\catalog\Product;
-use core\setting\Setting;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Generate a proforma balance invoice for a given order.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the order for which the invoice has to be generated.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the order for which the invoice has to be generated.',
             'min'           => 1,
             'required'      => true
-        ],
+        ]
     ],
-    'access' => [
-        'visibility'        => 'protected',
-        'groups'            => ['order.default.user']
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['order.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm',]
+    'providers'     => ['context']
 ]);
 
 
-list($context, $orm) = [$providers['context'], $providers['orm']];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 
 $invoice = SaleInvoice::search([['order_id', '=', $params['id']],
@@ -48,7 +51,7 @@ $invoice = SaleInvoice::search([['order_id', '=', $params['id']],
 
 
 if($invoice) {
-    throw new Exception("invoice_already_exists", QN_ERROR_NOT_ALLOWED);
+    throw new Exception("invoice_already_exists", EQ_ERROR_NOT_ALLOWED);
 }
 
 $order = Order::id($params['id'])
@@ -88,15 +91,15 @@ $order = Order::id($params['id'])
     ->first(true);
 
 if(!$order) {
-    throw new Exception("unknown_order", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_order", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if(!in_array($order['status'], ['confirmed', 'checkedout'])) {
-    throw new Exception("incompatible_status", QN_ERROR_INVALID_PARAM);
+    throw new Exception("incompatible_status", EQ_ERROR_INVALID_PARAM);
 }
 
 if(count($order['order_lines_ids']) <= 0) {
-    throw new Exception("empty_order", QN_ERROR_INVALID_PARAM);
+    throw new Exception("empty_order", EQ_ERROR_INVALID_PARAM);
 }
 
 $proforma = SaleInvoice::search([['order_id', '=', $order['id']],
@@ -157,12 +160,12 @@ if($fundings) {
 
     $downpayment_sku = Setting::get_value('sale', 'accounting', 'downpayment_sku');
     if (!$downpayment_sku) {
-        throw new Exception("missing_setting_downpayment", QN_ERROR_UNKNOWN_OBJECT);
+        throw new Exception("missing_setting_downpayment", EQ_ERROR_UNKNOWN_OBJECT);
     }
 
     $downpayment_product = Product::search(['sku', '=', $downpayment_sku])->read(['id','name'])->first(true);
     if (empty($downpayment_product)) {
-        throw new Exception("unknown_product", QN_ERROR_UNKNOWN_OBJECT);
+        throw new Exception("unknown_product", EQ_ERROR_UNKNOWN_OBJECT);
     }
 
     $i_lines_ids = [];
@@ -214,6 +217,7 @@ if($fundings) {
     ]);
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

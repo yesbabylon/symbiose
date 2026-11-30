@@ -1,43 +1,47 @@
 <?php
 
-use learn\UserStatus;
-use learn\UserAccess;
-use learn\Module;
 use learn\Chapter;
+use learn\Module;
+use learn\UserAccess;
+use learn\UserStatus;
 
 // AlexisVS: Todo: Test this code
 
-[$params, $providers] = announce([
-	'description' => "Handle action from user when performing a click to see next page of a given module.",
-	'params'      => [
-		'module_id'     => [
-			'description' => 'Module unique identifier (id field).',
-			'type'        => 'integer',
-			'required'    => true
-		],
-		'chapter_index' => [
-			'description' => 'Chapter index within the module (0 to n).',
-			'type'        => 'integer',
-			'required'    => true
-		],
-		'page_index'    => [
-			'description' => 'Page index within the chapter (0 to m).',
-			'type'        => 'integer',
-			'required'    => true
-		]
-	],
-	'access'      => [
-		'visibility' => 'public'
-	],
-	'response'    => [
-		'content-type'  => 'application/json',
-		'charset'       => 'utf-8',
-		'accept-origin' => '*'
-	],
-	'providers'   => ['context', 'orm', 'auth']
+[$params, $providers] = eQual::announce([
+    'description'   => "Handle action from user when performing a click to see next page of a given module.",
+    'params'        => [
+        'module_id' => [
+            'type'          => 'integer',
+            'description'   => 'Module unique identifier (id field).',
+            'required'      => true
+        ],
+        'chapter_index' => [
+            'type'          => 'integer',
+            'description'   => 'Chapter index within the module (0 to n).',
+            'required'      => true
+        ],
+        'page_index' => [
+            'type'          => 'integer',
+            'description'   => 'Page index within the chapter (0 to m).',
+            'required'      => true
+        ]
+    ],
+    'access'        => [
+        'visibility'    => 'public'
+    ],
+    'response'      => [
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
+        'accept-origin' => '*'
+    ],
+    'providers'     => ['context', 'auth']
 ]);
 
-[$context, $orm, $auth] = [$providers['context'], $providers['orm'], $providers['auth']];
+/**
+ * @var \equal\php\Context                  $context
+ * @var \equal\auth\AuthenticationManager   $auth
+ */
+['context' => $context, 'auth' => $auth] = $providers;
 
 /*
     Retrieve current user id
@@ -53,25 +57,25 @@ use learn\Chapter;
 $user_id = $auth->userId();
 
 if ($user_id <= 0) {
-	throw new Exception('unknown_user', QN_ERROR_NOT_ALLOWED);
+	throw new Exception('unknown_user', EQ_ERROR_NOT_ALLOWED);
 }
 
 $module = Module::id($params['module_id'])->read(['order', 'course_id', 'chapter_count', 'chapters_ids'])->first();
 
 if (!$module) {
-	throw new Exception('unknown_module', QN_ERROR_INVALID_PARAM);
+	throw new Exception('unknown_module', EQ_ERROR_INVALID_PARAM);
 }
 
 $chapters_ids = $module['chapters_ids'];
 
 if (count($chapters_ids) <= $params['chapter_index']) {
-	throw new Exception('unknown_chapter', QN_ERROR_INVALID_PARAM);
+	throw new Exception('unknown_chapter', EQ_ERROR_INVALID_PARAM);
 }
 
 $chapter = Chapter::id($chapters_ids[$params['chapter_index']])->read(['page_count'])->first();
 
 if (!$chapter) {
-	throw new Exception('unknown_chapter', QN_ERROR_INVALID_PARAM);
+	throw new Exception('unknown_chapter', EQ_ERROR_INVALID_PARAM);
 }
 
 
@@ -155,4 +159,7 @@ else {
 	}
 }
 
-$context->httpResponse()->status(204)->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

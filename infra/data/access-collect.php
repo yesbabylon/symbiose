@@ -7,57 +7,47 @@
 
 use equal\orm\Domain;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Accesses: returns a collection of Reports according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
-            'description'   => 'name',
-            'type'          => 'string',
-            'default'       => 'infra\Access'
+        'entity' => [
+            'type'              => 'string',
+            'description'       => 'name',
+            'default'           => 'infra\Access'
         ],
-
         'username' => [
             'type'              => 'string',
-            'description'       => 'username of the account related to this access',
+            'description'       => 'username of the account related to this access'
         ],
-
         'access_type' => [
             'type'              => 'string',
-            'selection'         => ['all','http', 'https', 'ssh', 'ftp', 'sftp', 'pop', 'smtp', 'git', 'docker'],
             'description'       => 'Type of the access',
+            'selection'         => ['all','http', 'https', 'ssh', 'ftp', 'sftp', 'pop', 'smtp', 'git', 'docker']
         ],
-
         'host' => [
             'type'              => 'string',
-            'description'       => 'IP address or hostnameÂ¨of the server',
+            'description'       => 'IP address or hostnameÂ¨of the server'
         ],
-
         'url' => [
-            'type'       => 'string',
-            'description'       => 'The URL to access.',
-
+            'type'              => 'string',
+            'description'       => 'The URL to access.'
         ],
-
         'server_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\server\Server',
             'description'       => 'Server to which the access belongs .'
         ],
-
         'software_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\Software',
             'description'       => 'Software to which the access belongs.'
         ],
-
         'instance_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\server\Instance',
             'description'       => 'Instance to which the access belongs.'
         ],
-
         'service_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\service\Service',
@@ -71,10 +61,11 @@ list($params, $providers) = eQual::announce([
     ],
     'providers'     => ['context']
 ]);
+
 /**
  * @var \equal\php\Context $context
  */
-$context = $providers['context'];
+['context' => $context] = $providers;
 
 //   Add conditions to the domain to consider advanced parameters
 $domain = [];
@@ -117,6 +108,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

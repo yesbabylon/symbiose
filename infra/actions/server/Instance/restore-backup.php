@@ -37,7 +37,7 @@ use infra\server\Backup;
         ]
     ],
     'access'        => [
-        'visibility' => 'protected'
+        'visibility'    => 'protected'
     ],
     'response'      => [
         'content-type'  => 'application/json',

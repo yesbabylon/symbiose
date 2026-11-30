@@ -18,7 +18,9 @@ use sale\receivable\Receivable;
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $open_receivables_ids = Receivable::search(['status', '=', 'open'])->ids();
@@ -27,6 +29,7 @@ foreach($open_receivables_ids as $receivable_id) {
     eQual::run('do', 'sale_receivable_Receivable_invoice', ['ids' => $receivable_id]);
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

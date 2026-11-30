@@ -54,4 +54,3 @@ eQual::run('do', $controllers[$cloudProject['cloud_provider_code']], $params, tr
 $context
     ->httpResponse()
     ->send();
-

@@ -7,45 +7,46 @@
 
 use sale\subscription\Subscription;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Renew a subscription by creating the sale entry for its current period.',
-    'params'      => [
-        'id' =>  [
-            'description' => 'ID of the subscription.',
-            'type'        => 'integer',
-            'required'    => true
+[$params, $providers] = eQual::announce([
+    'description'   => 'Renew a subscription by creating the sale entry for its current period.',
+    'params'        => [
+        'id' => [
+            'type'          => 'integer',
+            'description'   => 'ID of the subscription.',
+            'required'      => true
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context']
+    'providers'     => ['context']
 ]);
 
 /**
  * @var \equal\php\Context $context
  */
-$context = $providers['context'];
+['context' => $context] = $providers;
 
 $subscription = Subscription::id($params['id'])
     ->read(['id', 'date_to', 'is_auto_renew'])
     ->first();
 
 if(!$subscription) {
-    throw new Exception('unknown_subscription', QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception('unknown_subscription', EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if(!$subscription['is_auto_renew']) {
-    $context->httpResponse()
+    $context
+        ->httpResponse()
         ->status(204)
         ->send();
     return;
 }
 
 if(!isset($subscription['date_to'])) {
-    throw new Exception('missing_date_to', QN_ERROR_INVALID_PARAM);
+    throw new Exception('missing_date_to', EQ_ERROR_INVALID_PARAM);
 }
 
 eQual::run('do', 'sale_subscription_add-subscriptionentry', ['id' => $subscription['id']]);
@@ -56,6 +57,7 @@ Subscription::id($subscription['id'])
         'has_upcoming_expiry' => null
     ]);
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->status(204)
     ->send();

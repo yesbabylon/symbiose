@@ -4,16 +4,17 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2024
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
+
 use identity\User;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Returns descriptor of current User, based on received access_token',
-    'constants'     => ['AUTH_ACCESS_TOKEN_VALIDITY', 'BACKEND_URL'],
     'response'      => [
-        'content-type'      => 'application/json',
-        'charset'           => 'UTF-8',
-        'accept-origin'     => '*'
+        'content-type'  => 'application/json',
+        'charset'       => 'UTF-8',
+        'accept-origin' => '*'
     ],
+    'constants'     => ['AUTH_ACCESS_TOKEN_VALIDITY', 'BACKEND_URL'],
     'providers'     => ['context', 'auth']
 ]);
 
@@ -46,7 +47,8 @@ $result = array_merge($userinfo, [
 $access_token = $auth->renewedToken(constant('AUTH_ACCESS_TOKEN_VALIDITY'));
 
 // send back basic info of the User object
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->cookie('access_token',  $access_token, [
         'expires'   => time() + constant('AUTH_ACCESS_TOKEN_VALIDITY'),
         'httponly'  => true,

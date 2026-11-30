@@ -4,14 +4,15 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2021
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
+
 use document\document\Document;
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Return raw data (with original MIME) of a document identified by given hash.',
     'params'        => [
-        'hash' =>  [
-            'description'   => 'Unique identifier of the resource.',
+        'hash' => [
             'type'          => 'string',
+            'description'   => 'Unique identifier of the resource.',
             'required'      => true
         ],
         'disposition' => [
@@ -23,16 +24,20 @@ list($params, $providers) = announce([
             'default'       => 'inline'
         ]
     ],
-    'access' => [
-        'visibility'        => 'public'
+    'access'        => [
+        'visibility'    => 'public'
     ],
     'response'      => [
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm', 'auth']
+    'providers'     => ['context', 'auth']
 ]);
 
-list($context, $om, $auth) = [ $providers['context'], $providers['orm'], $providers['auth'] ];
+/**
+ * @var \equal\php\Context                  $context
+ * @var \equal\auth\AuthenticationManager   $auth
+ */
+['context' => $context, 'auth' => $auth] = $providers;
 
 $user_id = $auth->userId();
 
@@ -44,7 +49,7 @@ $collection = Document::search(['hash', '=', $params['hash']]);
 $document = $collection->read(['document_visibility'])->first();
 
 if(!$document) {
-    throw new Exception("document_unknown", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("document_unknown", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 // authenticated visibility levels rely on regular ORM access checks
@@ -63,8 +68,9 @@ if(pathinfo($filename, PATHINFO_EXTENSION) === '') {
     }
 }
 
-$context->httpResponse()
-        ->header('Content-Disposition', $params['disposition'] . '; filename="' . $filename . '"')
-        ->header('Content-Type', $content_type)
-        ->body($document['data'], true)
-        ->send();
+$context
+    ->httpResponse()
+    ->header('Content-Disposition', $params['disposition'] . '; filename="' . $filename . '"')
+    ->header('Content-Type', $content_type)
+    ->body($document['data'], true)
+    ->send();

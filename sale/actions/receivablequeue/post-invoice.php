@@ -4,30 +4,31 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2024
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
-use sale\accounting\invoice\SaleInvoice;
-use sale\receivable\ReceivablesQueue;
-use sale\receivable\Receivable;
 
-list($params, $providers) = eQual::announce([
+use sale\accounting\invoice\SaleInvoice;
+use sale\receivable\Receivable;
+use sale\receivable\ReceivablesQueue;
+
+[$params, $providers] = eQual::announce([
     'description'   => "Invoice open receivables of selected queues.\nSelect an existing invoice or leave empty to create a new one.",
     'help'          => "Create invoice lines from open receivables of selected queues. Create a new invoice if no proforma is available for the customer.",
     'params'        => [
         'id' => [
-            'type'           => 'integer',
-            'description'    => 'Unique identifier of the targeted receivables queue.',
-            'default'        => 0
+            'type'              => 'integer',
+            'description'       => 'Unique identifier of the targeted receivables queue.',
+            'default'           => 0
         ],
         'ids' => [
-            'type'           => 'one2many',
-            'foreign_object' => 'sale\receivable\ReceivablesQueue',
-            'description'    => 'Identifier of the targeted receivables queues.',
-            'default'        => []
+            'type'              => 'one2many',
+            'foreign_object'    => 'sale\receivable\ReceivablesQueue',
+            'description'       => 'Identifier of the targeted receivables queues.',
+            'default'           => []
         ],
         'invoice_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'sale\accounting\invoice\SaleInvoice',
-            'description'    => 'If left empty a new invoice proforma will be created.',
-            'domain'         => ['status', '=', 'proforma'],
+            'type'              => 'many2one',
+            'foreign_object'    => 'sale\accounting\invoice\SaleInvoice',
+            'description'       => 'If left empty a new invoice proforma will be created.',
+            'domain'            => ['status', '=', 'proforma']
         ]
     ],
     'response'      => [
@@ -38,12 +39,14 @@ list($params, $providers) = eQual::announce([
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 if(empty($params['ids'])) {
     if( !isset($params['id']) || $params['id'] <= 0 ) {
-        throw new Exception('object_invalid_id', QN_ERROR_INVALID_PARAM);
+        throw new Exception('object_invalid_id', EQ_ERROR_INVALID_PARAM);
     }
     $params['ids'][] = $params['id'];
 }
@@ -53,7 +56,7 @@ $receivables_queues = ReceivablesQueue::ids($params['ids'])
     ->get();
 
 if(count($receivables_queues) === 0) {
-    throw new Exception('unknown_receivables_queue', QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception('unknown_receivables_queue', EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if(isset($params['invoice_id'])) {
@@ -65,7 +68,7 @@ if(isset($params['invoice_id'])) {
         ->first();
 
     if(!$invoice) {
-        throw new Exception('unknown_invoice', QN_ERROR_UNKNOWN_OBJECT);
+        throw new Exception('unknown_invoice', EQ_ERROR_UNKNOWN_OBJECT);
     }
 }
 
@@ -87,6 +90,7 @@ foreach($receivables_queues as $receivables_queue) {
         ]);
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

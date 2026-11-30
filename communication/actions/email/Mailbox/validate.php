@@ -8,57 +8,56 @@
 use communication\email\Mailbox;
 
 [$params, $providers] = eQual::announce([
-    'description'	=>	"Validate a given Mailbox.",
-    'params' 		=>	[
+    'description'   => "Validate a given Mailbox.",
+    'params'        => [
         'email' => [
-            'type'          => 'string',
-            'required'      => true
+            'type'      => 'string',
+            'required'  => true
         ],
         'provider' => [
-            'type'          => 'string',
-            'selection'     => ['google', 'microsoft'],
-            'required'      => true
+            'type'      => 'string',
+            'selection' => ['google', 'microsoft'],
+            'required'  => true
         ],
         'access_token' => [
-            'type'          => 'string',
-            'usage'         => 'text/plain:4096',
-            'required'      => true
+            'type'      => 'string',
+            'usage'     => 'text/plain:4096',
+            'required'  => true
         ],
         'refresh_token' => [
-            'type'          => 'string',
-            'usage'         => 'text/plain:4096',
-            'required'      => true
+            'type'      => 'string',
+            'usage'     => 'text/plain:4096',
+            'required'  => true
         ],
         'access_token_expiry' => [
-            'type'          => 'integer',
-            'usage'         => 'number/integer:10',
-            'required'      => true
+            'type'      => 'integer',
+            'usage'     => 'number/integer:10',
+            'required'  => true
         ],
         'refresh_token_expiry' => [
-            'type'          => 'integer',
-            'usage'         => 'number/integer:10',
-            'required'      => true
+            'type'      => 'integer',
+            'usage'     => 'number/integer:10',
+            'required'  => true
         ]
     ],
     'access'        => [
-        'visibility' => 'public'
+        'visibility'    => 'public'
     ],
     'response'      => [
-        'content-type'      => 'application/json',
-        'charset'           => 'utf-8',
-        'accept-origin'     => '*'
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
+        'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'auth', 'orm'],
-    'constants'     => ['BACKEND_URL', 'AUTH_ACCESS_TOKEN_VALIDITY', 'AUTH_TOKEN_HTTPS']
+    'constants'     => ['BACKEND_URL', 'AUTH_ACCESS_TOKEN_VALIDITY', 'AUTH_TOKEN_HTTPS'],
+    'providers'     => ['context', 'auth']
 ]);
 
 
 /**
- * @var equal\php\Context                   $context
- * @var equal\orm\ObjectManager             $om
- * @var equal\auth\AuthenticationManager    $auth
+ * @var \equal\php\Context                  $context
+ * @var \equal\auth\AuthenticationManager   $auth
  */
-['context' => $context, 'orm' => $om, 'auth' => $auth] = $providers;
+['context' => $context, 'auth' => $auth] = $providers;
 
 $map_providers = [
     'google'     => 'imap.gmail.com',
@@ -94,6 +93,7 @@ Mailbox::id($mailbox['id'])
 
 $auth->su($user_id);
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

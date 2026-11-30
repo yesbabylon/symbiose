@@ -5,35 +5,35 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
+use sale\accounting\invoice\SaleInvoice;
 use sale\order\Order;
 use sale\pay\Funding;
-use sale\accounting\invoice\SaleInvoice;
-list($params, $providers) = eQual::announce([
+
+[$params, $providers] = eQual::announce([
     'description'   => "Generates the proforma for the balance invoice for a order.",
     'params'        => [
-        'id' =>  [
-            'description'       => 'Identifier of the order for which the invoice has to be generated.',
-            'type'              => 'integer',
-            'required'          => true
+        'id' => [
+            'type'          => 'integer',
+            'description'   => 'Identifier of the order for which the invoice has to be generated.',
+            'required'      => true
         ]
     ],
-    'access' => [
-        'visibility'        => 'protected',
-        'groups'            => ['order.default.user']
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['order.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\orm\ObjectManager            $orm
+ * @var \equal\php\Context $context
  */
-list($context, $orm) = [$providers['context'], $providers['orm']];
+['context' => $context] = $providers;
 
 
 $order = Order::id($params['id'])
@@ -41,11 +41,11 @@ $order = Order::id($params['id'])
                   ->first(true);
 
 if(!$order) {
-    throw new Exception("unknown_order", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_order", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if($order['status'] != 'checkedout') {
-    throw new Exception("incompatible_status", QN_ERROR_INVALID_PARAM);
+    throw new Exception("incompatible_status", EQ_ERROR_INVALID_PARAM);
 }
 
 
@@ -58,7 +58,7 @@ $deposit_invoices = SaleInvoice::search([
 
 foreach($deposit_invoices as $deposit_invoice) {
     if($deposit_invoice['status'] == 'proforma') {
-        throw new Exception("non_emitted_deposit_invoice", QN_ERROR_INVALID_PARAM);
+        throw new Exception("non_emitted_deposit_invoice", EQ_ERROR_INVALID_PARAM);
     }
 }
 
@@ -68,6 +68,7 @@ eQual::run('do', 'sale_order_invoice_generate', ['id' => $order['id']]);
 
 Order::id($order['id'])->update(['status' => 'invoiced']);
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

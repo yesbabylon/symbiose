@@ -8,36 +8,35 @@
 use sale\order\Order;
 use sale\pay\Funding;
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Checks if all due payments have been received for a given order.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the order the check against payments.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the order the check against payments.',
             'required'      => true
-        ],
+        ]
     ],
-    'access' => [
-        'visibility'        => 'protected'
+    'access'        => [
+        'visibility'    => 'protected'
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\orm\ObjectManager            $orm
+ * @var \equal\php\Context $context
  */
-list($context, $orm) = [ $providers['context'], $providers['orm']];
+['context' => $context] = $providers;
 
 $order = Order::id($params['id'])->read(['id', 'name', 'fundings_ids'])->first(true);
 
 if(!$order) {
-    throw new Exception("unknown_order", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_order", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 $fundings = Funding::ids($order['fundings_ids'])->read(['order_id', 'due_date', 'is_paid'])->get();
@@ -57,7 +56,7 @@ if($fundings) {
 }
 
 if(!$is_paid) {
-    $httpResponse->status(qn_error_http(QN_ERROR_NOT_ALLOWED));
+    $httpResponse->status(qn_error_http(EQ_ERROR_NOT_ALLOWED));
 }
 
 $httpResponse->body($result)

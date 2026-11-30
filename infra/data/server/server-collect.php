@@ -8,47 +8,40 @@
 use equal\orm\Domain;
 use infra\server\Server;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Servers: returns a collection according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
-            'description'   => 'name',
-            'type'          => 'string',
-            'default'       => 'infra\server\Server'
+        'entity' => [
+            'type'              => 'string',
+            'description'       => 'name',
+            'default'           => 'infra\server\Server'
         ],
-
         'server_type' => [
             'type'              => 'string',
             'description'       => 'Type of the server.',
             'selection'         => ['all','front', 'node', 'storage']
         ],
-
         'product_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\Product',
             'description'       => 'Product to which the server belongs'
         ],
-
         'access_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\Access',
             'description'       => 'Access to which the server belongs.'
         ],
-
         'instance_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\server\Instance',
             'description'       => 'Instance to which the server belongs.'
         ],
-
         'software_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\Software',
             'description'       => 'Software to which the server belongs.'
         ],
-
         'ip_address_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\server\IpAddress',
@@ -62,10 +55,11 @@ list($params, $providers) = eQual::announce([
     ],
     'providers'     => ['context']
 ]);
+
 /**
  * @var \equal\php\Context $context
  */
-$context = $providers['context'];
+['context' => $context] = $providers;
 
 // Add conditions to the domain to consider advanced parameters
 $domain = [];
@@ -111,6 +105,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

@@ -5,46 +5,45 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-use sale\order\Order;
 use sale\contract\Contract;
+use sale\order\Order;
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Sets order as checked in.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the order on which to perform the checkin.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the order on which to perform the checkin.',
             'min'           => 1,
             'required'      => true
         ],
         'contract_sign' => [
-            'description'   => 'Mark the contract as sent and signed if it has not already been done.',
             'type'          => 'boolean',
+            'description'   => 'Mark the contract as sent and signed if it has not already been done.',
             'default'       => true
         ],
-        'no_payment' =>  [
-            'description'   => 'Do not check for payments and allow to checkin even if some payments are due.',
+        'no_payment' => [
             'type'          => 'boolean',
+            'description'   => 'Do not check for payments and allow to checkin even if some payments are due.',
             'default'       => true
         ]
     ],
-    'access' => [
-        'visibility'        => 'protected',
-        'groups'            => ['order.default.user']
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['order.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\orm\ObjectManager            $orm
+ * @var \equal\php\Context $context
  */
-list($context, $orm) = [$providers['context'], $providers['orm']];
+['context' => $context] = $providers;
 
 
 $order = Order::id($params['id'])
@@ -52,11 +51,11 @@ $order = Order::id($params['id'])
                   ->first(true);
 
 if(!$order) {
-    throw new Exception("unknown_order", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_order", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if(!in_array($order['status'],['confirmed', 'validated'])) {
-    throw new Exception("incompatible_status", QN_ERROR_INVALID_PARAM);
+    throw new Exception("incompatible_status", EQ_ERROR_INVALID_PARAM);
 }
 
 $errors = [];
@@ -93,11 +92,12 @@ if(!$params['no_payment']) {
     }
 }
 foreach($errors as $error) {
-    throw new Exception($error, QN_ERROR_INVALID_PARAM);
+    throw new Exception($error, EQ_ERROR_INVALID_PARAM);
 }
 
 Order::id($order['id'])->update(['status' => 'checkedin']);
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

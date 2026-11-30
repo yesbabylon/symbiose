@@ -12,33 +12,31 @@ use communication\email\Mailbox;
 use document\document\Document;
 
 [$params, $providers] = eQual::announce([
-    'description'	=>	"Fetch emails from a Gmail/Google Mailbox using Imap with OAuth2.",
-    'params' 		=>	[
-        'id' =>  [
-            'type'             => 'many2one',
-            'foreign_object'   => 'communication\email\Mailbox',
-            'description'      => 'Identifier of the mailbox to fetch.',
-            'required'         => true
+    'description'   => "Fetch emails from a Gmail/Google Mailbox using Imap with OAuth2.",
+    'params'        => [
+        'id' => [
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\email\Mailbox',
+            'description'       => 'Identifier of the mailbox to fetch.',
+            'required'          => true
         ]
     ],
     'access'        => [
-        'visibility' => 'protected'
+        'visibility'    => 'protected'
     ],
     'response'      => [
-        'content-type'      => 'application/json',
-        'charset'           => 'utf-8',
-        'accept-origin'     => '*'
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
+        'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'auth', 'orm'],
-    'constants'     => ['BACKEND_URL']
+    'constants'     => ['BACKEND_URL'],
+    'providers'     => ['context']
 ]);
 
 /**
- * @var equal\php\Context                   $context
- * @var equal\orm\ObjectManager             $om
- * @var equal\auth\AuthenticationManager    $auth
+ * @var \equal\php\Context $context
  */
-['context' => $context, 'orm' => $om, 'auth' => $auth] = $providers;
+['context' => $context] = $providers;
 
 $getSafeTextHtml = function($text) {
     $content = (string) ($text ?? '');
@@ -279,6 +277,7 @@ catch(\Exception $e) {
     throw new Exception("imap_connect_error", EQ_ERROR_INVALID_PARAM);
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

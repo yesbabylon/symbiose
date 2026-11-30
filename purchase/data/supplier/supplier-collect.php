@@ -9,71 +9,65 @@ use equal\orm\Domain;
 use identity\Identity;
 use purchase\supplier\Supplier;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Advanced search for Supplier: returns a collection of Reports according to extra parameters.',
-    'extends'     => 'core_model_collect',
-    'params'      => [
-
+[$params, $providers] = eQual::announce([
+    'description'   => 'Advanced search for Supplier: returns a collection of Reports according to extra parameters.',
+    'extends'       => 'core_model_collect',
+    'params'        => [
         'entity' => [
-            'type'        => 'string',
-            'description' => 'Full name (including namespace) of the class to return.',
-            'default'     => 'purchase\supplier\Supplier'
+            'type'          => 'string',
+            'description'   => 'Full name (including namespace) of the class to return.',
+            'default'       => 'purchase\supplier\Supplier'
         ],
-
         'type' => [
-            'type'        => 'string',
-            'description' => 'Code of the type of identity.',
-            'selection'   => ['all', 'IN', 'SE', 'CO', 'NP', 'PA'],
-            'readonly'    => true,
-            'default'     => 'CO'
+            'type'          => 'string',
+            'description'   => 'Code of the type of identity.',
+            'selection'     => ['all', 'IN', 'SE', 'CO', 'NP', 'PA'],
+            'readonly'      => true,
+            'default'       => 'CO'
         ],
-
         'registration_number' => [
-            'type'        => 'string',
-            'description' => 'Organization registration number (company number).',
-            'visible'     => [['type', '<>', 'I'], ['type', '<>', 'all']]
+            'type'          => 'string',
+            'description'   => 'Organization registration number (company number).',
+            'visible'       => [['type', '<>', 'I'], ['type', '<>', 'all']]
         ],
-
         'legal_name' => [
-            'type'        => 'string',
-            'description' => 'Full name of the Identity.',
-            'visible'     => [['type', '<>', 'I'], ['type', '<>', 'all']]
+            'type'          => 'string',
+            'description'   => 'Full name of the Identity.',
+            'visible'       => [['type', '<>', 'I'], ['type', '<>', 'all']]
         ],
-
         'short_name' => [
-            'type'        => 'string',
-            'description' => 'Usual name to be used as a memo for identifying the organization (acronym or short name).',
-            'visible'     => [['type', '<>', 'I'], ['type', '<>', 'all']]
+            'type'          => 'string',
+            'description'   => 'Usual name to be used as a memo for identifying the organization (acronym or short name).',
+            'visible'       => [['type', '<>', 'I'], ['type', '<>', 'all']]
         ],
-
         'citizen_identification' => [
-            'type'        => 'string',
-            'description' => 'Citizen registration number, if any.',
-            'visible'     => ['type', '=', 'I']
+            'type'          => 'string',
+            'description'   => 'Citizen registration number, if any.',
+            'visible'       => ['type', '=', 'I']
         ],
-
         'firstname' => [
-            'type'        => 'string',
-            'description' => 'Full name of the contact (must be a person, not a role).',
-            'visible'     => ['type', '=', 'I']
+            'type'          => 'string',
+            'description'   => 'Full name of the contact (must be a person, not a role).',
+            'visible'       => ['type', '=', 'I']
         ],
-
         'lastname' => [
-            'type'        => 'string',
-            'description' => 'Reference contact surname.',
-            'visible'     => ['type', '=', 'I']
+            'type'          => 'string',
+            'description'   => 'Reference contact surname.',
+            'visible'       => ['type', '=', 'I']
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context']
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 // Remove filter params of hidden fields
 if(!empty($params['type'])) {
@@ -118,6 +112,7 @@ foreach($columns as $column) {
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

@@ -9,62 +9,64 @@ use equal\orm\Domain;
 use inventory\service\Service;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Return service subscriptions matching operational lifecycle and service filters.',
-    'extends'     => 'core_model_collect',
-    'params'      => [
+    'description'   => 'Return service subscriptions matching operational lifecycle and service filters.',
+    'extends'       => 'core_model_collect',
+    'params'        => [
         'entity' => [
-            'type'        => 'string',
-            'description' => 'Full name of the requested entity.',
-            'default'     => 'infra\service\Subscription'
+            'type'              => 'string',
+            'description'       => 'Full name of the requested entity.',
+            'default'           => 'infra\service\Subscription'
         ],
         'date_from' => [
-            'type'        => 'date',
-            'description' => 'First date of the subscription overlap interval.',
-            'default'     => strtotime('-20 years')
+            'type'              => 'date',
+            'description'       => 'First date of the subscription overlap interval.',
+            'default'           => strtotime('-20 years')
         ],
         'date_to' => [
-            'type'        => 'date',
-            'description' => 'Last date of the subscription overlap interval.',
-            'default'     => strtotime('+10 years')
+            'type'              => 'date',
+            'description'       => 'Last date of the subscription overlap interval.',
+            'default'           => strtotime('+10 years')
         ],
         'is_expired' => [
-            'type'        => 'string',
-            'selection'   => ['all', 'yes', 'no'],
-            'default'     => 'all',
-            'description' => 'Filter subscriptions by expiration state.'
+            'type'              => 'string',
+            'description'       => 'Filter subscriptions by expiration state.',
+            'selection'         => ['all', 'yes', 'no'],
+            'default'           => 'all'
         ],
         'has_upcoming_expiry' => [
-            'type'        => 'string',
-            'selection'   => ['all', 'yes', 'no'],
-            'default'     => 'all',
-            'description' => 'Filter subscriptions by upcoming expiration state.'
+            'type'              => 'string',
+            'description'       => 'Filter subscriptions by upcoming expiration state.',
+            'selection'         => ['all', 'yes', 'no'],
+            'default'           => 'all'
         ],
         'service_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'inventory\service\Service',
-            'description'    => 'Service to which the subscription belongs.'
+            'type'              => 'many2one',
+            'foreign_object'    => 'inventory\service\Service',
+            'description'       => 'Service to which the subscription belongs.'
         ],
         'inventory_product_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'inventory\Product',
-            'description'    => 'Infrastructure product to which the subscription belongs.'
+            'type'              => 'many2one',
+            'foreign_object'    => 'inventory\Product',
+            'description'       => 'Infrastructure product to which the subscription belongs.'
         ],
         'customer_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'sale\customer\Customer',
-            'description'    => 'Customer associated with the subscribed service.'
+            'type'              => 'many2one',
+            'foreign_object'    => 'sale\customer\Customer',
+            'description'       => 'Customer associated with the subscribed service.'
         ]
     ],
-    'response' => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $domain = [];
 
@@ -106,6 +108,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'core_model_collect', $params, true);
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body($result)
     ->send();

@@ -11,55 +11,46 @@ use equal\orm\Domain;
     'description'   => 'Advanced search for Subscriptions: returns a collection of Subscriptions according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
+        'entity' => [
             'type'              => 'string',
             'description'       => 'Full name (with namespace) of requested entity.',
             'default'           => 'sale\subscription\Subscription'
         ],
-
         'price_min' => [
             'type'              => 'integer',
             'description'       => 'Minimal price for the subscription.'
         ],
-
         'price_max' => [
             'type'              => 'integer',
             'description'       => 'Maximal price for the subscription.'
         ],
-
         'date_from' => [
             'type'              => 'date',
             'description'       => 'Last date of the time interval.',
             'default'           => strtotime('-20 Years')
         ],
-
         'date_to' => [
             'type'              => 'date',
             'description'       => 'First date of the time interval.',
             'default'           => strtotime('+10 Years')
         ],
-
         'is_expired' => [
             'type'              => 'string',
+            'description'       => 'The subscription is expired',
             'selection'         => ['all','yes', 'no'],
-            'default'           => 'all',
-            'description'       => 'The subscription is expired'
+            'default'           => 'all'
         ],
-
         'has_upcoming_expiry' => [
             'type'              => 'string',
+            'description'       => 'The subscription is  up coming expiry.',
             'selection'         => ['all','yes', 'no'],
-            'default'           => 'all',
-            'description'       => 'The subscription is  up coming expiry.'
+            'default'           => 'all'
         ],
-
         'product_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\catalog\Product',
             'description'       => 'Product to which the subscription belongs'
         ],
-
         'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
@@ -74,8 +65,10 @@ use equal\orm\Domain;
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $domain = [];
 
@@ -125,6 +118,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

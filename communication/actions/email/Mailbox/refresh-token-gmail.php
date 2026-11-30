@@ -9,12 +9,12 @@ use communication\email\Mailbox;
 use equal\http\HttpRequest;
 
 [$params, $providers] = eQual::announce([
-    'description'	=>	"Refresh the access token of a given Mailbox.",
-    'params' 		=>	[
-        'id' =>  [
-            'type'             => 'many2one',
-            'foreign_object'   => 'communication\email\Mailbox',
-            'description'      => 'Identifier of the Assembly item (resolution).',
+    'description'   => "Refresh the access token of a given Mailbox.",
+    'params'        => [
+        'id' => [
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\email\Mailbox',
+            'description'       => 'Identifier of the Assembly item (resolution).'
         ]
     ],
     'access'        => [
@@ -26,15 +26,13 @@ use equal\http\HttpRequest;
         'accept-origin' => '*'
     ],
     'constants'     => ['GOOGLE_OAUTH_CLIENT_ID', 'GOOGLE_OAUTH_CLIENT_SECRET'],
-    'providers'     => ['context', 'auth', 'orm']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var equal\php\Context                   $context
- * @var equal\orm\ObjectManager             $om
- * @var equal\auth\AuthenticationManager    $auth
+ * @var \equal\php\Context $context
  */
-['context' => $context, 'orm' => $om, 'auth' => $auth] = $providers;
+['context' => $context] = $providers;
 
 
 if(!isset($params['id'])) {
@@ -106,6 +104,7 @@ if(!empty($data['refresh_token'])) {
 Mailbox::id($mailbox['id'])->update($updates);
 
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

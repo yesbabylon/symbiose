@@ -7,27 +7,27 @@
 
 use sale\subscription\Subscription;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Shift subscription dates depending on duration.',
-    'params'      => [
-        'id' =>  [
-            'description' => 'ID of the subscription.',
-            'type'        => 'integer',
-            'required'    => true
+[$params, $providers] = eQual::announce([
+    'description'   => 'Shift subscription dates depending on duration.',
+    'params'        => [
+        'id' => [
+            'type'          => 'integer',
+            'description'   => 'ID of the subscription.',
+            'required'      => true
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context']
+    'providers'     => ['context']
 ]);
 
 /**
  * @var \equal\php\Context $context
  */
-$context = $providers['context'];
+['context' => $context] = $providers;
 
 $subscription = Subscription::id($params['id'])
     ->read(['id'])
@@ -39,6 +39,7 @@ if(!$subscription) {
 
 Subscription::id($subscription['id'])->do('shift_period');
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

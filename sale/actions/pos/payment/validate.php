@@ -4,31 +4,35 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2021
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
+
 use sale\pos\OrderPayment;
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Validate a partial payment of a cashdesk order.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the targeted payment.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the targeted payment.',
             'min'           => 1,
             'required'      => true
         ]
     ],
-    'access' => [
-        'visibility'        => 'protected',
-        'groups'            => ['booking.default.user'],
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['booking.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm', 'cron']
+    'providers'     => ['context']
 ]);
 
-list($context, $orm, $cron) = [$providers['context'], $providers['orm'], $providers['cron']];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 // read payment object
 $payment = OrderPayment::id($params['id'])
@@ -38,20 +42,21 @@ $payment = OrderPayment::id($params['id'])
                         ->first();
 
 if(!$payment) {
-    throw new Exception("unknown_payment", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_payment", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if($payment['status'] == 'paid') {
-    throw new Exception("invalid_status", QN_ERROR_INVALID_PARAM);
+    throw new Exception("invalid_status", EQ_ERROR_INVALID_PARAM);
 }
 
 if($payment['total_paid'] < $payment['total_due']) {
-    throw new Exception("unbalanced_payment", QN_ERROR_NOT_ALLOWED);
+    throw new Exception("unbalanced_payment", EQ_ERROR_NOT_ALLOWED);
 }
 
 // set payment status to paid
 OrderPayment::id($params['id'])->update(['status' => 'paid']);
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

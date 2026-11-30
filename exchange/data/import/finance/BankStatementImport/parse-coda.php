@@ -19,7 +19,9 @@ use finance\bank\BankStatement;
             'required'          => true
         ]
     ],
-    'access'        => ['visibility' => 'protected'],
+    'access'        => [
+        'visibility'    => 'protected'
+    ],
     'response'      => [
         'accept-origin' => '*',
         'content-type'  => 'application/json',
@@ -28,6 +30,9 @@ use finance\bank\BankStatement;
     'providers'     => ['context']
 ]);
 
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $import = BankStatementImport::id($params['id'])
@@ -128,4 +133,7 @@ foreach($parsed_statements as $statement) {
     $result[] = $normalized;
 }
 
-$context->httpResponse()->body($result)->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();
