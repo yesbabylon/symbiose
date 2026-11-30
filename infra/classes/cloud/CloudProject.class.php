@@ -73,9 +73,12 @@ class CloudProject extends Model {
 
             'cloud_project_credential_id' => [
                 'type'              => 'many2one',
-                'foreign_object'    => 'core\security\Credential',
-                'description'       => 'Cloud provider API credentials.',
-                'domain'            => ["credential_type_id", "=", "object.cloud_provider_credential_type_id"],
+                'foreign_object'    => 'infra\cloud\CloudProjectCredential',
+                'description'       => 'Cloud provider credentials.',
+                'domain'            => [
+                    ['credential_type_id', '=', 'object.cloud_provider_credential_type_id'],
+                    ['cloud_project_id', '=', 'object.id']
+                ],
                 'onupdate'          => 'onupdateCloudProjectCredentialId'
             ],
 
@@ -185,13 +188,14 @@ class CloudProject extends Model {
                 continue;
             }
 
-            Credential::id($project['cloud_project_credential_id'])->update([
-                'name' => implode(' - ', [
-                    $project['name'],
-                    $project['cloud_provider_code'],
-                    $project['cloud_provider_credential_type_id']['code']
-                ])
-            ]);
+            Credential::id($project['cloud_project_credential_id'])
+                ->update([
+                    'name' => implode(' - ', [
+                        $project['name'],
+                        $project['cloud_provider_code'],
+                        $project['cloud_provider_credential_type_id']['code']
+                    ])
+                ]);
         }
     }
 
