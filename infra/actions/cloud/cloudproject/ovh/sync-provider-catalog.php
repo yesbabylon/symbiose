@@ -123,6 +123,7 @@ $cloud_project = CloudProject::id($params['id'])
         'extref_project_id',
         'api_credentials',
         'cloud_project_credential_id',
+        'cloud_provider_id',
         'cloud_provider_code'
     ])
     ->first();
@@ -172,12 +173,13 @@ $ovh_region_codes = array_fill_keys(
 
 $configured_region_codes = [];
 $configured_deployment_zones = DeploymentZone::search([
-    ['cloud_provider_id', '=', $cloud_project['cloud_provider_id']['id']]
-])->read([
-    'code',
-    'type',
-    'region_id' => ['code']
-]);
+        ['cloud_provider_id', '=', $cloud_project['cloud_provider_id']]
+    ])
+    ->read([
+        'type',
+        'region_id' => ['code']
+    ]);
+
 foreach($configured_deployment_zones as $deployment_zone) {
     $region_code = $deployment_zone['type'] === 'provider_region'
         ? $deployment_zone['code']
