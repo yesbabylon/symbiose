@@ -5,14 +5,21 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
+use core\security\CredentialType;
 use infra\cloud\CloudProvider;
 use infra\cloud\DeploymentZone;
 use infra\cloud\Region;
 use infra\server\Server;
 
+$credential_type_ids = CredentialType::search(['code', '=', 'ovh-cloud-api'])->ids();
+if(!count($credential_type_ids)) {
+    throw new Exception('ovh_cloud_api_credential_type_not_found', EQ_ERROR_INVALID_CONFIG);
+}
+
 $cloud_provider_data = [
-    'code' => 'ovh',
-    'name' => 'OVHcloud'
+    'code'               => 'ovh',
+    'name'               => 'OVHcloud',
+    'credential_type_id' => reset($credential_type_ids)
 ];
 
 $cloud_provider = CloudProvider::search(['code', '=', $cloud_provider_data['code']]);

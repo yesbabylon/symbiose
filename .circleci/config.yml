@@ -5,11 +5,11 @@ version: 2.1
 jobs:
   php_8-4:
     docker:
-    - image: php:8.4-apache
-    - image: mysql:5.7
-      environment:
-        MYSQL_ROOT_PASSWORD: test
-        MYSQL_DATABASE: equal
+      - image: php:8.4-apache
+      - image: mysql:5.7
+        environment:
+          MYSQL_ROOT_PASSWORD: test
+          MYSQL_DATABASE: equal
     working_directory: ~/repo
     steps:
       # Install dependencies
@@ -21,7 +21,7 @@ jobs:
           name: Clone equal (#todo - use dockerhub image)
           command: |
             git clone https://github.com/equalframework/equal.git ~/repo
-            git checkout 2.0.2
+            git checkout 2.0.3
             mv ~/repo/packages ~/repo/packages.core
       - checkout:
           path: ~/repo/packages
@@ -48,23 +48,23 @@ jobs:
       # Run static analysis
       - run: ~/repo/vendor/bin/phpstan analyse --no-progress --level=5 --memory-limit=-1 --configuration=packages/phpstan.neon
       # Run package consistency check
-      - run: php run.php --do=test_package-consistency --package=calendar
-      - run: php run.php --do=test_package-consistency --package=communication
-      - run: php run.php --do=test_package-consistency --package=document
-      - run: php run.php --do=test_package-consistency --package=exchange
-      - run: php run.php --do=test_package-consistency --package=finance
-      - run: php run.php --do=test_package-consistency --package=hr
-      - run: php run.php --do=test_package-consistency --package=identity
-      - run: php run.php --do=test_package-consistency --package=infra
-      - run: php run.php --do=test_package-consistency --package=inventory
-      - run: php run.php --do=test_package-consistency --package=learn
-      - run: php run.php --do=test_package-consistency --package=purchase
-      - run: php run.php --do=test_package-consistency --package=realestate
-      - run: php run.php --do=test_package-consistency --package=sale
-      - run: php run.php --do=test_package-consistency --package=stats
-      - run: php run.php --do=test_package-consistency --package=support
-      - run: php run.php --do=test_package-consistency --package=symbiose
-      - run: php run.php --do=test_package-consistency --package=timetrack
+      - run: php run.php --do=test_package-consistency --level=error --package=calendar
+      - run: php run.php --do=test_package-consistency --level=error --package=communication
+      - run: php run.php --do=test_package-consistency --level=error --package=document
+      - run: php run.php --do=test_package-consistency --level=error --package=exchange
+      - run: php run.php --do=test_package-consistency --level=error --package=finance
+      - run: php run.php --do=test_package-consistency --level=error --package=hr
+      - run: php run.php --do=test_package-consistency --level=error --package=identity
+      - run: php run.php --do=test_package-consistency --level=error --package=infra
+      - run: php run.php --do=test_package-consistency --level=error --package=inventory
+      - run: php run.php --do=test_package-consistency --level=error --package=learn
+      - run: php run.php --do=test_package-consistency --level=error --package=purchase
+      - run: php run.php --do=test_package-consistency --level=error --package=realestate
+      - run: php run.php --do=test_package-consistency --level=error --package=sale
+      - run: php run.php --do=test_package-consistency --level=error --package=stats
+      - run: php run.php --do=test_package-consistency --level=error --package=support
+      - run: php run.php --do=test_package-consistency --level=error --package=symbiose
+      - run: php run.php --do=test_package-consistency --level=error --package=timetrack
       # Run tests
       - run: php run.php --do=test_package --package=symbiose
       # export logs on failure
