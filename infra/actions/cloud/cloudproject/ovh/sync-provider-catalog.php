@@ -122,8 +122,8 @@ $cloud_project = CloudProject::id($params['id'])
     ->read([
         'extref_project_id',
         'api_credentials',
-        'cloud_provider_credential_id',
-        'cloud_provider_id' => ['code']
+        'cloud_project_credential_id',
+        'cloud_provider_code'
     ])
     ->first();
 
@@ -131,7 +131,7 @@ if(!$cloud_project) {
     throw new Exception('unknown_cloud_project', EQ_ERROR_UNKNOWN_OBJECT);
 }
 
-if($cloud_project['cloud_provider_id']['code'] !== 'ovh') {
+if($cloud_project['cloud_provider_code'] !== 'ovh') {
     throw new Exception('unsupported_catalog_provider', EQ_ERROR_INVALID_PARAM);
 }
 
