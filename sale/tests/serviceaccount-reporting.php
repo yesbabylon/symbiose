@@ -260,7 +260,7 @@ $tests = [
         'description' => 'Report regeneration applies the current account period, includes pending entries through its end and reuses one draft.',
         'arrange'     => function() use($create_fixture) {
             return $create_fixture([
-                strtotime('2026-07-10'),
+                strtotime('2026-06-30'),
                 strtotime('2026-07-31 12:00:00'),
                 strtotime('2026-08-01')
             ]);
@@ -268,7 +268,7 @@ $tests = [
         'act'         => function($args) {
             ServiceAccount::id($args['service_account_id'])->do('generate_report');
             ServiceAccount::id($args['service_account_id'])
-                ->update(['date_from' => strtotime('2026-07-01')]);
+                ->update(['reporting_from' => strtotime('2026-07-01')]);
             ServiceAccount::id($args['service_account_id'])->do('generate_report');
             return $args;
         },
