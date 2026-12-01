@@ -450,8 +450,8 @@ class Report extends \equal\orm\Model {
                 ])
                 ->read(['date'])
                 ->first();
-            $fallback_date = $report['service_account_id']['reporting_from']
-                ?? $report['service_account_id']['date_from']
+            $fallback_date = $report['service_account_id']['date_from']
+                ?? $report['service_account_id']['reporting_from']
                 ?? null;
 
             if(!$fallback_date) {

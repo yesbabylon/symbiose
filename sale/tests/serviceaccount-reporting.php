@@ -257,16 +257,18 @@ $tests = [
         'rollback'    => $rollback_fixture
     ],
     '0102' => [
-        'description' => 'Report generation uses the anniversary period, includes forgotten entries and reuses one draft.',
+        'description' => 'Report regeneration applies the current account period, includes pending entries through its end and reuses one draft.',
         'arrange'     => function() use($create_fixture) {
             return $create_fixture([
                 strtotime('2026-07-10'),
-                strtotime('2026-08-14 12:00:00'),
-                strtotime('2026-08-15')
+                strtotime('2026-07-31 12:00:00'),
+                strtotime('2026-08-01')
             ]);
         },
         'act'         => function($args) {
             ServiceAccount::id($args['service_account_id'])->do('generate_report');
+            ServiceAccount::id($args['service_account_id'])
+                ->update(['date_from' => strtotime('2026-07-01')]);
             ServiceAccount::id($args['service_account_id'])->do('generate_report');
             return $args;
         },
@@ -288,8 +290,8 @@ $tests = [
                     ->first(true);
             }
 
-            return date('Y-m-d', $report['date_from']) === '2026-07-15'
-                && date('Y-m-d', $report['date']) === '2026-08-14'
+            return date('Y-m-d', $report['date_from']) === '2026-07-01'
+                && date('Y-m-d', $report['date']) === '2026-07-31'
                 && (int) $entries[$args['entry_ids'][0]]['report_id'] === (int) $report['id']
                 && (int) $entries[$args['entry_ids'][1]]['report_id'] === (int) $report['id']
                 && empty($entries[$args['entry_ids'][2]]['report_id']);
