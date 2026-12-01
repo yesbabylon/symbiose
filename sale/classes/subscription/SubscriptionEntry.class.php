@@ -118,7 +118,7 @@ class SubscriptionEntry extends SaleEntry {
     }
 
     public static function getWorkflow() {
-        return array_merge_recursive(parent::getWorkflow(), [
+        return array_replace_recursive(parent::getWorkflow(), [
             'pending' => [
                 'transitions' => [
                     'approve' => [

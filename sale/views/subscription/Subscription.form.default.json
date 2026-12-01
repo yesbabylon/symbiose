@@ -3,6 +3,19 @@
     "description": "This form holds the fields for modifying a commercial subscription.",
     "actions": [
         {
+            "id": "action.shift_period",
+            "label": "Next period",
+            "description": "Advance the subscription to the next period.",
+            "controller": "core_model_do",
+            "params": {
+                "entity": "sale\\subscription\\Subscription",
+                "action": "shift_period",
+                "ids": []
+            },
+            "confirm": true,
+            "visible": ["has_current_sale_entry", "=", true]
+        },
+        {
             "id": "action.add-subscription-entry",
             "label": "Create Entry",
             "controller": "sale_subscription_add-subscriptionentry",
