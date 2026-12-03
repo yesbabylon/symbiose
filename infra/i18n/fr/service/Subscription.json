@@ -35,7 +35,7 @@
             }
         },
         "is_auto_renew": {
-            "label": "Renouvellement automatique",
+            "label": "Renouvellement auto",
             "description": "Indique si le service doit être renouvelé automatiquement.",
             "help": "Cette valeur décrit l'intention de renouvellement sans déclencher un workflow commercial."
         },
