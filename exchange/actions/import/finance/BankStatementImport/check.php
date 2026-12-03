@@ -16,11 +16,19 @@ use exchange\import\finance\BankStatementImport;
             'required'          => true
         ]
     ],
-    'access'        => ['visibility' => 'protected'],
-    'response'      => ['accept-origin' => '*', 'content-type' => 'application/json'],
+    'access'        => [
+        'visibility'    => 'protected'
+    ],
+    'response'      => [
+        'accept-origin' => '*',
+        'content-type'  => 'application/json'
+    ],
     'providers'     => ['context']
 ]);
 
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $import = BankStatementImport::id($params['id'])->read(['status', 'document_id'])->first();
@@ -50,4 +58,7 @@ catch(Throwable $e) {
     ];
 }
 
-$context->httpResponse()->body($result)->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

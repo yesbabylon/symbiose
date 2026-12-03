@@ -32,7 +32,7 @@ use infra\server\IpAddress;
         ]
     ],
     'access'        => [
-        'visibility' => 'protected'
+        'visibility'    => 'protected'
     ],
     'response'      => [
         'content-type'  => 'application/json',

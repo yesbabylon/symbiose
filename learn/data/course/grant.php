@@ -2,37 +2,40 @@
 use learn\UserAccess;
 
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Checks if current user has a license for a given program.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Pack identifier (id field).',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Pack identifier (id field).',
             'required'      => true
-        ],
+        ]
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm', 'auth']
+    'providers'     => ['context', 'auth']
 ]);
 
-list($context, $orm) = [ $providers['context'], $providers['orm'] ];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 /*
     Retrieve current user id
 */
 
 if(!isset($_COOKIE["wp_lms_user"]) || !is_numeric($_COOKIE["wp_lms_user"])) {
-    throw new Exception('unknown_user', QN_ERROR_NOT_ALLOWED);
+    throw new Exception('unknown_user', EQ_ERROR_NOT_ALLOWED);
 }
 
 $user_id = (int) $_COOKIE["wp_lms_user"];
 
 if($user_id <= 0) {
-    throw new Exception('unknown_user', QN_ERROR_NOT_ALLOWED);
+    throw new Exception('unknown_user', EQ_ERROR_NOT_ALLOWED);
 }
 
 /*
@@ -42,6 +45,7 @@ if($user_id <= 0) {
 UserAccess::create(['course_id' => $params['id'], 'user_id' => $user_id])->read(['code']);
 
 
-$context->httpResponse()
-->status(204)
-->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

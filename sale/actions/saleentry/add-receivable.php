@@ -4,23 +4,24 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2024
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
+
 use sale\receivable\Receivable;
 use sale\receivable\ReceivablesQueue;
 use sale\SaleEntry;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Create a receivable from a sale entry.',
     'params'        => [
-        'id' =>  [
-            'type'           => 'integer',
-            'description'    => 'Identifier of the targeted sale entry.',
-            'required'       => true
+        'id' => [
+            'type'              => 'integer',
+            'description'       => 'Identifier of the targeted sale entry.',
+            'required'          => true
         ],
         'receivables_queue_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'sale\receivable\ReceivablesQueue',
-            'description'    => 'Customer receivable queue to which the receivable will be added.',
-            'domain'         => ['customer_id', '=', 'object.customer_id']
+            'type'              => 'many2one',
+            'foreign_object'    => 'sale\receivable\ReceivablesQueue',
+            'description'       => 'Customer receivable queue to which the receivable will be added.',
+            'domain'            => ['customer_id', '=', 'object.customer_id']
         ]
     ],
     'response'      => [
@@ -31,7 +32,9 @@ list($params, $providers) = eQual::announce([
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $saleEntry = SaleEntry::id($params['id'])->read(['id', 'customer_id'])->first();
@@ -61,6 +64,7 @@ if(isset($params['receivables_queue_id'])) {
         ->update(['receivables_queue_id' => $params['receivables_queue_id']]);
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

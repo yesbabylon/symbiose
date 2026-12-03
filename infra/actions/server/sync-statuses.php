@@ -11,10 +11,10 @@ use infra\server\Server;
     'description'   => "Fetches and saves statuses for b2, k2, s2 and admin servers.",
     'params'        => [
         'scopes' => [
-            'type'              => 'array',
-            'description'       => 'The scopes of data that needs to be returned.',
-            'help'              => 'Scopes are `instant`, `state` or `config`. If empty all scopes loaded.',
-            'default'           => []
+            'type'          => 'array',
+            'description'   => 'The scopes of data that needs to be returned.',
+            'help'          => 'Scopes are `instant`, `state` or `config`. If empty all scopes loaded.',
+            'default'       => []
         ]
     ],
     'access'        => [

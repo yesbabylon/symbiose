@@ -9,27 +9,30 @@ use equal\orm\Domain;
 use identity\Identity;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Search identities across person, organization and contact details.',
-    'extends'     => 'core_model_collect',
-    'params'      => [
+    'description'   => 'Search identities across person, organization and contact details.',
+    'extends'       => 'core_model_collect',
+    'params'        => [
         'entity' => [
-            'description' => 'Full name of the entity to collect.',
-            'type'        => 'string',
-            'default'     => 'identity\Identity'
+            'type'          => 'string',
+            'description'   => 'Full name of the entity to collect.',
+            'default'       => 'identity\Identity'
         ],
         'query' => [
-            'description' => 'Person, organization, email, phone or VAT number to search for.',
-            'type'        => 'string'
+            'type'          => 'string',
+            'description'   => 'Person, organization, email, phone or VAT number to search for.'
         ]
     ],
-    'response' => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 if(!empty($params['query'])) {
@@ -61,6 +64,7 @@ if(!empty($params['query'])) {
 
 $result = eQual::run('get', 'core_model_collect', $params, true);
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body($result)
     ->send();

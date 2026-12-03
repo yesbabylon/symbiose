@@ -12,41 +12,37 @@ use equal\http\HttpRequest;
 
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Send an email through Outlook using Microsoft Graph API.',
-    'params' => [
+    'description'   => 'Send an email through Outlook using Microsoft Graph API.',
+    'params'        => [
         'id' => [
-            'type'            => 'many2one',
-            'foreign_object'  => 'communication\\email\\Mailbox',
-            'description'     => 'Identifier of the mailbox used to send the email.',
-            'required'        => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\\email\\Mailbox',
+            'description'       => 'Identifier of the mailbox used to send the email.',
+            'required'          => true
         ],
         'email_id' => [
-            'type'            => 'many2one',
-            'foreign_object'  => 'communication\\email\\Email',
-            'description'     => 'Identifier of the email to send.',
-            'required'        => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\\email\\Email',
+            'description'       => 'Identifier of the email to send.',
+            'required'          => true
         ]
     ],
-    'access' => [
-        'visibility' => 'protected'
+    'access'        => [
+        'visibility'    => 'protected'
     ],
-    'response' => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers' => ['context', 'auth']
+    'providers'     => ['context']
 ]);
 
 
 /**
- * @var equal\php\Context                 $context
- * @var equal\auth\AuthenticationManager  $auth
+ * @var \equal\php\Context $context
  */
-[
-    'context' => $context,
-    'auth'    => $auth
-] = $providers;
+['context' => $context] = $providers;
 
 
 /*
@@ -584,6 +580,7 @@ catch(Exception $e) {
 }
 
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->status(204)
     ->send();

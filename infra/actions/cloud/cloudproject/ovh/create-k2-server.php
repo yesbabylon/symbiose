@@ -36,10 +36,10 @@ use infra\server\Server;
             'type'              => 'many2one',
             'foreign_object'    => 'infra\cloud\DeploymentZone',
             'description'       => 'Identifier of the deployment target where the server should be added.',
-            'required'          => true,
             'domain'            => [
                 ['region_id', '=', 'object.region_id']
-            ]
+            ],
+            'required'          => true
         ],
         'flavor' => [
             'type'              => 'string',

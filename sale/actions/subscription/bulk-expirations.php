@@ -7,24 +7,26 @@
 
 use sale\subscription\Subscription;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Bulk update of expiration and subscription expiration check".',
-    'params'      => [
+[$params, $providers] = eQual::announce([
+    'description'   => 'Bulk update of expiration and subscription expiration check".',
+    'params'        => [
         'ids' => [
-            'description'       => 'List of Subscription identifiers the check against emptyness.',
-            'type'              => 'array'
+            'type'          => 'array',
+            'description'   => 'List of Subscription identifiers the check against emptiness.'
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context']
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 
 $expired_conditions = [
@@ -79,6 +81,7 @@ if(!empty($should_have_alert_ids)) {
     }
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

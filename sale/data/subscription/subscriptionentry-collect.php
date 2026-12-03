@@ -7,62 +7,53 @@
 
 use equal\orm\Domain;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Subscription Entry: returns a collection of Subscription Entries according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
+        'entity' => [
             'type'              => 'string',
             'description'       => 'Full name (including namespace) of the class to return.',
             'default'           => 'sale\SaleEntry'
         ],
-
-        'customer_id'=> [
+        'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
             'description'       => 'The Customer to who refers the item.',
             'min'               => 1
         ],
-
-        'product_id'=> [
+        'product_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\catalog\Product',
             'description'       => 'Product of the catalog sale.',
             'min'               => 1
         ],
-
         'status' => [
             'type'              => 'string',
             'description'       => 'Status of the subscription entry.',
             'selection'         => ['all', 'pending', 'submitted', 'approved', 'charged'],
             'default'           => 'all'
         ],
-
         'is_billable' => [
             'type'              => 'boolean',
             'description'       => 'Can be billed to the customer.',
             'default'           => null
         ],
-
         'has_receivable' => [
             'type'              => 'boolean',
             'description'       => 'The entry is linked to a receivable entry.',
             'default'           => null
         ],
-
         'date_from' => [
             'type'              => 'date',
             'description'       => 'Last date of the time interval.',
             'default'           => strtotime('-20 Years')
         ],
-
         'date_to' => [
             'type'              => 'date',
             'description'       => 'First date of the time interval.',
             'default'           => strtotime('+10 Years')
         ]
-
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -72,8 +63,10 @@ list($params, $providers) = eQual::announce([
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $domain = [];
 
@@ -117,6 +110,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

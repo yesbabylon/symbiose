@@ -5,78 +5,66 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-
 use equal\orm\Domain;
 use inventory\service\Service;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Services: returns a collection of Reports according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
-            'description'   => 'name',
-            'type'          => 'string',
-            'default'       => 'inventory\service\Service'
+        'entity' => [
+            'type'              => 'string',
+            'description'       => 'name',
+            'default'           => 'inventory\service\Service'
         ],
-
-        'has_subscription' =>[
+        'has_subscription' => [
             'type'              => 'string',
             'description'       => 'The service has a subscription.',
             'selection'         => ['all','yes', 'no']
         ],
-
-        'is_billable' =>[
+        'is_billable' => [
             'type'              => 'string',
             'description'       => 'The service is billable.',
             'selection'         => ['all','yes', 'no'],
             'visible'           => ['has_subscription','=', 'yes']
         ],
-
-        'is_auto_renew' =>[
+        'is_auto_renew' => [
             'type'              => 'string',
             'description'       => 'The service is auto renew .',
             'selection'         => ['all','yes', 'no'],
             'visible'           => ['has_subscription','=', 'yes']
         ],
-
-        'customer_id'=> [
+        'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
             'description'       => 'Customer of the service.'
         ],
-
         'product_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\Product',
             'description'       => 'Product to which the service belongs'
         ],
-
         'service_provider_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\service\ServiceProvider',
-            'description'       => 'The service provider to which the service belongs.',
+            'description'       => 'The service provider to which the service belongs.'
         ],
-
         'subscription_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\subscription\Subscription',
             'description'       => 'Service to which the service belongs.',
             'visible'           => ['has_subscription','=', 'yes']
         ],
-
         'software_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\Software',
             'description'       => 'Software to which the service belongs.'
         ],
-
         'access_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\Access',
             'description'       => 'Access to which the service belongs.'
-        ],
-
+        ]
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -89,7 +77,7 @@ list($params, $providers) = eQual::announce([
 /**
  * @var \equal\php\Context $context
  */
-$context = $providers['context'];
+['context' => $context] = $providers;
 
 //   Add conditions to the domain to consider advanced parameters
 $domain = [];
@@ -143,6 +131,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

@@ -10,32 +10,32 @@ use sale\accounting\invoice\SaleInvoice;
 use sale\order\Order;
 use sale\pay\Funding;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Emit a new invoice from an existing proforma and update related order, if necessary.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the invoice to emit.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the invoice to emit.',
             'min'           => 1,
             'required'      => true
-        ],
+        ]
     ],
-    'access' => [
-        'visibility'        => 'protected',
-        'groups'            => ['order.default.user'],
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['order.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm']
+    'providers'     => ['context']
 ]);
+
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\orm\ObjectManager            $om
+ * @var \equal\php\Context $context
  */
-['context' => $context, 'orm' => $om] = $providers;
+['context' => $context] = $providers;
 
 $invoice = SaleInvoice::id($params['id'])
     ->read([
@@ -129,6 +129,7 @@ if(!$invoice['is_downpayment']) {
 
 Order::updateStatusFromFundings((array) $order['id']);
 
-$context->httpResponse()
-        ->status(205)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(205)
+    ->send();

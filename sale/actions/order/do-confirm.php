@@ -5,40 +5,39 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-use sale\order\Order;
 use sale\contract\Contract;
 use sale\contract\ContractLine;
 use sale\contract\ContractLineGroup;
+use sale\order\Order;
 use sale\pay\Funding;
 
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Sets order as confirmed, creates contract and generates payment plan.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the order to mark as confirmed.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the order to mark as confirmed.',
             'min'           => 1,
             'required'      => true
         ]
     ],
-    'access' => [
-        'visibility'        => 'protected',
-        'groups'            => ['order.default.user']
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['order.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\orm\ObjectManager            $orm
+ * @var \equal\php\Context $context
  */
-list($context, $orm) = [$providers['context'], $providers['orm']];
+['context' => $context] = $providers;
 
 
 $order = Order::id($params['id'])
@@ -77,11 +76,11 @@ $order = Order::id($params['id'])
     ->first(true);
 
 if(!$order) {
-    throw new Exception("unknown_order", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_order", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if($order['status'] != 'option') {
-    throw new Exception("incompatible_status", QN_ERROR_INVALID_PARAM);
+    throw new Exception("incompatible_status", EQ_ERROR_INVALID_PARAM);
 }
 
 Contract::ids($order['contracts_ids'])->update(['status' => 'cancelled']);
@@ -156,6 +155,7 @@ if($order['price'] > 0 && ($remaining_amount/$order['price']) > 0.1) {
 
 Order::id($order['id'])->update(['status' => 'confirmed']);
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

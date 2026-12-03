@@ -8,10 +8,10 @@
 [$params, $providers] = eQual::announce([
     'description'   => 'Create a User account for a single Employee or a group of Employees.',
     'params'        => [
-        'id' =>  [
+        'id' => [
             'type'              => 'many2one',
-            'description'       => 'The specific Employee the request refers to.',
-            'foreign_object'    => 'hr\employee\Employee'
+            'foreign_object'    => 'hr\employee\Employee',
+            'description'       => 'The specific Employee the request refers to.'
         ],
         'ids' => [
             'type'              => 'one2many',
@@ -20,25 +20,27 @@
             'default'           => []
         ]
     ],
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['admins', 'operators']
+    ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'access' => [
-        'visibility'    => 'protected',
-        'groups'        => ['admins', 'operators']
-    ],
     'providers'     => ['context', 'self']
 ]);
 
-/** @var \equal\php\Context $context
- *  @var \equal\orm\Collection $self
-*/
+/**
+ * @var \equal\php\Context      $context
+ * @var \equal\orm\Collection   $self
+ */
 ['context' => $context, 'self' => $self] = $providers;
 
 $self->do('create_user_account');
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->status(201)
     ->send();

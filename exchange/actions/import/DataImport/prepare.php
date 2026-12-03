@@ -28,7 +28,9 @@ use exchange\import\DataImport;
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $base_import = DataImport::id($params['id'])

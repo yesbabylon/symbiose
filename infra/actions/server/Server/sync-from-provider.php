@@ -70,4 +70,3 @@ eQual::run('do', $controllers[$cloud_provider_code], $params, true, true);
 $context
     ->httpResponse()
     ->send();
-

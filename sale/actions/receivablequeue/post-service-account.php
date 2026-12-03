@@ -4,30 +4,31 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2024
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
-use sale\serviceaccount\ServiceAccount;
+
 use sale\receivable\Receivable;
 use sale\receivable\ReceivablesQueue;
+use sale\serviceaccount\ServiceAccount;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Post open time receivables of selected queues to Service Accounts.\nSelect an existing Service Account or leave empty to use each customer's active Service Account.",
     'help'          => "Create Service Account entries from open time receivables of selected queues.",
     'params'        => [
         'id' => [
-            'type'           => 'integer',
-            'description'    => 'Unique identifier of the targeted receivables queue.',
-            'default'        => 0
+            'type'              => 'integer',
+            'description'       => 'Unique identifier of the targeted receivables queue.',
+            'default'           => 0
         ],
         'ids' => [
-            'type'           => 'one2many',
-            'foreign_object' => 'sale\receivable\ReceivablesQueue',
-            'description'    => 'Identifier of the targeted receivables queues.',
-            'default'        => []
+            'type'              => 'one2many',
+            'foreign_object'    => 'sale\receivable\ReceivablesQueue',
+            'description'       => 'Identifier of the targeted receivables queues.',
+            'default'           => []
         ],
         'service_account_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'sale\serviceaccount\ServiceAccount',
-            'description'    => 'If left empty, the active Service Account of each customer will be used.',
-            'domain'         => ['is_active', '=', true]
+            'type'              => 'many2one',
+            'foreign_object'    => 'sale\serviceaccount\ServiceAccount',
+            'description'       => 'If left empty, the active Service Account of each customer will be used.',
+            'domain'            => ['is_active', '=', true]
         ]
     ],
     'response'      => [
@@ -38,12 +39,14 @@ list($params, $providers) = eQual::announce([
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 if(empty($params['ids'])) {
     if(!isset($params['id']) || $params['id'] <= 0) {
-        throw new Exception('object_invalid_id', QN_ERROR_INVALID_PARAM);
+        throw new Exception('object_invalid_id', EQ_ERROR_INVALID_PARAM);
     }
     $params['ids'][] = $params['id'];
 }
@@ -53,7 +56,7 @@ $receivables_queues = ReceivablesQueue::ids($params['ids'])
     ->get();
 
 if(count($receivables_queues) === 0) {
-    throw new Exception('unknown_receivables_queue', QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception('unknown_receivables_queue', EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 $default_service_account = null;
@@ -98,6 +101,7 @@ foreach($receivables_queues as $receivables_queue) {
         ]);
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

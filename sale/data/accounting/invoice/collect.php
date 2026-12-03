@@ -7,52 +7,44 @@
 
 use equal\orm\Domain;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Invoices: returns a collection of Reports according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
         'entity' => [
-            'description'       => 'name',
             'type'              => 'string',
+            'description'       => 'name',
             'default'           => 'sale\accounting\invoice\SaleInvoice'
         ],
-
         'price_min' => [
             'type'              => 'integer',
             'description'       => 'Minimal price for the invoice.'
         ],
-
         'price_max' => [
             'type'              => 'integer',
             'description'       => 'Maximal price for the invoice.'
         ],
-
         'date_from' => [
             'type'              => 'date',
             'description'       => "First date of the time interval.",
             'default'           => null
         ],
-
         'date_to' => [
             'type'              => 'date',
             'description'       => "Last date of the time interval.",
             'default'           => null
         ],
-
         'status' => [
             'type'              => 'string',
             'description'       => 'Version of the invoice.',
             'selection'         => ['all', 'proforma', 'posted', 'cancelled'],
             'default'           => 'all'
         ],
-
         'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
             'description'       => 'Customer of the subscription.'
         ]
-
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -62,8 +54,10 @@ list($params, $providers) = eQual::announce([
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-list('context' => $context) = $providers;
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 //   Add conditions to the domain to consider advanced parameters
 $domain = $params['domain'];
@@ -95,6 +89,7 @@ if(isset($params['customer_id']) && $params['customer_id'] > 0) {
 $params['domain'] = $domain;
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

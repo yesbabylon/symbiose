@@ -11,34 +11,34 @@ use document\document\Document;
 use equal\http\HttpRequest;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Send an email through Gmail API using a Google OAuth mailbox.',
-    'params' => [
+    'description'   => 'Send an email through Gmail API using a Google OAuth mailbox.',
+    'params'        => [
         'id' => [
-            'type'            => 'many2one',
-            'foreign_object'  => 'communication\\email\\Mailbox',
-            'description'     => 'Identifier of the mailbox used to send the email.',
-            'required'        => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\\email\\Mailbox',
+            'description'       => 'Identifier of the mailbox used to send the email.',
+            'required'          => true
         ],
         'email_id' => [
-            'type'            => 'many2one',
-            'foreign_object'  => 'communication\\email\\Email',
-            'description'     => 'Identifier of the email to send.',
-            'required'        => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\\email\\Email',
+            'description'       => 'Identifier of the email to send.',
+            'required'          => true
         ]
     ],
-    'access' => [
-        'visibility' => 'protected'
+    'access'        => [
+        'visibility'    => 'protected'
     ],
-    'response' => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var equal\php\Context $context
+ * @var \equal\php\Context $context
  */
 ['context' => $context] = $providers;
 
@@ -340,6 +340,7 @@ Email::id($email['id'])
         'response'         => sprintf('Gmail API accepted send request (HTTP %d, id: %s).', $status, $data['id'] ?? '')
     ]);
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->status(204)
     ->send();

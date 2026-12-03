@@ -4,25 +4,29 @@ use learn\Course;
 use learn\UserAccess;
 
 
-list($params, $providers) = announce([
-    'description' => "Returns the given course with all of its nested entities.",
-    'deprecated' => true,
-    'params' => [
+[$params, $providers] = eQual::announce([
+    'description'   => "Returns the given course with all of its nested entities.",
+    'deprecated'    => true,
+    'params'        => [
         'course_id' => [
-            'description' => 'Course identifier (id field).',
-            'type' => 'integer',
-            'required' => true
-        ],
+            'type'          => 'integer',
+            'description'   => 'Course identifier (id field).',
+            'required'      => true
+        ]
     ],
-    'response' => [
-        'content-type' => 'application/json',
-        'charset' => 'utf-8',
+    'response'      => [
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers' => ['context', 'orm', 'auth']
+    'providers'     => ['context', 'auth']
 ]);
 
-list($context, $orm, $auth) = [$providers['context'], $providers['orm'], $providers['auth']];
+/**
+ * @var \equal\php\Context                  $context
+ * @var \equal\auth\AuthenticationManager   $auth
+ */
+['context' => $context, 'auth' => $auth] = $providers;
 
 $user_id = $auth->userId();
 
@@ -109,9 +113,10 @@ $data = Course::search(['id', '=', $params['course_id']])->read([
     ->first(true);
 
 if (!$data) {
-    throw new Exception("unknown_entity", QN_ERROR_INVALID_PARAM);
+    throw new Exception("unknown_entity", EQ_ERROR_INVALID_PARAM);
 }
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body($data)
     ->send();

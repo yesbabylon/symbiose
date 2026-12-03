@@ -18,7 +18,9 @@ use finance\bank\BankStatement;
             'required'          => true
         ]
     ],
-    'access'        => ['visibility' => 'protected'],
+    'access'        => [
+        'visibility'    => 'protected'
+    ],
     'response'      => [
         'accept-origin' => '*',
         'content-type'  => 'application/json',
@@ -27,6 +29,9 @@ use finance\bank\BankStatement;
     'providers'     => ['context']
 ]);
 
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 if(!BankStatementImport::id($params['id'])->read(['id'])->first()) {
@@ -199,4 +204,7 @@ foreach((array) $statements as $index => $statement) {
     }
 }
 
-$context->httpResponse()->body($result)->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

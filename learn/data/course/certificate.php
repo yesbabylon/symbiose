@@ -4,26 +4,26 @@ use Dompdf\Options as DompdfOptions;
 use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelMedium;
 
-use learn\UserAccess;
 use learn\Course;
 use learn\Module;
+use learn\UserAccess;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Returns a fully loaded JSON formatted single module.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Pack identifier (id field).',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Pack identifier (id field).',
             'required'      => true
         ],
-        'mode' =>  [
-            'description'   => 'Rendering mode (pdf or html).',
+        'mode' => [
             'type'          => 'string',
+            'description'   => 'Rendering mode (pdf or html).',
             'default'       => 'pdf'
         ],
-        'lang' =>  [
-            'description'   => 'Language requested for multilang values.',
+        'lang' => [
             'type'          => 'string',
+            'description'   => 'Language requested for multilang values.',
             'default'       => constant('DEFAULT_LANG')
         ]
     ],
@@ -34,20 +34,24 @@ list($params, $providers) = eQual::announce([
 ]);
 
 
-list($context, $orm) = [ $providers['context'], $providers['orm']];
+/**
+ * @var \equal\php\Context          $context
+ * @var \equal\orm\ObjectManager    $orm
+ */
+['context' => $context, 'orm' => $orm] = $providers;
 
 /*
     Retrieve current user id
 */
 
 if(!isset($_COOKIE["wp_lms_user"]) || !is_numeric($_COOKIE["wp_lms_user"])) {
-  throw new Exception('unknown_user', QN_ERROR_NOT_ALLOWED);
+  throw new Exception('unknown_user', EQ_ERROR_NOT_ALLOWED);
 }
 
 $user_id = (int) $_COOKIE["wp_lms_user"];
 
 if($user_id <= 0) {
-  throw new Exception('unknown_user', QN_ERROR_NOT_ALLOWED);
+  throw new Exception('unknown_user', EQ_ERROR_NOT_ALLOWED);
 }
 
 
@@ -61,17 +65,17 @@ $installment_qr_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQ
 $access_ids = UserAccess::search([ ['course_id', '=', $params['id']], ['user_id', '=', $user_id] ])->ids();
 
 if(!count($access_ids)) {
-  throw new Exception('missing_status', QN_ERROR_INVALID_PARAM);
+  throw new Exception('missing_status', EQ_ERROR_INVALID_PARAM);
 }
 
 $access = UserAccess::ids($access_ids)->read(['code_alpha', 'is_complete', 'modified'])->first();
 
 if(!$access) {
-  throw new Exception('missing_status', QN_ERROR_INVALID_PARAM);
+  throw new Exception('missing_status', EQ_ERROR_INVALID_PARAM);
 }
 
 if(!$access['is_complete']) {
-  throw new Exception('cert_not_available', QN_ERROR_NOT_ALLOWED);
+  throw new Exception('cert_not_available', EQ_ERROR_NOT_ALLOWED);
 }
 
 /*
@@ -81,7 +85,7 @@ if(!$access['is_complete']) {
 $pack = Course::id($params['id'])->read(['title', 'subtitle', 'modules_ids'])->first();
 
 if(!$pack) {
-  throw new Exception('unavailable_pack', QN_ERROR_UNKNOWN);
+  throw new Exception('unavailable_pack', EQ_ERROR_UNKNOWN);
 }
 
 
@@ -228,19 +232,21 @@ $output = $dompdf->output();
 
 
 if($params['mode'] == 'pdf') {
-    $context->httpResponse()
-    ->header('Content-Type', 'application/pdf')
-    // ->header('Content-Disposition', 'attachment; filename="document.pdf"')
-    ->header('Content-Disposition', 'inline; filename="document.pdf"')
-    ->body($output)
-    ->send();
+    $context
+        ->httpResponse()
+        ->header('Content-Type', 'application/pdf')
+        // ->header('Content-Disposition', 'attachment; filename="document.pdf"')
+        ->header('Content-Disposition', 'inline; filename="document.pdf"')
+        ->body($output)
+        ->send();
 
 }
 else {
-    $context->httpResponse()
-    ->header('Content-Type', 'text/html')
-    ->body($html)
-    ->send();
+    $context
+        ->httpResponse()
+        ->header('Content-Type', 'text/html')
+        ->body($html)
+        ->send();
 }
 
 

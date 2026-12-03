@@ -9,69 +9,58 @@ use equal\orm\Domain;
 use inventory\service\Service;
 use inventory\Software;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Software: returns a collection of Reports according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
-            'description'   => 'name',
-            'type'          => 'string',
-            'default'       => 'inventory\Software'
+        'entity' => [
+            'type'              => 'string',
+            'description'       => 'name',
+            'default'           => 'inventory\Software'
         ],
-
         'edition' => [
             'type'              => 'string',
             'description'       => "Type of edition (CE/EE/Pro/...)"
         ],
-
         'version' => [
             'type'              => 'string',
             'description'       => "Installed version of the software"
         ],
-
         'server_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\server\Server',
             'description'       => 'Server of the software.'
         ],
-
         'service_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\service\Service',
             'description'       => 'Service of the software.'
         ],
-
         'product_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\Product',
             'description'       => 'The product to which the software.'
         ],
-
         'subscription_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\subscription\Subscription',
             'description'       => 'Product to which the software belongs'
         ],
-
         'instance_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\server\Instance',
             'description'       => 'Instance of the software.'
         ],
-
         'access_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\Access',
             'description'       => 'Access of the software.'
         ],
-
-        'customer_id'=> [
+        'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
             'description'       => 'Customer of the software.'
-        ],
-
+        ]
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -85,7 +74,7 @@ list($params, $providers) = eQual::announce([
 /**
  * @var \equal\php\Context $context
  */
-$context = $providers['context'];
+['context' => $context] = $providers;
 
 //   Add conditions to the domain to consider advanced parameters
 $domain = $params['domain'];
@@ -132,6 +121,7 @@ if(isset($params['customer_id']) && $params['customer_id'] > 0) {
 $params['domain'] = $domain;
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

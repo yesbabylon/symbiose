@@ -5,49 +5,41 @@
     License: GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-
 use equal\orm\Domain;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Invoices: returns a collection of Reports according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
-            'description'       => 'name',
+        'entity' => [
             'type'              => 'string',
+            'description'       => 'name',
             'default'           => 'purchase\accounting\invoice\PurchaseInvoice'
         ],
-
         'price_min' => [
             'type'              => 'integer',
             'description'       => 'Minimal price for the invoice.'
         ],
-
         'price_max' => [
             'type'              => 'integer',
             'description'       => 'Maximal price for the invoice.'
         ],
-
         'date_from' => [
-            'type'               => 'date',
-            'description'        => "First date of the time interval.",
-            'default'            => strtotime("-20 Years")
+            'type'              => 'date',
+            'description'       => "First date of the time interval.",
+            'default'           => strtotime("-20 Years")
         ],
-
         'date_to' => [
             'type'              => 'date',
             'description'       => "Last date of the time interval.",
             'default'           => strtotime("+10 Years")
         ],
-
         'status' => [
             'type'              => 'string',
             'description'       => 'Version of the invoice.',
             'selection'         => ['all','proforma','invoice','cancelled'],
             'default'           => 'all'
         ],
-
         'supplier_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'purchase\supplier\Supplier',
@@ -59,13 +51,13 @@ list($params, $providers) = eQual::announce([
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => [ 'context', 'orm' ]
+    'providers'     => ['context']
 ]);
+
 /**
  * @var \equal\php\Context $context
- * @var \equal\orm\ObjectManager $orm
  */
-list($context, $orm) = [ $providers['context'], $providers['orm'] ];
+['context' => $context] = $providers;
 
 //   Add conditions to the domain to consider advanced parameters
 $domain = $params['domain'];
@@ -97,6 +89,7 @@ if(isset($params['supplier_id']) && $params['supplier_id'] > 0) {
 $params['domain'] = $domain;
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

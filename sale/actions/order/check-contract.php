@@ -4,39 +4,39 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2024
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
-use sale\order\Order;
-use sale\contract\Contract;
 
-list($params, $providers) = eQual::announce([
+use sale\contract\Contract;
+use sale\order\Order;
+
+[$params, $providers] = eQual::announce([
     'description'   => "Checks if a signed version of the contract has been received.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the order the check against unit contract validity.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the order the check against unit contract validity.',
             'required'      => true
         ]
     ],
-    'access' => [
-        'visibility'        => 'protected'
+    'access'        => [
+        'visibility'    => 'protected'
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'dispatch']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\dispatch\Dispatcher          $dispatch
+ * @var \equal\php\Context $context
  */
-list($context, $dispatch) = [ $providers['context'], $providers['dispatch']];
+['context' => $context] = $providers;
 
 $order = Order::id($params['id'])->read(['id', 'status', 'has_contract', 'contracts_ids'])->first(true);
 
 if(!$order) {
-    throw new Exception("unknown_order", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_order", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 $result = [];
@@ -54,7 +54,7 @@ else {
 
 if($status != 'signed') {
     $result[] = $order['id'];
-    $httpResponse->status(qn_error_http(QN_ERROR_MISSING_PARAM));
+    $httpResponse->status(qn_error_http(EQ_ERROR_MISSING_PARAM));
 }
 
 $httpResponse->body($result)
