@@ -90,6 +90,16 @@ class SaleEntry extends Model {
                 'dependents'        => ['total']
             ],
 
+            'billing_mode' => [
+                'type'          => 'string',
+                'selection'     => [
+                    'invoice',
+                    'service_account'
+                ],
+                'description'   => 'Billing method applicable to the entry.',
+                'default'       => 'invoice'
+            ],
+
             'is_internal' => [
                 'type'              => 'boolean',
                 'default'           => false,
@@ -283,7 +293,7 @@ class SaleEntry extends Model {
     }
 
     protected static function doCreateReceivable($self) {
-        $self->read(['id', 'is_internal', 'is_billable', 'date', 'invoice_group', 'model', 'receivable_queue_id', 'customer_id']);
+        $self->read(['id', 'is_internal', 'is_billable', 'date', 'invoice_group', 'model', 'receivable_queue_id', 'customer_id', 'billing_mode']);
         foreach($self as $id => $saleEntry) {
             if($saleEntry['is_internal']) {
                 continue;
@@ -305,7 +315,8 @@ class SaleEntry extends Model {
                     'origin_object_class'  => $saleEntry['model'],
                     'origin_object_id'     => $id,
                     'date'                 => $saleEntry['date'],
-                    'invoice_group'        => $saleEntry['invoice_group']
+                    'invoice_group'        => $saleEntry['invoice_group'],
+                    'billing_mode'         => $saleEntry['billing_mode']
                 ])
                 ->read(['id'])
                 ->first();

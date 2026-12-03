@@ -60,15 +60,14 @@ class Receivable extends Model {
                 'readonly'          => true
             ],
 
-            'status' => [
-                'type'              => 'string',
-                'description'       => 'Status of the receivable (open, settled or cancelled).',
-                'selection'         => [
-                    'open',
-                    'settled',
-                    'cancelled'
+            'billing_mode' => [
+                'type'          => 'string',
+                'selection'     => [
+                    'invoice',
+                    'service_account'
                 ],
-                'default'           => 'open'
+                'description'   => 'Billing method applicable to the entry.',
+                'default'       => 'invoice'
             ],
 
             'origin_object_class' => [
@@ -266,6 +265,17 @@ class Receivable extends Model {
                 'foreign_object'    => 'sale\serviceaccount\ServiceAccountEntry',
                 'description'       => 'The SA entry that has been generated based on the item.',
                 'ondelete'          => 'null'
+            ],
+
+            'status' => [
+                'type'              => 'string',
+                'description'       => 'Status of the receivable (open, settled or cancelled).',
+                'selection'         => [
+                    'open',
+                    'settled',
+                    'cancelled'
+                ],
+                'default'           => 'open'
             ]
 
         ];
