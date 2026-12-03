@@ -7,47 +7,40 @@
 
 use equal\orm\Domain;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Receivables: returns a collection of Reports according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
+        'entity' => [
             'type'              => 'string',
             'description'       => 'Full name (including namespace) of the class to return.',
             'default'           => 'sale\receivable\Receivable'
         ],
-
         'date_from' => [
             'type'              => 'date',
             'description'       => "Last date of the time interval.",
             'default'           => strtotime("-20 Years")
         ],
-
         'date_to' => [
             'type'              => 'date',
             'description'       => "First date of the time interval.",
             'default'           => strtotime("+10 Years")
         ],
-
         'product_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\catalog\Product',
             'description'       => 'The product (SKU) the line relates to.'
         ],
-
         'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
             'description'       => 'Customer of the subscription.'
         ],
-
         'receivables_queue_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\receivable\ReceivablesQueue',
-            'description'       => 'The Queue the receivable is attached to.',
+            'description'       => 'The Queue the receivable is attached to.'
         ]
-
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -57,8 +50,10 @@ list($params, $providers) = eQual::announce([
     'providers'     => [ 'context' ]
 ]);
 
-/** @var \equal\php\Context $context */
-list('context' => $context) = $providers;
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $domain = [];
 
@@ -88,6 +83,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

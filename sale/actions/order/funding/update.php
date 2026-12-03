@@ -7,38 +7,37 @@
 
 use sale\pay\Funding;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Remove funding not paid and update the partially paid amount for the order.',
-    'params'      => [
-        'id' =>  [
-            'description'       => 'ID of the funding.',
-            'type'              => 'integer'
+[$params, $providers] = eQual::announce([
+    'description'   => 'Remove funding not paid and update the partially paid amount for the order.',
+    'params'        => [
+        'id' => [
+            'type'              => 'integer',
+            'description'       => 'ID of the funding.'
         ],
-        'ids' =>  [
-            'description'       => 'Identifiers of the targeted invoices.',
+        'ids' => [
             'type'              => 'one2many',
             'foreign_object'    => 'sale\pay\Funding',
+            'description'       => 'Identifiers of the targeted invoices.',
             'default'           => []
-        ],
+        ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'dispatch']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\dispatch\Dispatcher          $dispatch
+ * @var \equal\php\Context $context
  */
-list($context, $dispatch) = [ $providers['context'], $providers['dispatch']];
+['context' => $context] = $providers;
 
 
 if(empty($params['ids'])) {
     if(!isset($params['id']) || $params['id'] <= 0) {
-        throw new Exception('funding_invalid_id', QN_ERROR_INVALID_PARAM);
+        throw new Exception('funding_invalid_id', EQ_ERROR_INVALID_PARAM);
     }
 
     $params['ids'][] = $params['id'];
@@ -62,6 +61,7 @@ foreach($fundings as $funding) {
 }
 
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->status(204)
     ->send();

@@ -1,33 +1,36 @@
 <?php
 
-use learn\UserAccess;
 use learn\Module;
+use learn\UserAccess;
 
-list($params, $providers) = announce([
-    'description' => "Returns a fully loaded JSON formatted single module.",
-    'params' => [
+[$params, $providers] = eQual::announce([
+    'description'   => "Returns a fully loaded JSON formatted single module.",
+    'params'        => [
         'id' => [
-            'description' => 'Module identifier (id field).',
-            'type' => 'integer',
-            'required' => true
+            'type'          => 'integer',
+            'description'   => 'Module identifier (id field).',
+            'required'      => true
         ],
         'lang' => [
-            'description' => 'Language requested for multilang values.',
-            'type' => 'string',
-            'default' => constant('DEFAULT_LANG')
+            'type'          => 'string',
+            'description'   => 'Language requested for multilang values.',
+            'default'       => constant('DEFAULT_LANG')
         ]
     ],
-    'response' => [
-        'content-type' => 'application/json',
-        'charset' => 'utf-8',
+    'response'      => [
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
         'accept-origin' => '*',
         // 'cacheable'     => true,
         'expires' => 3600
     ],
-    'providers' => ['context', 'orm', 'auth']
+    'providers'     => ['context', 'auth']
 ]);
 
-list($context, $orm) = [$providers['context'], $providers['orm']];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 /*
     Retrieve current user id
@@ -142,9 +145,10 @@ $module = $search->read([
     ->first(true);
 
 if (!$module) {
-    throw new Exception("unknown_entity", QN_ERROR_INVALID_PARAM);
+    throw new Exception("unknown_entity", EQ_ERROR_INVALID_PARAM);
 }
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body($module)
     ->send();

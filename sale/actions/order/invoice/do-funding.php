@@ -5,38 +5,36 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-use sale\pay\Funding;
 use sale\accounting\invoice\SaleInvoice;
 use sale\order\Order;
+use sale\pay\Funding;
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Generate the funding for the (non-proforma) given invoice. And, in case of balance invoice, attaches non-invoiced (partially) paid fundings to it.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the invoice for which to create the funding(s).',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the invoice for which to create the funding(s).',
             'min'           => 1,
             'required'      => true
-        ],
+        ]
     ],
-    'access' => [
-        'visibility'        => 'protected',
-        'groups'            => ['order.default.user'],
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['order.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm', 'cron', 'auth']
+    'providers'     => ['context', 'cron', 'auth']
 ]);
+
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\orm\ObjectManager            $orm
- * @var \equal\cron\Scheduler               $cron
- * @var \equal\auth\AuthenticationManager   $auth
+ * @var \equal\php\Context $context
  */
-list($context, $orm) = [$providers['context'], $providers['orm']];
+['context' => $context] = $providers;
 
 $invoice = SaleInvoice::id($params['id'])
     ->update(['balance' => null])
@@ -47,7 +45,7 @@ $invoice = SaleInvoice::id($params['id'])
     ->first(true);
 
 if($invoice['status'] != 'posted') {
-    throw new Exception("incompatible_status", QN_ERROR_INVALID_PARAM);
+    throw new Exception("incompatible_status", EQ_ERROR_INVALID_PARAM);
 }
 
 
@@ -111,6 +109,7 @@ if(is_null($invoice['funding_id'])) {
     }
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

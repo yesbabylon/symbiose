@@ -10,28 +10,31 @@ use sale\order\Order;
 use sale\pay\Funding;
 
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Reverse an invoice by creating a credit note (only invoices -not credit notes- can be reversed).",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the invoice to reverse.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the invoice to reverse.',
             'min'           => 1,
             'required'      => true
-        ],
+        ]
     ],
-    'access' => [
-        'groups'            => ['order.default.user'],
+    'access'        => [
+        'groups'        => ['order.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm']
+    'providers'     => ['context']
 ]);
 
-list($context, $orm) = [$providers['context'], $providers['orm']];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 
 $invoice = SaleInvoice::id($params['id'])
@@ -48,16 +51,16 @@ $invoice = SaleInvoice::id($params['id'])
     ->first(true);
 
 if(!$invoice) {
-    throw new Exception("unknown_invoice", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_invoice", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if($invoice['invoice_type'] != 'invoice') {
-    throw new Exception("incompatible_type", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("incompatible_type", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 
 if($invoice['status'] != 'posted') {
-    throw new Exception("incompatible_status", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("incompatible_status", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 SaleInvoice::id($params['id'])->transition('cancel');
@@ -80,6 +83,7 @@ if(!$invoice['is_downpayment'] && isset($invoice['order_id'])) {
         ->update(['is_invoiced' => false]);
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

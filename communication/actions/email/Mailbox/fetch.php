@@ -8,28 +8,28 @@
 use communication\email\Mailbox;
 
 [$params, $providers] = eQual::announce([
-    'description'	=>	"Fetch the new emails of a given Mailbox.",
-    'params' 		=>	[
-        'id' =>  [
-            'type'             => 'many2one',
-            'foreign_object'   => 'communication\email\Mailbox',
-            'description'      => "Identifier of the Mailbox.",
-            'required'         => true
+    'description'   => "Fetch the new emails of a given Mailbox.",
+    'params'        => [
+        'id' => [
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\email\Mailbox',
+            'description'       => "Identifier of the Mailbox.",
+            'required'          => true
         ]
     ],
     'access'        => [
-        'visibility' => 'public'
+        'visibility'    => 'public'
     ],
     'response'      => [
-        'content-type'      => 'application/json',
-        'charset'           => 'utf-8',
-        'accept-origin'     => '*'
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
+        'accept-origin' => '*'
     ],
     'providers'     => ['context']
 ]);
 
 /**
- * @var equal\php\Context   $context
+ * @var \equal\php\Context $context
  */
 ['context' => $context] = $providers;
 
@@ -69,6 +69,7 @@ else {
     throw new Exception('unknown_auth_type', EQ_ERROR_INVALID_CONFIG);
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

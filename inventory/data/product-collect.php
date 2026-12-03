@@ -5,47 +5,39 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-
 use equal\orm\Domain;
 use inventory\Product;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for Products: returns a collection of Reports according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
-            'description'   => 'name',
-            'type'          => 'string',
-            'default'       => 'inventory\Product'
+        'entity' => [
+            'type'              => 'string',
+            'description'       => 'name',
+            'default'           => 'inventory\Product'
         ],
-
         'is_internal' => [
             'type'              => 'string',
             'description'       => 'The product is internal?.',
             'selection'         => ['all','yes', 'no']
         ],
-
-        'customer_id'=> [
+        'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
             'description'       => 'Customer of the product.',
             'visible'           => ['is_internal','=', 'yes']
         ],
-
         'server_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'infra\server\Server',
-            'description'       => 'Server used by product.',
+            'description'       => 'Server used by product.'
         ],
-
         'service_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'inventory\service\Service',
-            'description'       => 'Services used by product.',
-        ],
-
-
+            'description'       => 'Services used by product.'
+        ]
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -54,10 +46,11 @@ list($params, $providers) = eQual::announce([
     ],
     'providers'     => ['context']
 ]);
+
 /**
  * @var \equal\php\Context $context
  */
-$context = $providers['context'];
+['context' => $context] = $providers;
 
 //   Add conditions to the domain to consider advanced parameters
 $domain = [];
@@ -91,6 +84,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

@@ -3,25 +3,28 @@ use learn\UserAccess;
 use learn\UserStatus;
 
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Returns a list of all modules for a given pack, enriched with current user status.",
     'deprecated'    => true,
     'params'        => [
-        'course_id' =>  [
-            'description'   => 'Course identifier (id field).',
+        'course_id' => [
             'type'          => 'integer',
+            'description'   => 'Course identifier (id field).',
             'required'      => true
-        ],
+        ]
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm', 'auth']
+    'providers'     => ['context', 'auth']
 ]);
 
-list($context, $orm) = [ $providers['context'], $providers['orm'] ];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 /*
     Retrieve current user id
@@ -90,6 +93,7 @@ foreach($modules as $index => $module) {
     $modules[$index]['percent'] = $percent;
 }
 
-$context->httpResponse()
-->body($modules)
-->send();
+$context
+    ->httpResponse()
+    ->body($modules)
+    ->send();

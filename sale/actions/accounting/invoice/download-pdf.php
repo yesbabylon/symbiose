@@ -7,26 +7,25 @@
 
 use sale\accounting\invoice\SaleInvoice;
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Download pdf of given invoice.',
     'params'        => [
         'id' => [
-            'description' => 'Identifier of the targeted invoice.',
-            'type'        => 'integer',
-            'min'         => 1,
-            'required'    => true
+            'type'          => 'integer',
+            'description'   => 'Identifier of the targeted invoice.',
+            'min'           => 1,
+            'required'      => true
         ],
-
-        'mode' =>  [
-            'description' => 'Mode in which document has to be rendered: grouped (default) or detailed.',
-            'type'        => 'string',
-            'selection'   => ['grouped', 'detailed'],
-            'default'     => 'grouped'
+        'mode' => [
+            'type'          => 'string',
+            'description'   => 'Mode in which document has to be rendered: grouped (default) or detailed.',
+            'selection'     => ['grouped', 'detailed'],
+            'default'       => 'grouped'
         ]
     ],
     'access'        => [
-        'visibility' => 'protected',
-        'groups'     => ['sale.default.users'],
+        'visibility'    => 'protected',
+        'groups'        => ['sale.default.users']
     ],
     'response'      => [
         'accept-origin' => '*',
@@ -35,15 +34,17 @@ list($params, $providers) = announce([
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $invoice = SaleInvoice::id($params['id'])
     ->read(['id'])
     ->first();
 
 if(empty($invoice)) {
-    throw new Exception('invoice_unknown', QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception('invoice_unknown', EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 $output = eQual::run('get', 'sale_accounting_invoice_SaleInvoice_render-pdf', [
@@ -51,7 +52,8 @@ $output = eQual::run('get', 'sale_accounting_invoice_SaleInvoice_render-pdf', [
     'mode' => $params['mode']
 ]);
 
-$context->httpResponse()
-        ->header('Content-Disposition', 'inline; filename="invoice.pdf"')
-        ->body($output)
-        ->send();
+$context
+    ->httpResponse()
+    ->header('Content-Disposition', 'inline; filename="invoice.pdf"')
+    ->body($output)
+    ->send();

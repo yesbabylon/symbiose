@@ -19,7 +19,9 @@ use PhpOffice\PhpSpreadsheet\Shared\Date as XlsDate;
             'required'          => true
         ]
     ],
-    'access'        => ['visibility' => 'protected'],
+    'access'        => [
+        'visibility'    => 'protected'
+    ],
     'response'      => [
         'accept-origin' => '*',
         'content-type'  => 'application/json',
@@ -28,6 +30,9 @@ use PhpOffice\PhpSpreadsheet\Shared\Date as XlsDate;
     'providers'     => ['context']
 ]);
 
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $import = BankStatementImport::id($params['id'])
@@ -202,6 +207,7 @@ foreach($rows as $row) {
     ];
 }
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body(array_values($statements))
     ->send();

@@ -13,8 +13,8 @@ use Symfony\Component\Intl\Countries;
     'params'        => [
         'id' => [
             'type'              => 'many2one',
-            'description'       => 'Identifier of the targeted ContactImport object.',
             'foreign_object'    => 'exchange\import\identity\ContactImport',
+            'description'       => 'Identifier of the targeted ContactImport object.',
             'required'          => true
         ]
     ],

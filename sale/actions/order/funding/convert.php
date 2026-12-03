@@ -4,27 +4,28 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2024
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
-use sale\pay\Funding;
+
+use core\setting\Setting;
 use sale\accounting\invoice\SaleInvoice;
 use sale\accounting\invoice\SaleInvoiceLine;
 use sale\accounting\invoice\SaleInvoiceLineGroup;
 use sale\catalog\Product;
+use sale\pay\Funding;
 use sale\price\Price;
 use sale\price\PriceList;
-use core\setting\Setting;
 
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Convert given funding to a downpayment invoice.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the funding to be converted.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the funding to be converted.',
             'required'      => true
         ]
     ],
-    'access' => [
-        'groups'            => ['order.default.user'],
+    'access'        => [
+        'groups'        => ['order.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -35,9 +36,9 @@ list($params, $providers) = eQual::announce([
 ]);
 
 /**
- * @var \equal\php\Context                  $context
+ * @var \equal\php\Context $context
  */
-list($context) = [$providers['context']];
+['context' => $context] = $providers;
 
 $downpayment_sku = Setting::get_value('sale', 'accounting', 'downpayment_sku');
 if(!$downpayment_sku) {
@@ -55,21 +56,21 @@ $funding = Funding::id($params['id'])
                     ->first(true);
 
 if(!$funding) {
-    throw new Exception("unknown_funding", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_funding", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if($funding['type'] == 'invoice') {
-    throw new Exception("incompatible_status", QN_ERROR_INVALID_PARAM);
+    throw new Exception("incompatible_status", EQ_ERROR_INVALID_PARAM);
 }
 
 $downpayment_sku = Setting::get_value('sale', 'accounting', 'downpayment_sku');
 if (!$downpayment_sku) {
-    throw new Exception("missing_setting_downpayment", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("missing_setting_downpayment", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 $downpayment_product = Product::search(['sku', '=', $downpayment_sku])->read(['id','name'])->first(true);
 if (empty($downpayment_product)) {
-    throw new Exception("unknown_product", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_product", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 $order = $funding['order_id'];
@@ -132,6 +133,7 @@ SaleInvoiceLine::create([
 Funding::id($funding['id'])->update(['funding_type' => 'invoice', 'invoice_id' => $invoice['id']]);
 
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

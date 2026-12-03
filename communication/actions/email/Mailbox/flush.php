@@ -9,28 +9,28 @@ use communication\email\Email;
 use communication\email\Mailbox;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Send pending outgoing emails for a given Mailbox.',
-    'params' => [
+    'description'   => 'Send pending outgoing emails for a given Mailbox.',
+    'params'        => [
         'id' => [
-            'type'            => 'many2one',
-            'foreign_object'  => 'communication\\email\\Mailbox',
-            'description'     => 'Identifier of the mailbox to flush.',
-            'required'        => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\\email\\Mailbox',
+            'description'       => 'Identifier of the mailbox to flush.',
+            'required'          => true
         ]
     ],
-    'access' => [
-        'visibility' => 'protected'
+    'access'        => [
+        'visibility'    => 'protected'
     ],
-    'response' => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var equal\php\Context $context
+ * @var \equal\php\Context $context
  */
 ['context' => $context] = $providers;
 
@@ -137,6 +137,7 @@ foreach($emails as $email) {
     );
 }
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->status(204)
     ->send();

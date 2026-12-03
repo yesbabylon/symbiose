@@ -4,46 +4,46 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2024
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
-use sale\order\Order;
-use core\setting\Setting;
 
-list($params, $providers) = eQual::announce([
+use core\setting\Setting;
+use sale\order\Order;
+
+[$params, $providers] = eQual::announce([
     'description'   => "Update the status of given order to 'option'.",
     'params'        => [
-        'id' =>  [
-            'description'   => 'Identifier of the targeted order.',
+        'id' => [
             'type'          => 'integer',
+            'description'   => 'Identifier of the targeted order.',
             'min'           => 1,
             'required'      => true
         ],
-        'no_expiry' =>  [
-            'description'   => 'The option will remain active without time limit.',
+        'no_expiry' => [
             'type'          => 'boolean',
+            'description'   => 'The option will remain active without time limit.',
             'default'       => false
         ],
-        'days_expiry' =>  [
-            'description'   => 'The number of days for the option to expire.',
+        'days_expiry' => [
             'type'          => 'integer',
-            'default'       =>  Setting::get_value('sale', 'order', 'option.validity', 10)
-        ],
+            'description'   => 'The number of days for the option to expire.',
+            'default'       => Setting::get_value('sale', 'order', 'option.validity', 10)
+        ]
     ],
-    'access' => [
-        'visibility'        => 'protected',
-        'groups'            => ['order.default.user']
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['order.default.user']
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\orm\ObjectManager            $orm
+ * @var \equal\php\Context $context
  */
-list($context, $orm) = [$providers['context'], $providers['orm']];
+['context' => $context] = $providers;
 
 $order = Order::id($params['id'])
     ->read([
@@ -55,11 +55,11 @@ $order = Order::id($params['id'])
     ->first(true);
 
 if(!$order) {
-    throw new Exception("unknown_order", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_order", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if($order['status'] != 'quote') {
-    throw new Exception("incompatible_status", QN_ERROR_INVALID_PARAM);
+    throw new Exception("incompatible_status", EQ_ERROR_INVALID_PARAM);
 }
 
 $days_expiry = $params['days_expiry'];
@@ -77,6 +77,7 @@ else {
 
 Order::id($params['id'])->update(['status' => 'option']);
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

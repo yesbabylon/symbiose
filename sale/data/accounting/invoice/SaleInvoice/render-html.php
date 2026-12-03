@@ -4,65 +4,64 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2024
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
+
 use core\setting\Setting;
 use equal\data\DataFormatter;
 use sale\accounting\invoice\SaleInvoice;
-use Twig\TwigFilter;
 use Twig\Environment as TwigEnvironment;
-use Twig\Loader\FilesystemLoader as TwigFilesystemLoader;
-use Twig\Extra\Intl\IntlExtension;
 use Twig\Extension\ExtensionInterface;
+use Twig\Extra\Intl\IntlExtension;
+use Twig\Loader\FilesystemLoader as TwigFilesystemLoader;
+use Twig\TwigFilter;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Generate an html view of given invoice.',
     'params'        => [
         'id' => [
-            'description' => 'Identifier of the targeted invoice.',
-            'type'        => 'integer',
-            'min'         => 1,
-            'required'    => true
+            'type'          => 'integer',
+            'description'   => 'Identifier of the targeted invoice.',
+            'min'           => 1,
+            'required'      => true
         ],
-
         'mode' => [
-            'deprecated'  => true,
-            'description' => 'Mode in which document has to be rendered: grouped (default) or detailed.',
-            'help'        => 'Modes: "simple" displays all lines without groups, "detailed" displays all lines by group and "grouped" displays only groups by vat rate.',
-            'type'        => 'string',
-            'selection'   => ['simple', 'grouped', 'detailed'],
-            'default'     => 'simple'
+            'type'          => 'string',
+            'description'   => 'Mode in which document has to be rendered: grouped (default) or detailed.',
+            'deprecated'    => true,
+            'help'          => 'Modes: "simple" displays all lines without groups, "detailed" displays all lines by group and "grouped" displays only groups by vat rate.',
+            'selection'     => ['simple', 'grouped', 'detailed'],
+            'default'       => 'simple'
         ],
-
         'debug' => [
-            'type'        => 'boolean',
-            'default'     => false
+            'type'          => 'boolean',
+            'default'       => false
         ],
-
         'view_id' => [
-            'description' => 'View id of the template to use.',
-            'type'        => 'string',
-            'default'     => 'print.default'
+            'type'          => 'string',
+            'description'   => 'View id of the template to use.',
+            'default'       => 'print.default'
         ],
-
-        'lang' =>  [
-            'description' => 'Language in which labels and multilang field have to be returned (2 letters ISO 639-1).',
-            'type'        => 'string'
+        'lang' => [
+            'type'          => 'string',
+            'description'   => 'Language in which labels and multilang field have to be returned (2 letters ISO 639-1).'
         ]
     ],
     'access'        => [
-        'visibility' => 'protected',
-        'groups'     => ['sale.default.users'],
+        'visibility'    => 'protected',
+        'groups'        => ['sale.default.users']
     ],
     'response'      => [
         'content-type'  => 'text/html',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context'],
-    'constants'     => ['L10N_TIMEZONE', 'L10N_LOCALE']
+    'constants'     => ['L10N_TIMEZONE', 'L10N_LOCALE'],
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $getInvoiceLines = function($invoice) {
     $lines = [];
@@ -357,6 +356,7 @@ catch(Exception $e) {
     throw new Exception($e->getMessage(), EQ_ERROR_INVALID_CONFIG);
 }
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body($html)
     ->send();

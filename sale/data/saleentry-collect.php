@@ -11,39 +11,33 @@ use equal\orm\Domain;
     'description'   => 'Advanced search for Sale Entry: returns a collection of Sale Entries according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
+        'entity' => [
             'type'              => 'string',
             'description'       => 'Full name (including namespace) of the class to return.',
             'default'           => 'sale\SaleEntry'
         ],
-
-        'customer_id'=> [
+        'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
             'description'       => 'The Customer to who refers the item.',
             'min'               => 1
         ],
-
-        'product_id'=> [
+        'product_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\catalog\Product',
             'description'       => 'Product of the catalog sale.',
             'min'               => 1
         ],
-
         'is_billable' => [
             'type'              => 'boolean',
             'description'       => 'Can be billed to the customer.',
             'default'           => null
         ],
-
         'has_receivable' => [
             'type'              => 'boolean',
             'description'       => 'The entry is linked to a receivable entry.',
             'default'           => null
         ]
-
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -53,8 +47,10 @@ use equal\orm\Domain;
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $domain = [];
 
@@ -80,6 +76,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

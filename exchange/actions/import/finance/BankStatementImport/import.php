@@ -5,9 +5,9 @@
     Licensed under the GNU AGPL v3 License - https://www.gnu.org/licenses/agpl-3.0.html
 */
 
-use exchange\import\finance\BankStatementImport;
 use document\document\Document;
 use document\document\DocumentType;
+use exchange\import\finance\BankStatementImport;
 use finance\bank\BankStatement;
 use finance\bank\BankStatementLine;
 use PhpOffice\PhpSpreadsheet\Shared\Date as XlsDate;
@@ -23,11 +23,19 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
             'required'          => true
         ]
     ],
-    'access'        => ['visibility' => 'protected'],
-    'response'      => ['accept-origin' => '*', 'content-type' => 'application/json'],
+    'access'        => [
+        'visibility'    => 'protected'
+    ],
+    'response'      => [
+        'accept-origin' => '*',
+        'content-type'  => 'application/json'
+    ],
     'providers'     => ['context']
 ]);
 
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $import = BankStatementImport::id($params['id'])
@@ -51,7 +59,10 @@ $result = [
 ];
 
 if($result['errors'] > 0) {
-    $context->httpResponse()->body($result)->send();
+    $context
+        ->httpResponse()
+        ->body($result)
+        ->send();
     return;
 }
 
@@ -95,6 +106,8 @@ $buildStatementXlsx = static function(array $statement): string {
         $identifier = (string) $iban;
         return $suffix ? $identifier.'-'.$suffix : $identifier;
     };
+
+    $binary = '';
 
     $spreadsheet = new Spreadsheet();
     try {
@@ -151,7 +164,6 @@ $buildStatementXlsx = static function(array $statement): string {
             if($binary === false) {
                 throw new Exception('unable_to_read_xlsx_stream', EQ_ERROR_INVALID_PARAM);
             }
-            return $binary;
         }
         finally {
             fclose($stream);
@@ -160,6 +172,8 @@ $buildStatementXlsx = static function(array $statement): string {
     finally {
         $spreadsheet->disconnectWorksheets();
     }
+
+    return $binary;
 };
 
 $created_statement_ids = [];
@@ -267,4 +281,7 @@ catch(Throwable $e) {
     trigger_error('APP::unable to import bank statements: '.$e->getMessage(), EQ_REPORT_ERROR);
 }
 
-$context->httpResponse()->body($result)->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

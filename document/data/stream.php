@@ -9,13 +9,13 @@ use document\document\Document;
             'required'  => true
         ]
     ],
-    'access' => [
-        'visibility' => 'public'
+    'access'        => [
+        'visibility'    => 'public'
     ],
-    'response' => [
+    'response'      => [
         'accept-origin' => '*'
     ],
-    'providers' => ['context', 'auth']
+    'providers'     => ['context', 'auth']
 ]);
 
 /**
@@ -31,7 +31,7 @@ $collection = Document::search(['hash', '=', $params['hash']]);
 $document = $collection->read(['document_visibility'])->first();
 
 if(!$document) {
-    throw new Exception("document_unknown", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("document_unknown", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 if(($document['document_visibility'] ?? 'organization') !== 'public') {
@@ -68,7 +68,8 @@ if($http_range) {
         }
 
         if($start > $end || $end >= $size) {
-            $context->httpResponse()
+            $context
+                ->httpResponse()
                 ->status(416)
                 ->header('Content-Range', "bytes */$size")
                 ->send();

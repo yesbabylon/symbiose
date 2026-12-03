@@ -5,30 +5,32 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
+use sale\price\Price;
 use sale\subscription\Subscription;
 use sale\subscription\SubscriptionEntry;
-use sale\price\Price;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Create an entry from a subscription.',
-    'params'      => [
-        'id' =>  [
-            'description'       => 'ID of the subscription.',
+    'description'   => 'Create an entry from a subscription.',
+    'params'        => [
+        'id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\subscription\Subscription',
+            'description'       => 'ID of the subscription.',
             'required'          => true
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context']
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $subscription = Subscription::id($params['id'])
     ->read([
@@ -117,6 +119,7 @@ if(!$subscriptionEntry) {
     $subscriptionEntry = $subscriptionEntry->first();
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

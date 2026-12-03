@@ -8,48 +8,43 @@
 use equal\orm\Domain;
 use sale\customer\Customer;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Advanced search for Customer: returns a collection of Reports according to extra parameters.',
-    'extends'     => 'sale_customer_customer-collect',
-    'params'      => [
-
+[$params, $providers] = eQual::announce([
+    'description'   => 'Advanced search for Customer: returns a collection of Reports according to extra parameters.',
+    'extends'       => 'sale_customer_customer-collect',
+    'params'        => [
         'product_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'inventory\Product',
-            'description'    => 'Product to which the customer.'
+            'type'              => 'many2one',
+            'foreign_object'    => 'inventory\Product',
+            'description'       => 'Product to which the customer.'
         ],
-
         'software_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'inventory\Software',
-            'description'    => 'Software to which the customer.'
+            'type'              => 'many2one',
+            'foreign_object'    => 'inventory\Software',
+            'description'       => 'Software to which the customer.'
         ],
-
         'service_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'inventory\service\Service',
-            'description'    => 'Service to which the customer.'
+            'type'              => 'many2one',
+            'foreign_object'    => 'inventory\service\Service',
+            'description'       => 'Service to which the customer.'
         ],
-
         'subscription_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'sale\subscription\Subscription',
-            'description'    => 'Customer to which the subscription belongs.',
-        ],
-
+            'type'              => 'many2one',
+            'foreign_object'    => 'sale\subscription\Subscription',
+            'description'       => 'Customer to which the subscription belongs.'
+        ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context']
+    'providers'     => ['context']
 ]);
 
 /**
  * @var \equal\php\Context $context
  */
-$context = $providers['context'];
+['context' => $context] = $providers;
 
 $columns_param_keys_map = [
     'products_ids'      => 'product_id',
@@ -69,6 +64,7 @@ foreach($columns_param_keys_map as $column => $param_key) {
 
 $result = eQual::run('get', 'sale_customer_customer-collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

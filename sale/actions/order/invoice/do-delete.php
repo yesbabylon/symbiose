@@ -7,13 +7,13 @@
 
 use sale\accounting\invoice\SaleInvoice;
 use sale\pay\Funding;
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Cancel given invoices, can keep or cancel linked receivables.',
     'params'        => [
-        'id' =>  [
-            'type'              => 'integer',
-            'description'       => 'Identifier of the targeted invoice.'
-        ],
+        'id' => [
+            'type'          => 'integer',
+            'description'   => 'Identifier of the targeted invoice.'
+        ]
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -23,7 +23,10 @@ list($params, $providers) = eQual::announce([
     'providers'     => ['context']
 ]);
 
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 if(!isset($params['id']) || $params['id'] <= 0) {
     throw new Exception('invoice_invalid_id', EQ_ERROR_INVALID_PARAM);
@@ -45,6 +48,7 @@ if($invoice['is_downpayment']) {
 
 SaleInvoice::id($invoice['id'])->delete(true);
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

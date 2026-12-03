@@ -10,34 +10,37 @@ use purchase\supplier\SupplierContact;
 use sale\customer\CustomerContact;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Return contact counts by contact type or related alert category for the Contacts dashboard.',
-    'extends'     => 'core_model_collect',
-    'params'      => [
+    'description'   => 'Return contact counts by contact type or related alert category for the Contacts dashboard.',
+    'extends'       => 'core_model_collect',
+    'params'        => [
         'entity' => [
-            'description' => 'Entity represented by the dashboard summary.',
-            'type'        => 'string',
-            'default'     => 'identity\contacts\collect-summary'
+            'type'          => 'string',
+            'description'   => 'Entity represented by the dashboard summary.',
+            'default'       => 'identity\contacts\collect-summary'
         ],
         'type' => [
-            'description' => 'Contact type or related alert category.',
-            'type'        => 'string',
-            'selection'   => ['internal', 'customers', 'suppliers', 'duplicates', 'incomplete'],
-            'readonly'    => true
+            'type'          => 'string',
+            'description'   => 'Contact type or related alert category.',
+            'selection'     => ['internal', 'customers', 'suppliers', 'duplicates', 'incomplete'],
+            'readonly'      => true
         ],
         'total' => [
-            'description' => 'Number of contacts for the type or alert category.',
-            'type'        => 'integer',
-            'readonly'    => true
+            'type'          => 'integer',
+            'description'   => 'Number of contacts for the type or alert category.',
+            'readonly'      => true
         ]
     ],
-    'response' => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $result = [
@@ -70,7 +73,8 @@ $result = [
     ]
 ];
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->header('X-Total-Count', count($result))
     ->body($result)
     ->send();

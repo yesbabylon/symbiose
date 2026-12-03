@@ -12,48 +12,50 @@ use Twig\Environment as TwigEnvironment;
 use Twig\Loader\FilesystemLoader as TwigFilesystemLoader;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Generate an HTML view of a service account report.',
-    'params'      => [
+    'description'   => 'Generate an HTML view of a service account report.',
+    'params'        => [
         'id' => [
-            'description'    => 'Identifier of the report to render.',
-            'type'           => 'many2one',
-            'foreign_object' => 'sale\serviceaccount\Report',
-            'required'       => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'sale\serviceaccount\Report',
+            'description'       => 'Identifier of the report to render.',
+            'required'          => true
         ],
         'details' => [
-            'description' => 'Display the details of time entries.',
-            'type'        => 'boolean',
-            'default'     => true
+            'type'              => 'boolean',
+            'description'       => 'Display the details of time entries.',
+            'default'           => true
         ],
         'logs' => [
-            'description' => 'Display point calculation logs.',
-            'type'        => 'boolean',
-            'default'     => false
+            'type'              => 'boolean',
+            'description'       => 'Display point calculation logs.',
+            'default'           => false
         ],
         'view_id' => [
-            'description' => 'View id of the template to use.',
-            'type'        => 'string',
-            'default'     => 'print.default'
+            'type'              => 'string',
+            'description'       => 'View id of the template to use.',
+            'default'           => 'print.default'
         ],
         'lang' => [
-            'description' => 'Language in which labels and multilang fields are rendered (2 letters ISO 639-1).',
-            'type'        => 'string'
+            'type'              => 'string',
+            'description'       => 'Language in which labels and multilang fields are rendered (2 letters ISO 639-1).'
         ]
     ],
-    'access' => [
-        'visibility' => 'protected',
-        'groups'     => ['sale.default.users']
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['sale.default.users']
     ],
-    'response' => [
+    'response'      => [
         'accept-origin' => '*',
         'content-type'  => 'text/html',
         'charset'       => 'utf-8'
     ],
-    'providers' => ['context'],
-    'constants' => ['DEFAULT_LANG', 'L10N_TIMEZONE']
+    'constants'     => ['DEFAULT_LANG', 'L10N_TIMEZONE'],
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $language_report = Report::id($params['id'])
@@ -480,6 +482,7 @@ catch(Throwable $throwable) {
     throw new Exception('report_rendering_failed', EQ_ERROR_INVALID_CONFIG);
 }
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body($html)
     ->send();

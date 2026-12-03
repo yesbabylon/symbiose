@@ -29,7 +29,7 @@ use infra\server\Server;
         ]
     ],
     'access'        => [
-        'visibility' => 'protected'
+        'visibility'    => 'protected'
     ],
     'response'      => [
         'content-type'  => 'application/json',

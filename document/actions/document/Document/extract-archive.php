@@ -17,8 +17,8 @@ use document\document\Document;
         ],
         'allowed_extensions' => [
             'type'              => 'array',
-            'default'           => [],
-            'description'       => 'Lowercase filename extensions to extract. An empty list accepts every non-ZIP file.'
+            'description'       => 'Lowercase filename extensions to extract. An empty list accepts every non-ZIP file.',
+            'default'           => []
         ]
     ],
     'access'        => [
@@ -32,7 +32,9 @@ use document\document\Document;
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $document = Document::id($params['id'])

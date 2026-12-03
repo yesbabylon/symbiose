@@ -7,16 +7,16 @@
 
 use sale\subscription\Subscription;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Update expiration and verify subscription expiration.',
-    'params'      => [
-        'id' =>  [
-            'description' => 'ID of the subscription.',
-            'type'        => 'integer',
-            'required'    => true
+[$params, $providers] = eQual::announce([
+    'description'   => 'Update expiration and verify subscription expiration.',
+    'params'        => [
+        'id' => [
+            'type'          => 'integer',
+            'description'   => 'ID of the subscription.',
+            'required'      => true
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
@@ -25,10 +25,10 @@ list($params, $providers) = eQual::announce([
 ]);
 
 /**
- * @var \equal\php\Context                  $context
- * @var \equal\dispatch\Dispatcher          $dispatch
+ * @var \equal\php\Context          $context
+ * @var \equal\dispatch\Dispatcher  $dispatch
  */
-list($context, $dispatch) = [ $providers['context'], $providers['dispatch']];
+['context' => $context, 'dispatch' => $dispatch] = $providers;
 
 $subscription = Subscription::id($params['id'])
     ->read(['is_expired', 'has_upcoming_expiry'])
@@ -49,4 +49,3 @@ else {
 $httpResponse
     ->body($result)
     ->send();
-

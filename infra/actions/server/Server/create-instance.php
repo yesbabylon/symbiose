@@ -103,7 +103,7 @@ use inventory\Product;
         ]
     ],
     'access'        => [
-        'visibility' => 'protected'
+        'visibility'    => 'protected'
     ],
     'response'      => [
         'content-type'  => 'application/json',

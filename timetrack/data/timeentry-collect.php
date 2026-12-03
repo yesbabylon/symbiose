@@ -7,88 +7,88 @@
 
 use equal\orm\Domain;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Advanced search for Time Entries: returns a collection of Reports according to extra parameters.',
-    'extends'     => 'core_model_collect',
-    'params'      => [
+[$params, $providers] = eQual::announce([
+    'description'   => 'Advanced search for Time Entries: returns a collection of Reports according to extra parameters.',
+    'extends'       => 'core_model_collect',
+    'params'        => [
         'entity' => [
-            'description' => 'Full name (including namespace) of the class to return.',
-            'type'        => 'string',
-            'default'     => 'timetrack\TimeEntry'
+            'type'              => 'string',
+            'description'       => 'Full name (including namespace) of the class to return.',
+            'default'           => 'timetrack\TimeEntry'
         ],
         'description' => [
-            'description'    => 'Display only entries matching the given description',
-            'type'           => 'string'
+            'type'              => 'string',
+            'description'       => 'Display only entries matching the given description'
         ],
         'user_id' => [
-            'description'    => 'Display only entries of selected user',
-            'type'           => 'many2one',
-            'foreign_object' => 'core\User'
+            'type'              => 'many2one',
+            'foreign_object'    => 'core\User',
+            'description'       => 'Display only entries of selected user'
         ],
         'date_from' => [
-            'description'    => 'Display only entries that occurred after selected date',
-            'type'           => 'date',
+            'type'              => 'date',
+            'description'       => 'Display only entries that occurred after selected date'
         ],
         'date_to' => [
-            'description'    => 'Display only entries that occurred before selected date',
-            'type'           => 'date',
+            'type'              => 'date',
+            'description'       => 'Display only entries that occurred before selected date'
         ],
         'customer_id' => [
-            'description'    => 'Display only entries of selected customer',
-            'type'           => 'many2one',
-            'foreign_object' => 'sale\customer\Customer',
-            'domain'         => ['is_active', '=', true]
+            'type'              => 'many2one',
+            'foreign_object'    => 'sale\customer\Customer',
+            'description'       => 'Display only entries of selected customer',
+            'domain'            => ['is_active', '=', true]
         ],
         'project_id' => [
-            'description'    => 'Display only entries of selected project',
-            'type'           => 'many2one',
-            'foreign_object' => 'timetrack\Project'
+            'type'              => 'many2one',
+            'foreign_object'    => 'timetrack\Project',
+            'description'       => 'Display only entries of selected project'
         ],
         'origin' => [
-            'description'    => 'Display only entries of selected origin',
-            'type'           => 'string',
-            'selection'      => [
+            'type'              => 'string',
+            'description'       => 'Display only entries of selected origin',
+            'selection'         => [
                 'all',
                 'project',
                 'backlog',
                 'email',
                 'support'
             ],
-            'default'        => 'all'
+            'default'           => 'all'
         ],
         'has_receivable' => [
-            'description'    => 'Filter entries on has receivable',
-            'type'           => 'boolean',
+            'type'              => 'boolean',
+            'description'       => 'Filter entries on has receivable'
         ],
         'is_billable' => [
-            'description'    => 'Filter entries on is billable',
-            'type'           => 'boolean',
+            'type'              => 'boolean',
+            'description'       => 'Filter entries on is billable'
         ],
         'status' => [
-            'description'    => 'Filter entries on status',
-            'type'           => 'string',
-            'selection'      => [
+            'type'              => 'string',
+            'description'       => 'Filter entries on status',
+            'selection'         => [
                     'all',
                     'pending',
                     'submitted',
                     'approved',
                     'charged'
                 ],
-            'default'        => 'all'
+            'default'           => 'all'
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context']
+    'providers'     => ['context']
 ]);
 
 /**
  * @var \equal\php\Context $context
  */
-$context = $providers['context'];
+['context' => $context] = $providers;
 
 $domain = [ ['model', '=', 'timetrack\TimeEntry'] ];
 
@@ -152,6 +152,7 @@ $result = eQual::run('get', 'model_collect', [
         'limit'     => $params['limit']
     ], true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

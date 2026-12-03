@@ -4,41 +4,45 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2021
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
+
 use sale\pos\Order;
 
 // announce script and fetch parameters values
-list($params, $providers) = announce([
-    'description'	=>	"Provide a fully loaded tree for a given order.",
-    'params' 		=>	[
+[$params, $providers] = eQual::announce([
+    'description'   => "Provide a fully loaded tree for a given order.",
+    'params'        => [
         'id' => [
-            'description'   => 'Identifier of the order for which the tree is requested.',
             'type'          => 'integer',
+            'description'   => 'Identifier of the order for which the tree is requested.',
             'required'      => true
         ],
-        'variant' =>  [
-            'description'   => 'Type of tree being requested.',
+        'variant' => [
             'type'          => 'string',
+            'description'   => 'Type of tree being requested.',
             'selection'     => [
-                'lines',        // tree with order lines
-                'payments',     // tree with order payments
+                'lines',    // tree with order lines
+                'payments', // tree with order payments
                 'ticket'
             ],
             'default'       => 'lines'
         ]
     ],
-    'access' => [
-        'visibility'        => 'protected',
-        'groups'            => ['pos.default.user'],
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['pos.default.user']
     ],
-    'response' => [
-        'content-type'      => 'application/json',
-        'charset'           => 'utf-8',
-        'accept-origin'     => '*'
+    'response'      => [
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
+        'accept-origin' => '*'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
-list($context) = [$providers['context']];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 
 $tree = [];
@@ -196,11 +200,12 @@ switch($params['variant']) {
 $orders = Order::id($params['id'])->read($tree)->adapt('txt')->get(true);
 
 if(count($orders) === 0) {
-    throw new Exception("unknown_order", QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception("unknown_order", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 $order = reset($orders);
 
-$context->httpResponse()
-        ->body($order)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($order)
+    ->send();

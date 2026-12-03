@@ -1,37 +1,40 @@
 <?php
 use learn\UserAccess;
 
-list($params, $providers) = announce([
+[$params, $providers] = eQual::announce([
     'description'   => "Checks if a pack has been fully completed by current user.",
     'params'        => [
-        'course_id' =>  [
-            'description'   => 'Course identifier (id field).',
+        'course_id' => [
             'type'          => 'integer',
+            'description'   => 'Course identifier (id field).',
             'required'      => true
-        ],
+        ]
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm', 'auth']
+    'providers'     => ['context', 'auth']
 ]);
 
-list($context, $orm) = [ $providers['context'], $providers['orm'] ];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 /*
     Retrieve current user id
 */
 
 if(!isset($_COOKIE["wp_lms_user"]) || !is_numeric($_COOKIE["wp_lms_user"])) {
-    throw new Exception('unknown_user', QN_ERROR_NOT_ALLOWED);
+    throw new Exception('unknown_user', EQ_ERROR_NOT_ALLOWED);
 }
 
 $user_id = (int) $_COOKIE["wp_lms_user"];
 
 if($user_id <= 0) {
-    throw new Exception('unknown_user', QN_ERROR_NOT_ALLOWED);
+    throw new Exception('unknown_user', EQ_ERROR_NOT_ALLOWED);
 }
 
 
@@ -44,7 +47,7 @@ if($user_id > 3) {
     // check that the user is granted to access target module
     $access = UserAccess::search([ ['course_id', '=', $params['course_id']], ['user_id', '=', $user_id] ])->ids();
     if(!$access || !count($access)) {
-        throw new Exception('missing_licence', QN_ERROR_NOT_ALLOWED);
+        throw new Exception('missing_licence', EQ_ERROR_NOT_ALLOWED);
     }
 }
 
@@ -54,11 +57,12 @@ $access = UserAccess::search([ ['course_id', '=', $params['course_id']], ['user_
 $result = ['complete' => true];
 
 if(!$access) {
-    throw new Exception('unknown_program', QN_ERROR_UNKNOWN_OBJECT);
+    throw new Exception('unknown_program', EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 $result['complete'] = (bool) $access['is_complete'];
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

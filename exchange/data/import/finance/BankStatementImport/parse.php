@@ -16,7 +16,9 @@ use exchange\import\finance\BankStatementImport;
             'required'          => true
         ]
     ],
-    'access'        => ['visibility' => 'protected'],
+    'access'        => [
+        'visibility'    => 'protected'
+    ],
     'response'      => [
         'accept-origin' => '*',
         'content-type'  => 'application/json',
@@ -25,6 +27,9 @@ use exchange\import\finance\BankStatementImport;
     'providers'     => ['context']
 ]);
 
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $import = BankStatementImport::id($params['id'])
@@ -52,6 +57,7 @@ $result = eQual::run(
     ['id' => $params['id']]
 );
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body($result)
     ->send();

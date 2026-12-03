@@ -7,31 +7,27 @@
 
 use equal\orm\Domain;
 
-list($params, $providers) = eQual::announce([
+[$params, $providers] = eQual::announce([
     'description'   => 'Advanced search for billable Sale Entry: returns a collection of billable Sale Entries according to extra parameters.',
     'extends'       => 'core_model_collect',
     'params'        => [
-
-        'entity' =>  [
+        'entity' => [
             'type'              => 'string',
             'description'       => 'Full name (including namespace) of the class to return.',
             'default'           => 'sale\SaleEntry'
         ],
-
-        'customer_id'=> [
+        'customer_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\customer\Customer',
             'description'       => 'The Customer to who refers the item.',
             'min'               => 1
         ],
-
-        'product_id'=> [
+        'product_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\catalog\Product',
             'description'       => 'Product of the catalog sale.',
             'min'               => 1
         ]
-
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -41,8 +37,10 @@ list($params, $providers) = eQual::announce([
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $domain = [
     ['status', '=', 'approved'],
@@ -64,6 +62,7 @@ $params['domain'] = (new Domain($params['domain']))
 
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
-        ->body($result)
-        ->send();
+$context
+    ->httpResponse()
+    ->body($result)
+    ->send();

@@ -5,27 +5,29 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-
 use infra\service\Subscription;
 
 // announce script and fetch parameters values
-list($params, $providers) = announce([
-    'description'	=>	"Bulk update and verify subscription expiration.",
-    'params' 		=>	[
+[$params, $providers] = eQual::announce([
+    'description'   => "Bulk update and verify subscription expiration.",
+    'params'        => [
         'ids' => [
-            'description'       => 'List of subscription identifiers.',
-            'type'              => 'array'
+            'type'          => 'array',
+            'description'   => 'List of subscription identifiers.'
         ]
     ],
-    'response' => [
-        'content-type'      => 'application/json',
-        'charset'           => 'utf-8',
-        'accept-origin'     => '*'
+    'response'      => [
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
+        'accept-origin' => '*'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $expired_conditions = [
     ['date_to', '<', date('Y-m-d', time())],
@@ -78,6 +80,7 @@ if(!empty($should_be_updated_ids)) {
         eQual::run('do', 'infra_service_check-expiration', ['id' => $subscription_id]);
     }
 }
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

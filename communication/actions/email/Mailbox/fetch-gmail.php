@@ -10,13 +10,13 @@ use communication\email\Mailbox;
 use document\document\Document;
 
 [$params, $providers] = eQual::announce([
-    'description'	=>	"Fetch emails from a Gmail/Google Mailbox using Gmail API with OAuth2.",
-    'params' 		=>	[
-        'id' =>  [
-            'type'             => 'many2one',
-            'foreign_object'   => 'communication\email\Mailbox',
-            'description'      => "Identifier of the mailbox to fetch.",
-            'required'         => true
+    'description'   => "Fetch emails from a Gmail/Google Mailbox using Gmail API with OAuth2.",
+    'params'        => [
+        'id' => [
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\email\Mailbox',
+            'description'       => "Identifier of the mailbox to fetch.",
+            'required'          => true
         ]
     ],
     'access'        => [
@@ -31,7 +31,7 @@ use document\document\Document;
 ]);
 
 /**
- * @var equal\php\Context   $context
+ * @var \equal\php\Context $context
  */
 ['context' => $context] = $providers;
 

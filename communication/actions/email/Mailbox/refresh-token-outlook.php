@@ -9,37 +9,35 @@ use communication\email\Mailbox;
 use equal\http\HttpRequest;
 
 [$params, $providers] = eQual::announce([
-    'description'	=>	"Refresh the Outlook access token of a given Mailbox.",
-    'params' 		=>	[
-        'id' =>  [
-            'type'             => 'many2one',
-            'foreign_object'   => 'communication\email\Mailbox',
-            'required'         => true
+    'description'   => "Refresh the Outlook access token of a given Mailbox.",
+    'params'        => [
+        'id' => [
+            'type'              => 'many2one',
+            'foreign_object'    => 'communication\email\Mailbox',
+            'required'          => true
         ]
     ],
-    'constants'     => [
-        'BACKEND_URL',
-        'MS_OUTLOOK_CLIENT_ID',
-        'MS_OUTLOOK_CLIENT_SECRET'
-    ],
     'access'        => [
-        'visibility' => 'public'
+        'visibility'    => 'public'
     ],
     'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'auth', 'orm']
+    'constants'     => [
+        'BACKEND_URL',
+        'MS_OUTLOOK_CLIENT_ID',
+        'MS_OUTLOOK_CLIENT_SECRET'
+    ],
+    'providers'     => ['context']
 ]);
 
 
 /**
- * @var equal\php\Context                   $context
- * @var equal\orm\ObjectManager             $om
- * @var equal\auth\AuthenticationManager    $auth
+ * @var \equal\php\Context $context
  */
-['context' => $context, 'orm' => $om, 'auth' => $auth] = $providers;
+['context' => $context] = $providers;
 
 
 /* ---------------------------------------------------------
@@ -139,6 +137,7 @@ Mailbox::id($mailbox['id'])->update($updates);
     RESPONSE
 --------------------------------------------------------- */
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->status(204)
     ->send();

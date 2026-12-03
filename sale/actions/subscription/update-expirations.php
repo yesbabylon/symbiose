@@ -7,24 +7,26 @@
 
 use sale\subscription\Subscription;
 
-list($params, $providers) = eQual::announce([
-    'description' => 'Update subscriptions expiration columns.',
-    'params'      => [
+[$params, $providers] = eQual::announce([
+    'description'   => 'Update subscriptions expiration columns.',
+    'params'        => [
         'ids' => [
-            'description'       => 'List of Subscription identifiers the check against emptyness.',
-            'type'              => 'array'
+            'type'          => 'array',
+            'description'   => 'List of Subscription identifiers the check against emptiness.'
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context']
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $should_be_expired_ids  = [];
 $should_be_upcoming_expiry_ids = [];
@@ -56,6 +58,7 @@ if(!empty($should_be_upcoming_expiry_ids)) {
         ->update(['has_upcoming_expiry' => null]);
 }
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

@@ -5,8 +5,8 @@
     Licensed under the GNU AGPL v3 License - https://www.gnu.org/licenses/agpl-3.0.html
 */
 
-use identity\Contact;
 use exchange\import\identity\ContactImport;
+use identity\Contact;
 use identity\Identity;
 use identity\IdentityType;
 
@@ -15,8 +15,8 @@ use identity\IdentityType;
     'params'        => [
         'id' => [
             'type'              => 'many2one',
-            'description'       => 'Identifier of the targeted ContactImport object.',
             'foreign_object'    => 'exchange\import\identity\ContactImport',
+            'description'       => 'Identifier of the targeted ContactImport object.',
             'required'          => true
         ]
     ],

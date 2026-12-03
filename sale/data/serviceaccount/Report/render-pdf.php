@@ -10,50 +10,52 @@ use Dompdf\Options as DompdfOptions;
 use sale\serviceaccount\Report;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Generate a PDF view of a service account report.',
-    'params'      => [
+    'description'   => 'Generate a PDF view of a service account report.',
+    'params'        => [
         'id' => [
-            'description'    => 'Identifier of the report to render.',
-            'type'           => 'many2one',
-            'foreign_object' => 'sale\serviceaccount\Report',
-            'required'       => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'sale\serviceaccount\Report',
+            'description'       => 'Identifier of the report to render.',
+            'required'          => true
         ],
         'details' => [
-            'description' => 'Display the details of time entries.',
-            'type'        => 'boolean',
-            'default'     => true
+            'type'              => 'boolean',
+            'description'       => 'Display the details of time entries.',
+            'default'           => true
         ],
         'logs' => [
-            'description' => 'Display point calculation logs.',
-            'type'        => 'boolean',
-            'default'     => false
+            'type'              => 'boolean',
+            'description'       => 'Display point calculation logs.',
+            'default'           => false
         ],
         'view_id' => [
-            'description' => 'View id of the template to use.',
-            'type'        => 'string',
-            'default'     => 'print.default'
+            'type'              => 'string',
+            'description'       => 'View id of the template to use.',
+            'default'           => 'print.default'
         ],
         'filename' => [
-            'description' => 'Name given to the generated PDF file.',
-            'type'        => 'string'
+            'type'              => 'string',
+            'description'       => 'Name given to the generated PDF file.'
         ],
         'lang' => [
-            'description' => 'Language in which labels and multilang fields are rendered (2 letters ISO 639-1).',
-            'type'        => 'string'
+            'type'              => 'string',
+            'description'       => 'Language in which labels and multilang fields are rendered (2 letters ISO 639-1).'
         ]
     ],
-    'access' => [
-        'visibility' => 'protected',
-        'groups'     => ['sale.default.users']
+    'access'        => [
+        'visibility'    => 'protected',
+        'groups'        => ['sale.default.users']
     ],
-    'response' => [
+    'response'      => [
         'accept-origin' => '*',
         'content-type'  => 'application/pdf'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $report = Report::id($params['id'])
@@ -105,7 +107,8 @@ if($filename === '') {
     $filename = 'report';
 }
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->header('Content-Disposition', 'inline; filename="'.$filename.'.pdf"')
     ->body($output)
     ->send();

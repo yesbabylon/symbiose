@@ -8,31 +8,28 @@
 use equal\orm\Domain;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Advanced search for accounting operations according to posting date, type, and status.',
-    'extends'     => 'core_model_collect',
-    'params'      => [
+    'description'   => 'Advanced search for accounting operations according to posting date, type, and status.',
+    'extends'       => 'core_model_collect',
+    'params'        => [
         'entity' => [
-            'description' => 'Accounting operation entity to collect.',
-            'type'        => 'string',
-            'default'     => 'finance\accounting\operation\AccountingOperation'
+            'type'          => 'string',
+            'description'   => 'Accounting operation entity to collect.',
+            'default'       => 'finance\accounting\operation\AccountingOperation'
         ],
-
         'date_from' => [
-            'type'        => 'date',
-            'description' => 'Start of the posting date interval.',
-            'default'     => null
+            'type'          => 'date',
+            'description'   => 'Start of the posting date interval.',
+            'default'       => null
         ],
-
         'date_to' => [
-            'type'        => 'date',
-            'description' => 'End of the posting date interval.',
-            'default'     => null
+            'type'          => 'date',
+            'description'   => 'End of the posting date interval.',
+            'default'       => null
         ],
-
         'operation_type' => [
-            'type'        => 'string',
-            'description' => 'Semantic type of the accounting operation.',
-            'selection'   => [
+            'type'          => 'string',
+            'description'   => 'Semantic type of the accounting operation.',
+            'selection'     => [
                 'all',
                 'misc',
                 'sale_invoice',
@@ -40,25 +37,26 @@ use equal\orm\Domain;
                 'sale_credit_note',
                 'purchase_credit_note'
             ],
-            'default' => 'all'
+            'default'       => 'all'
         ],
-
         'status' => [
-            'type'        => 'string',
-            'description' => 'Current lifecycle status of the accounting operation.',
-            'selection'   => ['all', 'pending', 'proforma', 'posted', 'cancelled'],
-            'default'     => 'all'
+            'type'          => 'string',
+            'description'   => 'Current lifecycle status of the accounting operation.',
+            'selection'     => ['all', 'pending', 'proforma', 'posted', 'cancelled'],
+            'default'       => 'all'
         ]
     ],
-    'response' => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $domain = $params['domain'];
@@ -82,6 +80,7 @@ if(isset($params['status']) && $params['status'] !== 'all') {
 $params['domain'] = $domain;
 $result = eQual::run('get', 'model_collect', $params, true);
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->body($result)
     ->send();

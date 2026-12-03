@@ -5,41 +5,37 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-use SepaQr\Data;
 use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelMedium;
+use SepaQr\Data;
 
 [$params, $providers] = eQual::announce([
     'description'   => 'Generate a payment qr code with given data.',
     'params'        => [
         'recipient_name' => [
-            'type'        => 'string',
-            'description' => 'Name of the recipient of the payment.',
-            'required'    => true
+            'type'          => 'string',
+            'description'   => 'Name of the recipient of the payment.',
+            'required'      => true
         ],
-
         'recipient_iban' => [
-            'type'        => 'string',
-            'description' => 'Recipient bank account IBAN number.',
-            'required'    => true
+            'type'          => 'string',
+            'description'   => 'Recipient bank account IBAN number.',
+            'required'      => true
         ],
-
         'recipient_bic' => [
-            'type'        => 'string',
-            'description' => 'Recipient bank account BIC number.',
-            'required'    => true
+            'type'          => 'string',
+            'description'   => 'Recipient bank account BIC number.',
+            'required'      => true
         ],
-
         'payment_reference' => [
-            'type'        => 'string',
-            'description' => 'Payment reference to identify it.',
-            'default'     => ''
+            'type'          => 'string',
+            'description'   => 'Payment reference to identify it.',
+            'default'       => ''
         ],
-
         'payment_amount' => [
-            'type'        => 'float',
-            'description' => 'Amount to pay.',
-            'required'    => true
+            'type'          => 'float',
+            'description'   => 'Amount to pay.',
+            'required'      => true
         ]
     ],
     'response'      => [
@@ -49,8 +45,10 @@ use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelMedium;
     'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
-$context = $providers['context'];
+/**
+ * @var \equal\php\Context $context
+ */
+['context' => $context] = $providers;
 
 $paymentData = Data::create()
     ->setServiceTag('BCD')
@@ -67,6 +65,7 @@ $qrCode = Builder::create()
     ->errorCorrectionLevel(new ErrorCorrectionLevelMedium())
     ->build();
 
-$context->httpResponse()
-        ->body($qrCode->getString())
-        ->send();
+$context
+    ->httpResponse()
+    ->body($qrCode->getString())
+    ->send();
