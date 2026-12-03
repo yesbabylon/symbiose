@@ -193,7 +193,7 @@ class ServiceAccountEntry extends \equal\orm\Model {
             'points' => [
                 'type'              => 'float',
                 'description'       => 'Number of points for the line (computed or set manually).',
-                'help'              => 'Points count is always a positive number. Points from Ticket and Task lines are used to decrement the related Report balance, and Credit and Correction lines are used to increment it.',
+                'help'              => 'Points can be positive or negative. Points from Ticket and Task lines are used to decrement the related Report balance, and Credit and Correction lines are used to increment it.',
                 'default'           => 0.0,
                 'onupdate'          => 'onupdatePoints'
             ],
@@ -721,13 +721,13 @@ class ServiceAccountEntry extends \equal\orm\Model {
             // discard fractions of seconds, if any, and round to the upper second
             $q = ceil($q);
 
-            $coef_hours = ($time > 0)?($q / $time):1.0;
+            $coef_hours = ($time > 0) ? ($q / $time) : 1.0;
             // apply the resulting Hours coefficient
             $coef *= $coef_hours;
-            $logs[] = "Retrieved base coefficient: ".round($coef, 4);
+            $logs[] = "Retrieved base coefficient: " . round($coef, 4);
 
             // #memo - points are counted in quarters
-            $logs[] = "Retrieved base quarters: ".round($duration / (15*60), 2);
+            $logs[] = "Retrieved base quarters: " . round($duration / (15*60), 2);
 
 
             /**
@@ -972,9 +972,9 @@ class ServiceAccountEntry extends \equal\orm\Model {
      * Computes the duration of the time entry.
      * Duration is the time spent working, minus the pause, rounded to the quarter and expressed in seconds.
      */
-    protected static function calcDuration($om, $oids, $lang) {
+    protected static function calcDuration($self, $lang) {
         $result = [];
-        $lines = self::ids($oids)->read([
+        $lines = $self->read([
                 'start',
                 'end',
                 'pause',
@@ -985,13 +985,13 @@ class ServiceAccountEntry extends \equal\orm\Model {
                 ]
             ]);
 
-        foreach($lines as $oid => $line) {
+        foreach($lines as $id => $line) {
             $receivable = $line['receivable_id'] ?? [];
             if(
                 ($receivable['origin_object_class'] ?? null) === 'timetrack\TimeEntry'
                 && isset($receivable['time_entry_id']['billed_duration'])
             ) {
-                $result[$oid] = max(0, (int) $receivable['time_entry_id']['billed_duration']);
+                $result[$id] = (int) $receivable['time_entry_id']['billed_duration'];
                 continue;
             }
 
@@ -999,9 +999,9 @@ class ServiceAccountEntry extends \equal\orm\Model {
                 continue;
             }
             // #memo - pause_time is always positive; pause is negative if time has to be subtracted, and positive if time has to be added
-            $sign = ($line['pause'] > 0)?-1:1;
+            $sign = ($line['pause'] > 0) ? -1 : 1;
             $duration = $line['end'] - $line['start'] - ($sign * (int) $line['pause_time']);
-            $result[$oid] = max(0, ceil($duration /  (15 * 60)) * (15 * 60));
+            $result[$id] = ceil($duration /  (15 * 60)) * (15 * 60);
         }
         return $result;
     }

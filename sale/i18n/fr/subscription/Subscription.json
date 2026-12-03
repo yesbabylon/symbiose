@@ -130,6 +130,10 @@
             "name": "Abonnement",
             "description": "",
             "actions": {
+                "action.shift_period": {
+                    "label": "Période suivante",
+                    "description": "Passer l'abonnement à la période suivante."
+                },
                 "action.add-subscription-entry": {
                     "label": "Créer une vente",
                     "description": "Créer une entrée de vente à partir de cet abonnement."

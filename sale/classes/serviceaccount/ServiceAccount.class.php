@@ -174,8 +174,8 @@ class ServiceAccount extends \sale\contract\Contract {
         $self->read(['is_active', 'reporting_from', 'reporting_frequency', 'date_from']);
 
 
-        foreach($self as $id => $service_account) {
-            if(!$service_account['is_active']) {
+        foreach($self as $id => $serviceAccount) {
+            if(!$serviceAccount['is_active']) {
                 throw new \Exception('inactive_service_account', EQ_ERROR_INVALID_PARAM);
             }
 
@@ -193,15 +193,16 @@ class ServiceAccount extends \sale\contract\Contract {
             }
 
             $report_id = reset($pending_reports_ids) ?: null;
+            $date_from = self::computeNextPeriodStart($id, $serviceAccount['reporting_from'] ?? $serviceAccount['date_from'] ?? null);
+            $date_to = self::computePeriodEnd($date_from, $serviceAccount['reporting_frequency'] ?? 'monthly');
+
             if($report_id) {
                 $report = Report::id($report_id)
+                    ->update(['date' => $date_to])
                     ->read(['id', 'date', 'date_from'])
                     ->first();
             }
             else {
-                $date_from = self::computeNextPeriodStart($id, $service_account);
-                $date_to = self::computePeriodEnd($date_from, $service_account['reporting_frequency'] ?? 'monthly');
-
                 $report = Report::create([
                         'date'               => $date_to,
                         'service_account_id' => $id,
@@ -273,7 +274,7 @@ class ServiceAccount extends \sale\contract\Contract {
     protected static function doSyncBalance($self) {
         $self->read(['balance_effective']);
 
-        foreach($self as $id => $service_account) {
+        foreach($self as $id => $serviceAccount) {
             $report = Report::search([
                     ['service_account_id', '=', $id],
                     ['status', '<>', 'pending']
@@ -285,7 +286,7 @@ class ServiceAccount extends \sale\contract\Contract {
                 ->first();
             $balance_effective = $report
                 ? (float) $report['balance_new']
-                : (float) $service_account['balance_effective'];
+                : (float) $serviceAccount['balance_effective'];
 
             $pending_entries = ServiceAccountEntry::search([
                     ['service_account_id', '=', $id],
@@ -317,7 +318,7 @@ class ServiceAccount extends \sale\contract\Contract {
 
     protected static function calcLastEntryId($self) {
         $result = [];
-        foreach($self as $id => $service_account) {
+        foreach($self as $id => $serviceAccount) {
             $line = ServiceAccountEntry::search([
                     ['service_account_id', '=', $id]
                 ], [
@@ -333,7 +334,7 @@ class ServiceAccount extends \sale\contract\Contract {
         return $result;
     }
 
-    private static function computeNextPeriodStart(int $service_account_id, $service_account): int {
+    private static function computeNextPeriodStart(int $service_account_id, $date_from): int {
         $last_report = Report::search([
                 ['service_account_id', '=', $service_account_id],
                 ['status', '<>', 'pending']
@@ -348,7 +349,6 @@ class ServiceAccount extends \sale\contract\Contract {
             return strtotime('+1 day', (int) $last_report['date']);
         }
 
-        $date_from = $service_account['reporting_from'] ?? $service_account['date_from'] ?? null;
         if(!$date_from) {
             throw new \Exception('missing_reporting_start', EQ_ERROR_INVALID_PARAM);
         }

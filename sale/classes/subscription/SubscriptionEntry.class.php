@@ -42,7 +42,7 @@ class SubscriptionEntry extends SaleEntry {
                 'type'           => 'many2one',
                 'foreign_object' => 'sale\subscription\Subscription',
                 'description'    => 'Identifier of the Subscription the sale entry originates from.',
-                'dependents'     => ['name', 'pricing_mode', 'product_id', 'customer_id', 'is_billable']
+                'dependents'     => ['name', 'pricing_mode', 'product_id', 'customer_id', 'is_billable', 'subscription_id' => ['has_current_sale_entry']]
             ],
 
             'pricing_mode' => [
@@ -118,7 +118,7 @@ class SubscriptionEntry extends SaleEntry {
     }
 
     public static function getWorkflow() {
-        return array_merge_recursive(parent::getWorkflow(), [
+        return array_replace_recursive(parent::getWorkflow(), [
             'pending' => [
                 'transitions' => [
                     'approve' => [
