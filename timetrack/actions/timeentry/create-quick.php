@@ -114,6 +114,7 @@ TimeEntry::create([
         'description' => $params['description'],
         'reference'   => $params['reference'] ?? '',
     ])
+    // trigger onupdate events
     ->update([
         'project_id'  => $params['project_id'],
         'origin'      => $params['origin'],
