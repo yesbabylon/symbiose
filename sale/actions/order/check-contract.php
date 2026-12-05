@@ -54,7 +54,7 @@ else {
 
 if($status != 'signed') {
     $result[] = $order['id'];
-    $httpResponse->status(qn_error_http(EQ_ERROR_MISSING_PARAM));
+    $httpResponse->status(eq_error_http(EQ_ERROR_MISSING_PARAM));
 }
 
 $httpResponse->body($result)

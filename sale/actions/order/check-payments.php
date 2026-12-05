@@ -56,7 +56,7 @@ if($fundings) {
 }
 
 if(!$is_paid) {
-    $httpResponse->status(qn_error_http(EQ_ERROR_NOT_ALLOWED));
+    $httpResponse->status(eq_error_http(EQ_ERROR_NOT_ALLOWED));
 }
 
 $httpResponse->body($result)

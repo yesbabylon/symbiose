@@ -45,7 +45,7 @@ if ($subscription){
     if($subscription['is_expired'] || $subscription['has_upcoming_expiry']) {
         $result = $subscription['id'];
         $dispatch->dispatch('infra.subscription.check.expiration', 'infra\service\Subscription', $subscription['id'], 'important', 'infra_service_check-expiration', ['id' => $params['id']], [], null, null);
-        $httpResponse->status(qn_error_http(EQ_ERROR_NOT_ALLOWED));
+        $httpResponse->status(eq_error_http(EQ_ERROR_NOT_ALLOWED));
     }
     else {
         $dispatch->cancel('infra.subscription.check.expiration', 'infra\service\Subscription', $subscription['id']);
