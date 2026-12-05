@@ -77,7 +77,7 @@
             "id": "action.create-empty",
             "label": "Quick create",
             "description": "Quickly create a time entry to be modified afterward.",
-            "controller": "timetrack_timeentry_create-quick",
+            "controller": "timetrack_TimeEntry_create",
             "confirm": true
         }
     ],
