@@ -13,6 +13,7 @@ use core\setting\Setting;
 use equal\orm\Model;
 use identity\Identity;
 use sale\SaleModel;
+use sale\serviceaccount\ServiceAccount;
 
 class TimeEntry extends SaleEntry {
 
@@ -699,14 +700,27 @@ class TimeEntry extends SaleEntry {
     }
 
     protected static function onupdateProjectId($self): void {
-        $self->read(['project_id' => ['name', 'receivable_queue_id']]);
+        $self->read(['project_id' => ['name', 'customer_id', 'receivable_queue_id']]);
         foreach($self as $id => $entry) {
             if(!$entry['project_id']) {
                 continue;
             }
+
+            $service_account_ids = [];
+            if($entry['project_id']['customer_id']) {
+                $service_account_ids = ServiceAccount::search([
+                        ['customer_id', '=', $entry['project_id']['customer_id']],
+                        ['is_active', '=', true]
+                    ], [
+                        'limit' => 1
+                    ])
+                    ->ids();
+            }
+
             $values = [
                 // #memo - by convention we group sales from a same project when invoicing
-                'invoice_group' => $entry['project_id']['name']
+                'invoice_group' => $entry['project_id']['name'],
+                'billing_mode'  => count($service_account_ids) ? 'service_account' : 'invoice'
             ];
             if($entry['project_id']['receivable_queue_id']) {
                 $values['receivable_queue_id'] = $entry['project_id']['receivable_queue_id'];
