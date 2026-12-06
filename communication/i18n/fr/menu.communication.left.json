@@ -17,8 +17,64 @@
             "label": "Tous",
             "help": ""
         },
-        "templates.categories": {
+        "templates.parts": {
+            "label": "Composants",
+            "help": ""
+        },
+        "templates.attachments": {
+            "label": "Pièces jointes",
+            "help": ""
+        },
+        "alerts": {
+            "label": "Alertes",
+            "help": ""
+        },
+        "alert.messages": {
+            "label": "Toutes",
+            "help": ""
+        },
+        "emails": {
+            "label": "E-mails",
+            "help": ""
+        },
+        "emails.all": {
+            "label": "Tous",
+            "help": ""
+        },
+        "emails.mailboxes": {
+            "label": "Boîtes mail",
+            "help": ""
+        },
+        "conversations": {
+            "label": "Conversations",
+            "help": ""
+        },
+        "conversations.all": {
+            "label": "Toutes",
+            "help": ""
+        },
+        "conversations.messages": {
+            "label": "Messages",
+            "help": ""
+        },
+        "conversations.channels": {
+            "label": "Canaux",
+            "help": ""
+        },
+        "item.settings": {
+            "label": "Paramètres",
+            "help": ""
+        },
+        "alert.message_models": {
+            "label": "Modèles d'alerte",
+            "help": ""
+        },
+        "settings.templates.categories": {
             "label": "Catégories",
+            "help": ""
+        },
+        "settings.templates.types": {
+            "label": "Types de modèles",
             "help": ""
         }
     }

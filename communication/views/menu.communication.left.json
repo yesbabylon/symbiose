@@ -103,7 +103,60 @@
                         "icon": "list",
                         "description": "",
                         "context": {
-                            "entity": "core\\Mail",
+                            "entity": "communication\\email\\Email",
+                            "view": "list.default"
+                        }
+                    },
+                    {
+                        "id": "emails.mailboxes",
+                        "type": "entry",
+                        "label": "Mailboxes",
+                        "icon": "inbox",
+                        "description": "",
+                        "context": {
+                            "entity": "communication\\email\\Mailbox",
+                            "view": "list.default"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "conversations",
+                "label": "Conversations",
+                "description": "",
+                "icon": "forum",
+                "type": "parent",
+                "children": [
+                    {
+                        "id": "conversations.all",
+                        "type": "entry",
+                        "label": "All",
+                        "icon": "list",
+                        "description": "",
+                        "context": {
+                            "entity": "communication\\conversation\\Conversation",
+                            "view": "list.default"
+                        }
+                    },
+                    {
+                        "id": "conversations.messages",
+                        "type": "entry",
+                        "label": "Messages",
+                        "icon": "message",
+                        "description": "",
+                        "context": {
+                            "entity": "communication\\conversation\\ConversationMessage",
+                            "view": "list.default"
+                        }
+                    },
+                    {
+                        "id": "conversations.channels",
+                        "type": "entry",
+                        "label": "Channels",
+                        "icon": "group",
+                        "description": "",
+                        "context": {
+                            "entity": "communication\\conversation\\Channel",
                             "view": "list.default"
                         }
                     }
@@ -135,6 +188,19 @@
                         "description": "",
                         "context": {
                             "entity": "communication\\template\\TemplateCategory",
+                            "view": "list.default",
+                            "order": "id",
+                            "sort": "asc"
+                        }
+                    },
+                    {
+                        "id": "settings.templates.types",
+                        "type": "entry",
+                        "label": "Template Types",
+                        "icon": "label",
+                        "description": "",
+                        "context": {
+                            "entity": "communication\\template\\TemplateType",
                             "view": "list.default",
                             "order": "id",
                             "sort": "asc"
