@@ -48,20 +48,13 @@ if($mailbox['auth_type'] === 'basic') {
 elseif($mailbox['auth_type'] === 'oauth') {
     switch($mailbox['auth_provider']) {
         case 'microsoft':
-            eQual::run('do', 'communication_email_Mailbox_fetch-outlook', ['id' => $mailbox['id']], true);
+            eQual::run('do', 'communication_email_Mailbox_microsoft_fetch', ['id' => $mailbox['id']], true);
             break;
         case 'google':
-            eQual::run('do', 'communication_email_Mailbox_fetch-gmail', ['id' => $mailbox['id']], true);
+            eQual::run('do', 'communication_email_Mailbox_google_fetch', ['id' => $mailbox['id']], true);
             break;
         default:
-            switch($mailbox['imap_server']) {
-                case 'imap.outlook.com':
-                    eQual::run('do', 'communication_email_Mailbox_fetch-outlook', ['id' => $mailbox['id']], true);
-                    break;
-                case 'imap.gmail.com':
-                    eQual::run('do', 'communication_email_Mailbox_fetch-gmail', ['id' => $mailbox['id']], true);
-                    break;
-            }
+            throw new Exception('unknown_auth_provider', EQ_ERROR_INVALID_CONFIG);
             break;
     }
 }
