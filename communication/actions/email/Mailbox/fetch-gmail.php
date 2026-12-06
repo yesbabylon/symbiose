@@ -374,15 +374,15 @@ foreach($message_refs as $message_ref) {
     $ignored_attachment_names = [];
 
     foreach($attachments as $attachment) {
-        $attachment_name = trim($attachment['filename'] ?? '') ?: 'attachment';
-        $mime = strtolower(trim(explode(';', $attachment['mimeType'] ?? '')[0]));
+        $attachment_name = trim($attachment['filename']) ?: 'attachment';
+        $mime = strtolower(trim(explode(';', $attachment['mimeType'])[0]));
 
         if($mime === 'application/octet-stream' && strtolower(pathinfo($attachment_name, PATHINFO_EXTENSION)) === 'pdf') {
             $mime = 'application/pdf';
         }
 
         if(!in_array($mime, $allowed_mime_types, true)) {
-            if(($attachment['isInline'] ?? false) !== true) {
+            if($attachment['isInline'] !== true) {
                 ++$attachment_count;
                 $has_unsupported_attachment = true;
                 $ignored_attachment_names[] = $attachment_name;
