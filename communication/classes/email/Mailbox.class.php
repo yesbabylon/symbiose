@@ -56,6 +56,7 @@ class Mailbox extends Model {
 
             'password' => [
                 'type'              => 'string',
+                'usage'             => 'secret/password',
                 'visible'           => ['auth_type', '=', 'basic']
             ],
 
@@ -101,14 +102,14 @@ class Mailbox extends Model {
 
             'access_token' => [
                 'type'              => 'string',
-                'usage'             => 'text/plain:4096',
+                'usage'             => 'secret/token',
                 'description'       => 'OAuth2 access token (if applicable).',
                 'visible'           => ['auth_type', '=', 'oauth']
             ],
 
             'refresh_token' => [
                 'type'              => 'string',
-                'usage'             => 'text/plain:4096',
+                'usage'             => 'secret/token',
                 'description'       => 'OAuth2 refresh token (if applicable).',
                 'visible'           => ['auth_type', '=', 'oauth']
             ],
