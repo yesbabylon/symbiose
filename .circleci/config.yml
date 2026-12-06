@@ -5,17 +5,14 @@ version: 2.1
 jobs:
   php_8-4:
     docker:
-      - image: php:8.4-apache
+      - image: cimg/php:8.4
+        user: root
       - image: mysql:5.7
         environment:
           MYSQL_ROOT_PASSWORD: test
           MYSQL_DATABASE: equal
     working_directory: ~/repo
     steps:
-      # Install dependencies
-      - run: apt-get update && apt-get -y install git libzip-dev libicu-dev default-mysql-client
-      - run: docker-php-ext-install pdo pdo_mysql mysqli zip intl
-      - run: docker-php-ext-enable mysqli
       # install equal
       - run:
           name: Clone equal (#todo - use dockerhub image)
@@ -32,12 +29,12 @@ jobs:
       - run:
           name: List files in config directory
           command: ls -la ~/repo/config/
-      # Install Composer
-      - run: curl -sS https://getcomposer.org/installer | php
-      - run: mv composer.phar /usr/local/bin/composer
       # Run equal commands for testing and initialization
       - run: php run.php --do=init_fs
       - run: php run.php --do=test_fs-consistency
+      - run:
+          name: Wait for MySQL
+          command: dockerize -wait tcp://localhost:3306 -timeout 1m
       - run: php run.php --do=test_db-connectivity
       - run: php run.php --do=init_db
       - run: php run.php --do=init_package --package=core --ignore_platform=true
