@@ -92,7 +92,7 @@ if($mailbox['auth_type'] !== 'oauth') {
 /* Refresh token if needed */
 try {
     if($mailbox['access_token_expiry'] < time()) {
-        eQual::run('do', 'communication_email_Mailbox_refresh-token-outlook', ['id' => $params['id']]);
+        eQual::run('do', 'communication_email_Mailbox_microsoft_refresh-token', ['id' => $params['id']]);
 
         $mailbox = Mailbox::id($params['id'])
             ->read(['access_token', 'email', 'date_last_sync'])

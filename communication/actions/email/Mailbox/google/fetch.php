@@ -275,7 +275,7 @@ if($mailbox['auth_type'] !== 'oauth') {
 
 try {
     if($mailbox['access_token_expiry'] < time()) {
-        eQual::run('do', 'communication_email_Mailbox_refresh-token-gmail', ['id' => $params['id']]);
+        eQual::run('do', 'communication_email_Mailbox_google_refresh-token', ['id' => $params['id']]);
 
         $mailbox = Mailbox::id($params['id'])
             ->read(['status', 'auth_type', 'access_token', 'access_token_expiry', 'created', 'date_last_sync'])

@@ -136,7 +136,7 @@ try {
     if($mailbox['access_token_expiry'] < time()) {
         eQual::run(
             'do',
-            'communication_email_Mailbox_refresh-token-gmail',
+            'communication_email_Mailbox_google_refresh-token',
             [
                 'id' => $mailbox['id']
             ]

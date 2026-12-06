@@ -157,7 +157,7 @@ try {
 
         eQual::run(
             'do',
-            'communication_email_Mailbox_refresh-token-outlook',
+            'communication_email_Mailbox_microsoft_refresh-token',
             [
                 'id' => $mailbox['id']
             ]

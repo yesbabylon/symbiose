@@ -55,7 +55,6 @@ elseif($mailbox['auth_type'] === 'oauth') {
             break;
         default:
             throw new Exception('unknown_auth_provider', EQ_ERROR_INVALID_CONFIG);
-            break;
     }
 }
 else {
