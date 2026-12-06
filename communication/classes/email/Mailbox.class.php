@@ -106,7 +106,7 @@ class Mailbox extends Model {
                 ],
                 'description'       => 'OAuth provider.',
                 'visible'           => ['auth_type', '=', 'oauth'],
-                'dependents'        => ['credential_type_id']
+                'dependents'        => ['provider_credential_type_id']
             ],
 
             'provider_credential_type_id' => [
