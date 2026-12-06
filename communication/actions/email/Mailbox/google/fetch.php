@@ -285,7 +285,7 @@ try {
 catch(Exception $e) {
     // refresh token failed : force the need for OAuth renewal
     Mailbox::id($params['id'])->update(['status' => 'pending']);
-    trigger_error("Gmail OAuth token expired: " . $e->getMessage(), EQ_REPORT_ERROR);
+    trigger_error("APP::Gmail OAuth token expired: " . $e->getMessage(), EQ_REPORT_ERROR);
     throw new \Exception('expired_oauth_token', EQ_ERROR_UNKNOWN);
 }
 

@@ -66,7 +66,7 @@ if($mailbox['auth_type'] === 'basic') {
 elseif($mailbox['auth_type'] === 'oauth') {
     switch($mailbox['auth_provider']) {
         case 'google':
-            $controller = 'communication_email_Mailbox_send-gmail';
+            $controller = 'communication_email_Mailbox_google_send';
 
             /*
              * Keep the refresh token active for send-only mailboxes even when
@@ -88,7 +88,7 @@ elseif($mailbox['auth_type'] === 'oauth') {
             break;
 
         case 'microsoft':
-            $controller = 'communication_email_Mailbox_send-outlook';
+            $controller = 'communication_email_Mailbox_microsoft_send';
 
             /*
              * Keep send-only mailboxes alive even when their outgoing queue is
