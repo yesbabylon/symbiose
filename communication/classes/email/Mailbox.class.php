@@ -6,10 +6,15 @@
 */
 namespace communication\email;
 
+use core\security\CredentialType;
 use equal\orm\Model;
 
 class Mailbox extends Model {
 
+    protected const MAP_PROVIDER_CREDENTIAL_TYPES = [
+        'google'    => 'google-gmail',
+        'microsoft' => 'microsoft-outlook'
+    ];
 
     public static function getColumns() {
         return [
@@ -95,9 +100,33 @@ class Mailbox extends Model {
 
             'auth_provider' => [
                 'type'              => 'string',
-                'selection'         => ['google', 'microsoft'],
+                'selection'         => [
+                    'google',
+                    'microsoft'
+                ],
                 'description'       => 'OAuth provider.',
-                'visible'           => ['auth_type', '=', 'oauth']
+                'visible'           => ['auth_type', '=', 'oauth'],
+                'dependents'        => ['credential_type_id']
+            ],
+
+            'provider_credential_type_id' => [
+                'type'              => 'computed',
+                'result_type'       => 'many2one',
+                'foreign_object'    => 'core\security\CredentialType',
+                'description'       => 'Credential type matching the OAuth provider.',
+                'function'          => 'calcProviderCredentialTypeId',
+                'store'             => true,
+                'instant'           => true,
+                'readonly'          => true
+            ],
+
+            'provider_credential_id' => [
+                'type'              => 'many2one',
+                'foreign_object'    => 'core\security\Credential',
+                'description'       => 'OAuth provider credentials.',
+                'domain'            => [
+                    ['credential_type_id', '=', 'object.provider_credential_type_id']
+                ]
             ],
 
             'access_token' => [
@@ -170,6 +199,28 @@ class Mailbox extends Model {
             ]
 
         ];
+    }
+
+    protected static function calcProviderCredentialTypeId($self): array {
+        $result = [];
+        $self->read(['auth_provider']);
+
+        foreach($self as $id => $mailbox) {
+            if(!$mailbox['auth_provider']) {
+                continue;
+            }
+            $credential_type_code = self::MAP_PROVIDER_CREDENTIAL_TYPES[$mailbox['auth_provider']] ?? null;
+            if($credential_type_code !== null) {
+                $credentialType = CredentialType::search([
+                        ['code', '=', $credential_type_code]
+                    ])
+                    ->first();
+
+                $result[$id] = $credentialType['id'] ?? null;
+            }
+        }
+
+        return $result;
     }
 
     public static function getPolicies(): array {

@@ -76,6 +76,11 @@
                 "microsoft": "Microsoft"
             }
         },
+        "credential_type_id": {
+            "label": "Type d'identifiants",
+            "description": "Type d'identifiants correspondant au fournisseur OAuth.",
+            "help": ""
+        },
         "access_token": {
             "label": "Jeton d'accès",
             "description": "Jeton OAuth2 utilisé pour accéder à la boîte mail.",

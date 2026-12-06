@@ -132,6 +132,11 @@
                                             },
                                             {
                                                 "type": "field",
+                                                "value": "provider_credential_id",
+                                                "width": "100%"
+                                            },
+                                            {
+                                                "type": "field",
                                                 "value": "access_token",
                                                 "width": "100%",
                                                 "readonly": true
