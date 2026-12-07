@@ -1,30 +1,25 @@
 <?php
 
-use learn\Course;
-use learn\Module;
 use learn\Chapter;
-use learn\Page;
-use learn\Leaf;
+use learn\Course;
 use learn\Group;
+use learn\Leaf;
+use learn\Module;
+use learn\Page;
 use learn\Widget;
 
-list($params, $providers) = announce([
-    'description' => "",
-    'params'      => [
-    ],
-    'response'    => [
+[$params, $providers] = eQual::announce([
+    'description'   => "",
+    'params'        => [],
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context',
-        'orm',
-        'auth'],
+    'providers'     => []
 ]);
 
-$pack = Course::search([['id',
-    '=',
-    1]])->first();
+$pack = Course::search([['id', '=', 1]])->first();
 
 if (!$pack) {
     $createSlug = function ($title) {

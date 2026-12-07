@@ -6,29 +6,32 @@
 */
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Set the effective balance before the first service account report is created.',
-    'params'      => [
+    'description'   => 'Set the effective balance before the first service account report is created.',
+    'params'        => [
         'id' => [
-            'description'    => 'Identifier of the targeted service account.',
-            'type'           => 'many2one',
-            'foreign_object' => 'sale\serviceaccount\ServiceAccount',
-            'default'        => 0
+            'type'              => 'many2one',
+            'foreign_object'    => 'sale\serviceaccount\ServiceAccount',
+            'description'       => 'Identifier of the targeted service account.',
+            'default'           => 0
         ],
         'value' => [
-            'description' => 'Initial effective balance.',
-            'type'        => 'float',
-            'required'    => true
+            'type'              => 'float',
+            'description'       => 'Initial effective balance.',
+            'required'          => true
         ]
     ],
-    'response'    => [
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'   => ['context', 'self']
+    'providers'     => ['context', 'self']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context      $context
+ * @var \equal\orm\Collection   $self
+ */
 ['context' => $context, 'self' => $self] = $providers;
 
 if(!isset($params['id']) || $params['id'] <= 0) {
@@ -37,6 +40,7 @@ if(!isset($params['id']) || $params['id'] <= 0) {
 
 $self->do('set_initial_balance', ['value' => $params['value']]);
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->status(204)
     ->send();
