@@ -41,12 +41,21 @@ use equal\http\HttpRequest;
 ['context' => $context] = $providers;
 
 $backend_host = parse_url(constant('BACKEND_URL'), PHP_URL_HOST);
-$state_host = parse_url($params['state'], PHP_URL_HOST);
+$state_url = parse_url($params['state']);
+
+if(
+    $state_url === false
+    || !isset($state_url['host'])
+    || strcasecmp($backend_host, $state_url['host']) !== 0
+) {
+    throw new Exception('invalid_oauth_state', EQ_ERROR_INVALID_PARAM);
+}
+
 $state_query = [];
-parse_str(parse_url($params['state'], PHP_URL_QUERY) ?? '', $state_query);
+parse_str($state_url['query'] ?? '', $state_query);
 $mailbox_id = (int) ($state_query['mailbox_id'] ?? 0);
 
-if(!$backend_host || !$state_host || strcasecmp($backend_host, $state_host) !== 0 || $mailbox_id <= 0) {
+if($mailbox_id <= 0) {
     throw new Exception('invalid_oauth_state', EQ_ERROR_INVALID_PARAM);
 }
 
