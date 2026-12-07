@@ -25,11 +25,6 @@ use equal\http\HttpRequest;
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'constants'     => [
-        'BACKEND_URL',
-        'MS_OUTLOOK_CLIENT_ID',
-        'MS_OUTLOOK_CLIENT_SECRET'
-    ],
     'providers'     => ['context']
 ]);
 
@@ -49,7 +44,14 @@ if (!isset($params['id'])) {
 }
 
 $mailbox = Mailbox::id($params['id'])
-    ->read(['status', 'auth_type', 'refresh_token'])
+    ->read([
+        'status',
+        'auth_type',
+        'oauth_provider',
+        'oauth_client_id',
+        'oauth_client_secret',
+        'refresh_token'
+    ])
     ->first();
 
 if (!$mailbox) {
@@ -62,6 +64,14 @@ if ($mailbox['status'] !== 'validated') {
 
 if ($mailbox['auth_type'] !== 'oauth') {
     throw new Exception("non_oauth_mailbox", EQ_ERROR_INVALID_PARAM);
+}
+
+if($mailbox['oauth_provider'] !== 'microsoft-outlook') {
+    throw new Exception("invalid_oauth_provider", EQ_ERROR_INVALID_PARAM);
+}
+
+if(empty($mailbox['oauth_client_id']) || empty($mailbox['oauth_client_secret'])) {
+    throw new Exception("missing_oauth_credentials", EQ_ERROR_INVALID_CONFIG);
 }
 
 if(empty($mailbox['refresh_token'])) {
@@ -83,8 +93,8 @@ $tokenUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/token";
 
 $body = [
     'grant_type'    => 'refresh_token',
-    'client_id'     => constant('MS_OUTLOOK_CLIENT_ID'),
-    'client_secret' => constant('MS_OUTLOOK_CLIENT_SECRET'),
+    'client_id'     => $mailbox['oauth_client_id'],
+    'client_secret' => $mailbox['oauth_client_secret'],
     'refresh_token' => $mailbox['refresh_token'],
 
     // Microsoft requires scope even for refresh

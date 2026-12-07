@@ -1,0 +1,14 @@
+{
+    "/oauth/google/gmail": {
+        "GET": {
+            "description": "Handle the Google Gmail OAuth callback.",
+            "operation": "?do=communication_email_Mailbox_google_oauth"
+        }
+    },
+    "/oauth/microsoft/outlook": {
+        "GET": {
+            "description": "Handle the Microsoft Outlook OAuth callback.",
+            "operation": "?do=communication_email_Mailbox_microsoft_oauth"
+        }
+    }
+}

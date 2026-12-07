@@ -76,6 +76,16 @@
                 "microsoft-outlook": "Microsoft Outlook"
             }
         },
+        "oauth_client_id": {
+            "label": "Identifiant client OAuth",
+            "description": "Identifiant client issu des identifiants du fournisseur OAuth.",
+            "help": "Cette valeur identifie l'application auprès du fournisseur OAuth."
+        },
+        "oauth_client_secret": {
+            "label": "Secret client OAuth",
+            "description": "Secret client issu des identifiants du fournisseur OAuth.",
+            "help": "Cette valeur protégée est utilisée pour l'authentification OAuth."
+        },
         "credential_type_id": {
             "label": "Type d'identifiants",
             "description": "Type d'identifiants correspondant au fournisseur OAuth.",
@@ -202,6 +212,9 @@
         }
     },
     "error": {
+        "invalid_oauth_mailbox": "La boîte mail ne permet pas cette connexion OAuth.",
+        "invalid_oauth_provider": "Le fournisseur OAuth de la boîte mail ne correspond pas à cette opération.",
+        "missing_oauth_credentials": "Les identifiants OAuth du fournisseur sont incomplets.",
         "pending_outgoing_emails": "La boîte mail ne peut pas être supprimée tant que des emails sortants sont en attente d'envoi."
     }
 }

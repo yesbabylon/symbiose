@@ -11,9 +11,15 @@ use equal\orm\Model;
 
 class Mailbox extends Model {
 
-    protected const MAP_PROVIDER_CLIENT_ID_KEYS = [
-        'google-gmail'      => 'GOOGLE_OAUTH_CLIENT_ID',
-        'microsoft-outlook' => 'MS_OUTLOOK_CLIENT_ID'
+    protected const MAP_PROVIDER_CLIENT_KEYS = [
+        'google-gmail'      => [
+            'id'     => 'GOOGLE_OAUTH_CLIENT_ID',
+            'secret' => 'GOOGLE_OAUTH_CLIENT_SECRET'
+        ],
+        'microsoft-outlook' => [
+            'id'     => 'MICROSOFT_OAUTH_CLIENT_ID',
+            'secret' => 'MICROSOFT_OAUTH_CLIENT_SECRET'
+        ]
     ];
 
     public static function getColumns() {
@@ -139,6 +145,17 @@ class Mailbox extends Model {
                 'readonly'          => true
             ],
 
+            'oauth_client_secret' => [
+                'type'              => 'computed',
+                'result_type'       => 'string',
+                'usage'             => 'secret',
+                'description'       => 'OAuth client secret extracted from the provider credentials.',
+                'function'          => 'calcOAuthClientSecret',
+                'store'             => false,
+                'visible'           => ['auth_type', '=', 'oauth'],
+                'readonly'          => true
+            ],
+
             'access_token' => [
                 'type'              => 'string',
                 'usage'             => 'secret/token',
@@ -238,14 +255,36 @@ class Mailbox extends Model {
         ]);
 
         foreach($self as $id => $mailbox) {
-            $client_id_key = self::MAP_PROVIDER_CLIENT_ID_KEYS[$mailbox['oauth_provider']] ?? null;
-            if($client_id_key === null || !$mailbox['provider_credential_id']) {
+            $credential_key = self::MAP_PROVIDER_CLIENT_KEYS[$mailbox['oauth_provider']]['id'] ?? null;
+            if($credential_key === null || !$mailbox['provider_credential_id']) {
                 continue;
             }
 
             $credentials = json_decode($mailbox['provider_credential_id']['secret'] ?? '', true);
             if(is_array($credentials)) {
-                $result[$id] = $credentials[$client_id_key] ?? null;
+                $result[$id] = $credentials[$credential_key] ?? null;
+            }
+        }
+
+        return $result;
+    }
+
+    protected static function calcOAuthClientSecret($self): array {
+        $result = [];
+        $self->read([
+            'oauth_provider',
+            'provider_credential_id' => ['secret']
+        ]);
+
+        foreach($self as $id => $mailbox) {
+            $credential_key = self::MAP_PROVIDER_CLIENT_KEYS[$mailbox['oauth_provider']]['secret'] ?? null;
+            if($credential_key === null || !$mailbox['provider_credential_id']) {
+                continue;
+            }
+
+            $credentials = json_decode($mailbox['provider_credential_id']['secret'] ?? '', true);
+            if(is_array($credentials)) {
+                $result[$id] = $credentials[$credential_key] ?? null;
             }
         }
 

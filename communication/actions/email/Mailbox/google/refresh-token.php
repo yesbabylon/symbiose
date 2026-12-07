@@ -25,7 +25,6 @@ use equal\http\HttpRequest;
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'constants'     => ['GOOGLE_OAUTH_CLIENT_ID', 'GOOGLE_OAUTH_CLIENT_SECRET'],
     'providers'     => ['context']
 ]);
 
@@ -40,7 +39,14 @@ if(!isset($params['id'])) {
 }
 
 $mailbox = Mailbox::id($params['id'])
-    ->read(['status', 'auth_type', 'refresh_token'])
+    ->read([
+        'status',
+        'auth_type',
+        'oauth_provider',
+        'oauth_client_id',
+        'oauth_client_secret',
+        'refresh_token'
+    ])
     ->first();
 
 if(!$mailbox) {
@@ -56,6 +62,14 @@ if($mailbox['auth_type'] !== 'oauth') {
     throw new Exception("non_oauth_mailbox", EQ_ERROR_INVALID_PARAM);
 }
 
+if($mailbox['oauth_provider'] !== 'google-gmail') {
+    throw new Exception("invalid_oauth_provider", EQ_ERROR_INVALID_PARAM);
+}
+
+if(empty($mailbox['oauth_client_id']) || empty($mailbox['oauth_client_secret'])) {
+    throw new Exception("missing_oauth_credentials", EQ_ERROR_INVALID_CONFIG);
+}
+
 if(empty($mailbox['refresh_token'])) {
     throw new Exception("missing_refresh_token", EQ_ERROR_INVALID_PARAM);
 }
@@ -63,8 +77,8 @@ if(empty($mailbox['refresh_token'])) {
 
 $body = [
     'grant_type'    => 'refresh_token',
-    'client_id'     => constant('GOOGLE_OAUTH_CLIENT_ID'),
-    'client_secret' => constant('GOOGLE_OAUTH_CLIENT_SECRET'),
+    'client_id'     => $mailbox['oauth_client_id'],
+    'client_secret' => $mailbox['oauth_client_secret'],
     'refresh_token' => $mailbox['refresh_token']
 ];
 
