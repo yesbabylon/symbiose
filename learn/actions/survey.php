@@ -1,35 +1,40 @@
 <?php
+
+use core\Mail;
+use equal\email\EmailMessage;
 use equal\html\HtmlTemplate;
-use core\User;
 use learn\Course;
 
 // announce script and fetch parameters values
-list($params, $providers) = announce([
-    'description'	=>	"Send an invite to satisfaction survey.",
-    'params' 		=>	[
+[$params, $providers] = eQual::announce([
+    'description'   => "Send an invite to satisfaction survey.",
+    'params'        => [
         'course_id' => [
-            'description'   => 'Identifier of the pack the user just finished.',
             'type'          => 'integer',
+            'description'   => 'Identifier of the pack the user just finished.',
             'required'      => true
         ],
         'user_id' => [
-            'description'   => 'Identifier of the user to invite.',
             'type'          => 'integer',
+            'description'   => 'Identifier of the user to invite.',
             'required'      => true
         ]
     ],
-    'constants'     => ['ROOT_APP_URL'],
     'response'      => [
-        'content-type'      => 'application/json',
-        'charset'           => 'utf-8',
-        'accept-origin'     => '*'
+        'content-type'  => 'application/json',
+        'charset'       => 'utf-8',
+        'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'orm', 'spool', 'auth']
+    'constants'     => ['ROOT_APP_URL'],
+    'providers'     => ['context', 'orm', 'auth']
 ]);
 
-
-// initalise local vars with inputs
-list($orm, $context, $spool, $auth) = [ $providers['orm'], $providers['context'], $providers['spool'], $providers['auth'] ];
+/**
+ * @var \equal\php\Context                  $context
+ * @var \equal\orm\ObjectManager            $orm
+ * @var \equal\auth\AuthenticationManager   $auth
+ */
+['context' => $context, 'orm' => $orm, 'auth' => $auth] = $providers;
 
 
 /*
@@ -37,13 +42,13 @@ list($orm, $context, $spool, $auth) = [ $providers['orm'], $providers['context']
 */
 
 if(!isset($_COOKIE["wp_lms_user"]) || !is_numeric($_COOKIE["wp_lms_user"])) {
-    throw new Exception('unknown_user', QN_ERROR_NOT_ALLOWED);
+    throw new Exception('unknown_user', EQ_ERROR_NOT_ALLOWED);
 }
 
 $user_id = (int) $_COOKIE["wp_lms_user"];
 
 if($user_id <= 0) {
-    throw new Exception('unknown_user', QN_ERROR_NOT_ALLOWED);
+    throw new Exception('unknown_user', EQ_ERROR_NOT_ALLOWED);
 }
 
 $pack = Course::ids($params['course_id'])->read(['title'])->first();
@@ -67,7 +72,7 @@ try {
     // read template according to user requested language
     $file = "packages/learn/views/mail_survey_invite.html";
     if(!($html = @file_get_contents($file))) {
-        throw new Exception("missing_template", QN_ERROR_INVALID_CONFIG);
+        throw new Exception("missing_template", EQ_ERROR_INVALID_CONFIG);
     }
 
     // define template `var` nodes parsing callbacks
@@ -101,18 +106,20 @@ try {
     // switch to root user
     $auth->su();
 
-    // send message
-    $spool->queue($subject, $body, $user['user_email']);
+    $message = new EmailMessage();
+    $message
+        ->setTo($user['user_email'])
+        ->setSubject($subject)
+        ->setContentType('text/html')
+        ->setBody($body);
 
-    // immediate send
-    $spool->run();
-
+    Mail::queue($message);
 }
 catch(Exception $e) {
     // for security reasons, in case of error no details are relayed to client
-    trigger_error("ORM::{$e->getMessage()}", QN_REPORT_ERROR);
+    trigger_error("ORM::{$e->getMessage()}", EQ_REPORT_ERROR);
 }
 
-$context->httpResponse()
-        ->body([])
-        ->send();
+$context
+    ->httpResponse()
+    ->send();

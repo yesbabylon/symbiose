@@ -5,32 +5,26 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-use sale\accounting\invoice\SaleInvoice;
-use sale\receivable\Receivable;
-
 [$params, $providers] = eQual::announce([
     'description'   => 'Integrate with the customer Service Account.',
     'params'        => [
-        'id' =>  [
-            'description'       => 'Identifier of targeted receivable.',
+        'id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\receivable\Receivable',
+            'description'       => 'Identifier of targeted receivable.',
             'default'           => 0
         ],
-
-        'ids' =>  [
-            'description'       => 'Identifiers of targeted receivables.',
+        'ids' => [
             'type'              => 'one2many',
             'foreign_object'    => 'sale\receivable\Receivable',
+            'description'       => 'Identifiers of targeted receivables.',
             'default'           => []
         ],
-
         'service_account_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\serviceaccount\ServiceAccount',
             'description'       => 'Service Account on which the receivable has been accounted.'
         ]
-
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -40,7 +34,10 @@ use sale\receivable\Receivable;
     'providers'     => ['context', 'self']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context      $context
+ * @var \equal\orm\Collection   $self
+ */
 ['context' => $context, 'self' => $self] = $providers;
 
 if(empty($params['ids']) && (!isset($params['id']) || $params['id'] <= 0)) {
@@ -51,6 +48,7 @@ $self->do('post_service_account', [
         'service_account_id'    => $params['service_account_id'] ?? null,
     ]);
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();

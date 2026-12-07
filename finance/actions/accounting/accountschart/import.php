@@ -8,38 +8,41 @@
 use finance\accounting\AccountsChart;
 
 [$params, $providers] = eQual::announce([
-    'description' => 'Populate an empty organization chart of accounts from a reusable template.',
-    'params'      => [
+    'description'   => 'Populate an empty organization chart of accounts from a reusable template.',
+    'params'        => [
         'id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'finance\accounting\AccountsChart',
-            'description'    => 'Empty organization chart to populate.',
-            'required'       => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'finance\accounting\AccountsChart',
+            'description'       => 'Empty organization chart to populate.',
+            'required'          => true
         ],
         'chart_template_id' => [
-            'type'           => 'many2one',
-            'foreign_object' => 'finance\accounting\AccountsChartTemplate',
-            'description'    => 'Reusable template to import.',
-            'required'       => true
+            'type'              => 'many2one',
+            'foreign_object'    => 'finance\accounting\AccountsChartTemplate',
+            'description'       => 'Reusable template to import.',
+            'required'          => true
         ]
     ],
-    'response' => [
+    'access'        => [
+        'visibility'    => 'protected'
+    ],
+    'response'      => [
         'content-type'  => 'application/json',
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'access' => [
-        'visibility' => 'protected'
-    ],
-    'providers' => ['context']
+    'providers'     => ['context']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 AccountsChart::id($params['id'])
     ->do('import_accounts', ['chart_template_id' => $params['chart_template_id']]);
 
-$context->httpResponse()
+$context
+    ->httpResponse()
     ->status(201)
     ->send();

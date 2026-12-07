@@ -5,37 +5,31 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-use sale\accounting\invoice\SaleInvoice;
-use sale\receivable\Receivable;
-
 [$params, $providers] = eQual::announce([
     'description'   => 'Invoice one or more receivables. Fill in for specific invoice or leave empty to create a new one.',
     'help'          => 'A default invoice can be selected, all receivables from that invoice\'s customer will be added to it.',
     'params'        => [
-        'id' =>  [
-            'description'       => 'Identifier of targeted receivable.',
+        'id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\receivable\Receivable',
+            'description'       => 'Identifier of targeted receivable.',
             'default'           => 0
         ],
-
-        'ids' =>  [
-            'description'       => 'Identifiers of targeted receivables.',
+        'ids' => [
             'type'              => 'one2many',
             'foreign_object'    => 'sale\receivable\Receivable',
+            'description'       => 'Identifiers of targeted receivables.',
             'default'           => []
         ],
-
         'invoice_id' => [
             'type'              => 'many2one',
             'foreign_object'    => 'sale\accounting\invoice\SaleInvoice',
             'description'       => 'Proforma will be created (leave empty to create a new one).',
-            'domain'            => ['status', '=', 'proforma'],
+            'domain'            => ['status', '=', 'proforma']
         ],
-
-        'invoice_line_group_name' =>  [
-            'description'       => 'Label for grouping on the invoice (leave empty for preset).',
-            'type'              => 'string'
+        'invoice_line_group_name' => [
+            'type'              => 'string',
+            'description'       => 'Label for grouping on the invoice (leave empty for preset).'
         ]
     ],
     'response'      => [
@@ -46,7 +40,10 @@ use sale\receivable\Receivable;
     'providers'     => ['context', 'self']
 ]);
 
-/** @var \equal\php\Context $context */
+/**
+ * @var \equal\php\Context      $context
+ * @var \equal\orm\Collection   $self
+ */
 ['context' => $context, 'self' => $self] = $providers;
 
 if(empty($params['ids']) && (!isset($params['id']) || $params['id'] <= 0)) {
@@ -58,6 +55,7 @@ $self->do('post_invoice', [
         'invoice_line_group_name' => $params['invoice_line_group_name'] ?? null
     ]);
 
-$context->httpResponse()
-        ->status(204)
-        ->send();
+$context
+    ->httpResponse()
+    ->status(204)
+    ->send();
