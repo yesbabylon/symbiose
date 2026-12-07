@@ -104,7 +104,7 @@ $mailbox = Mailbox::id($params['id'])
         'id',
         'status',
         'auth_type',
-        'auth_provider',
+        'oauth_provider',
         'access_token',
         'access_token_expiry',
         'can_send',
@@ -128,7 +128,7 @@ if($mailbox['auth_type'] !== 'oauth') {
     throw new Exception('non_oauth_mailbox', EQ_ERROR_INVALID_PARAM);
 }
 
-if($mailbox['auth_provider'] !== 'google') {
+if($mailbox['oauth_provider'] !== 'google-gmail') {
     throw new Exception('non_google_mailbox', EQ_ERROR_INVALID_PARAM);
 }
 

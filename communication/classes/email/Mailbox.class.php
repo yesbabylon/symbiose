@@ -11,9 +11,9 @@ use equal\orm\Model;
 
 class Mailbox extends Model {
 
-    protected const MAP_PROVIDER_CREDENTIAL_TYPES = [
-        'google'    => 'google-gmail',
-        'microsoft' => 'microsoft-outlook'
+    protected const MAP_PROVIDER_CLIENT_ID_KEYS = [
+        'google-gmail'      => 'GOOGLE_OAUTH_CLIENT_ID',
+        'microsoft-outlook' => 'MS_OUTLOOK_CLIENT_ID'
     ];
 
     public static function getColumns() {
@@ -98,11 +98,11 @@ class Mailbox extends Model {
                 'description'       => 'Authentication type.'
             ],
 
-            'auth_provider' => [
+            'oauth_provider' => [
                 'type'              => 'string',
                 'selection'         => [
-                    'google',
-                    'microsoft'
+                    'google-gmail',
+                    'microsoft-outlook'
                 ],
                 'description'       => 'OAuth provider.',
                 'visible'           => ['auth_type', '=', 'oauth'],
@@ -127,6 +127,16 @@ class Mailbox extends Model {
                 'domain'            => [
                     ['credential_type_id', '=', 'object.provider_credential_type_id']
                 ]
+            ],
+
+            'oauth_client_id' => [
+                'type'              => 'computed',
+                'result_type'       => 'string',
+                'description'       => '',
+                'function'          => 'calcOAuthClientId',
+                'store'             => false,
+                'visible'           => ['auth_type', '=', 'oauth'],
+                'readonly'          => true
             ],
 
             'access_token' => [
@@ -203,20 +213,39 @@ class Mailbox extends Model {
 
     protected static function calcProviderCredentialTypeId($self): array {
         $result = [];
-        $self->read(['auth_provider']);
+        $self->read(['oauth_provider']);
 
         foreach($self as $id => $mailbox) {
-            if(!$mailbox['auth_provider']) {
+            if(!$mailbox['oauth_provider']) {
                 continue;
             }
-            $credential_type_code = self::MAP_PROVIDER_CREDENTIAL_TYPES[$mailbox['auth_provider']] ?? null;
-            if($credential_type_code !== null) {
-                $credentialType = CredentialType::search([
-                        ['code', '=', $credential_type_code]
-                    ])
-                    ->first();
+            $credentialType = CredentialType::search([
+                    ['code', '=', $mailbox['oauth_provider']]
+                ])
+                ->first();
 
-                $result[$id] = $credentialType['id'] ?? null;
+            $result[$id] = $credentialType['id'] ?? null;
+        }
+
+        return $result;
+    }
+
+    protected static function calcOAuthClientId($self): array {
+        $result = [];
+        $self->read([
+            'oauth_provider',
+            'provider_credential_id' => ['secret']
+        ]);
+
+        foreach($self as $id => $mailbox) {
+            $client_id_key = self::MAP_PROVIDER_CLIENT_ID_KEYS[$mailbox['oauth_provider']] ?? null;
+            if($client_id_key === null || !$mailbox['provider_credential_id']) {
+                continue;
+            }
+
+            $credentials = json_decode($mailbox['provider_credential_id']['secret'] ?? '', true);
+            if(is_array($credentials)) {
+                $result[$id] = $credentials[$client_id_key] ?? null;
             }
         }
 

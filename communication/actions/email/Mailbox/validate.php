@@ -16,7 +16,7 @@ use communication\email\Mailbox;
         ],
         'provider' => [
             'type'      => 'string',
-            'selection' => ['google', 'microsoft'],
+            'selection' => ['google-gmail', 'microsoft-outlook'],
             'required'  => true
         ],
         'access_token' => [
@@ -59,11 +59,6 @@ use communication\email\Mailbox;
  */
 ['context' => $context, 'auth' => $auth] = $providers;
 
-$map_providers = [
-    'google'     => 'imap.gmail.com',
-    'microsoft'  => 'imap.outlook.com'
-];
-
 $user_id = $auth->userId();
 $auth->su();
 
@@ -86,8 +81,7 @@ Mailbox::id($mailbox['id'])
         'refresh_token'         => $params['refresh_token'],
         'access_token_expiry'   => $params['access_token_expiry'],
         'refresh_token_expiry'  => $params['refresh_token_expiry'],
-        'auth_provider'         => $params['provider'],
-        'imap_server'           => $map_providers[$params['provider']],
+        'oauth_provider'        => $params['provider'],
         'status'                => 'validated'
     ]);
 

@@ -67,13 +67,13 @@
                 "oauth": "OAuth"
             }
         },
-        "auth_provider": {
+        "oauth_provider": {
             "label": "Fournisseur OAuth",
             "description": "Fournisseur utilisé pour l'authentification OAuth.",
             "help": "",
             "selection": {
-                "google": "Google",
-                "microsoft": "Microsoft"
+                "google-gmail": "Google Gmail",
+                "microsoft-outlook": "Microsoft Outlook"
             }
         },
         "credential_type_id": {

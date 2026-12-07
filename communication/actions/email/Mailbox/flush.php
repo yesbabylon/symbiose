@@ -40,7 +40,7 @@ $mailbox = Mailbox::id($params['id'])
         'status',
         'can_send',
         'auth_type',
-        'auth_provider',
+        'oauth_provider',
         'access_token_expiry',
         'smtp_server'
     ])
@@ -64,8 +64,8 @@ if($mailbox['auth_type'] === 'basic') {
     $controller = 'communication_email_Mailbox_send-smtp';
 }
 elseif($mailbox['auth_type'] === 'oauth') {
-    switch($mailbox['auth_provider']) {
-        case 'google':
+    switch($mailbox['oauth_provider']) {
+        case 'google-gmail':
             $controller = 'communication_email_Mailbox_google_send';
 
             /*
@@ -87,7 +87,7 @@ elseif($mailbox['auth_type'] === 'oauth') {
             }
             break;
 
-        case 'microsoft':
+        case 'microsoft-outlook':
             $controller = 'communication_email_Mailbox_microsoft_send';
 
             /*

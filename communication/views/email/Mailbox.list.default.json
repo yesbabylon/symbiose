@@ -76,7 +76,7 @@
             },
             {
                 "type": "field",
-                "value": "auth_provider",
+                "value": "oauth_provider",
                 "width": "15%"
             },
             {

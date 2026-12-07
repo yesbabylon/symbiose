@@ -35,7 +35,7 @@ use communication\email\Mailbox;
 
 
 $mailbox = Mailbox::id($params['id'])
-    ->read(['auth_type', 'auth_provider', 'imap_server'])
+    ->read(['auth_type', 'oauth_provider'])
     ->first();
 
 if(!$mailbox) {
@@ -46,11 +46,11 @@ if($mailbox['auth_type'] === 'basic') {
     eQual::run('do', 'communication_email_Mailbox_fetch-imap', ['id' => $mailbox['id']], true);
 }
 elseif($mailbox['auth_type'] === 'oauth') {
-    switch($mailbox['auth_provider']) {
-        case 'microsoft':
+    switch($mailbox['oauth_provider']) {
+        case 'microsoft-outlook':
             eQual::run('do', 'communication_email_Mailbox_microsoft_fetch', ['id' => $mailbox['id']], true);
             break;
-        case 'google':
+        case 'google-gmail':
             eQual::run('do', 'communication_email_Mailbox_google_fetch', ['id' => $mailbox['id']], true);
             break;
         default:
