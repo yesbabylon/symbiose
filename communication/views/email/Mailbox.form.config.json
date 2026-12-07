@@ -28,7 +28,7 @@
                             {
                                 "columns": [
                                     {
-                                        "width": "67%",
+                                        "width": "50%",
                                         "items": [
                                             {
                                                 "type": "field",
@@ -62,7 +62,11 @@
                                         ]
                                     },
                                     {
-                                        "width": "33%",
+                                        "width": "25%",
+                                        "items": []
+                                    },
+                                    {
+                                        "width": "25%",
                                         "items": [
                                             {
                                                 "type": "field",
@@ -78,6 +82,7 @@
                                                 "type": "field",
                                                 "value": "status",
                                                 "width": "100%",
+                                                "visible": false,
                                                 "readonly": true
                                             }
                                         ]
