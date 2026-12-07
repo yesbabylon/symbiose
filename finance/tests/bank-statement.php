@@ -182,38 +182,35 @@ $tests = [
                     ->first(true);
                 $created_bank_account = true;
             }
-            $account_chart = AccountsChart::create([
+            $accountsChart = AccountsChart::create([
                     'name'            => 'Bank statement test '.$suffix,
                     'organization_id' => 1
                 ])
                 ->read(['id'])
-                ->first(true);
+                ->first();
             $bank_accounting_account = Account::create([
                     'code'               => '58'.substr($suffix, 0, 6),
                     'is_control_account' => false,
                     'account_class'      => '05',
-                    'accounts_chart_id'   => $account_chart['id'],
+                    'accounts_chart_id'  => $accountsChart['id'],
                     'nature'             => 'B'
                 ])
-                ->read(['id'])
-                ->first(true);
+                ->first();
             $counterpart_account = Account::create([
                     'code'               => '49'.substr($suffix, 0, 6),
                     'is_control_account' => false,
                     'account_class'      => '04',
-                    'accounts_chart_id'   => $account_chart['id'],
+                    'accounts_chart_id'  => $accountsChart['id'],
                     'nature'             => 'B'
                 ])
-                ->read(['id'])
-                ->first(true);
+                ->first();
             $journal = Journal::create([
                     'code'               => 'BNK'.substr($suffix, 0, 5),
                     'journal_type'       => 'BANK',
                     'organization_id'    => 1,
                     'default_account_id' => $bank_accounting_account['id']
                 ])
-                ->read(['id'])
-                ->first(true);
+                ->first();
             $fiscal_year = FiscalYear::create([
                     'organization_id'         => 1,
                     'date_from'               => $date_from,
@@ -221,8 +218,7 @@ $tests = [
                     'fiscal_period_frequency' => 'A',
                     'status'                  => 'open'
                 ])
-                ->read(['id'])
-                ->first(true);
+                ->first();
             $fiscal_period = FiscalPeriod::create([
                     'fiscal_year_id' => $fiscal_year['id'],
                     'code'           => 1,
@@ -230,8 +226,7 @@ $tests = [
                     'date_to'        => $date_to,
                     'status'         => 'open'
                 ])
-                ->read(['id'])
-                ->first(true);
+                ->first();
             $statement = BankStatement::create([
                     'organization_id'    => 1,
                     'bank_account_id'    => $bank_account['id'],
@@ -259,7 +254,7 @@ $tests = [
                 ->first(true);
 
             return [
-                'accounts_chart_id'          => $account_chart['id'],
+                'accounts_chart_id'         => $accountsChart['id'],
                 'bank_accounting_account_id'=> $bank_accounting_account['id'],
                 'counterpart_account_id'    => $counterpart_account['id'],
                 'journal_id'                => $journal['id'],

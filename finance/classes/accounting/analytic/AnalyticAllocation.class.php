@@ -5,7 +5,7 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-namespace finance\accounting;
+namespace finance\accounting\analytic;
 
 use equal\orm\Model;
 
@@ -38,7 +38,7 @@ class AnalyticAllocation extends Model {
 
             'analytic_rule_line_id' => [
                 'type'           => 'many2one',
-                'foreign_object' => 'finance\accounting\AnalyticRuleLine',
+                'foreign_object' => 'finance\accounting\analytic\AnalyticRuleLine',
                 'description'    => 'Analytic rule line that produced the allocation.',
                 'required'       => true,
                 'dependents'     => ['analytic_axis_id', 'object_class']
@@ -47,7 +47,7 @@ class AnalyticAllocation extends Model {
             'analytic_axis_id' => [
                 'type'           => 'computed',
                 'result_type'    => 'many2one',
-                'foreign_object' => 'finance\accounting\AnalyticAxis',
+                'foreign_object' => 'finance\accounting\analytic\AnalyticAxis',
                 'description'    => 'Analytic axis inherited from the analytic rule line.',
                 'relation'       => ['analytic_rule_line_id' => 'analytic_axis_id'],
                 'store'          => true,

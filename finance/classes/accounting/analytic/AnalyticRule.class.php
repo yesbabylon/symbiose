@@ -5,7 +5,7 @@
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
-namespace finance\accounting;
+namespace finance\accounting\analytic;
 
 use equal\orm\Model;
 
@@ -40,7 +40,7 @@ class AnalyticRule extends Model {
 
             'analytic_chart_id' => [
                 'type'           => 'many2one',
-                'foreign_object' => 'finance\accounting\AnalyticChart',
+                'foreign_object' => 'finance\accounting\analytic\AnalyticChart',
                 'description'    => 'Analytic chart containing the rule.',
                 'required'       => true,
                 'ondelete'       => 'cascade'
@@ -48,7 +48,7 @@ class AnalyticRule extends Model {
 
             'analytic_rule_lines_ids' => [
                 'type'           => 'one2many',
-                'foreign_object' => 'finance\accounting\AnalyticRuleLine',
+                'foreign_object' => 'finance\accounting\analytic\AnalyticRuleLine',
                 'foreign_field'  => 'analytic_rule_id',
                 'description'    => 'Distribution lines belonging to the analytic rule.',
                 'ondetach'       => 'delete'

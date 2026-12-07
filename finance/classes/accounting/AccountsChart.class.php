@@ -12,7 +12,7 @@ use core\Lang;
 class AccountsChart extends AccountsChartAbstract {
 
     public static function getModelTable(): string {
-        return 'finance_accounting_account_chart';
+        return 'finance_accounting_accountschart';
     }
 
     public static function getColumns(): array {
@@ -84,11 +84,11 @@ class AccountsChart extends AccountsChartAbstract {
         }
 
         $self->read(['organization_id', 'accounts_ids']);
-        foreach($self as $id => $account_chart) {
-            if(!$account_chart['organization_id']) {
+        foreach($self as $id => $accountsChart) {
+            if(!$accountsChart['organization_id']) {
                 $result[$id]['missing_organization'] = 'An organization chart requires an organization.';
             }
-            if(count($account_chart['accounts_ids']) > 0) {
+            if(count($accountsChart['accounts_ids']) > 0) {
                 $result[$id]['chart_not_empty'] = 'Accounts can only be imported into an empty chart.';
             }
             if(!$template) {
@@ -125,12 +125,12 @@ class AccountsChart extends AccountsChartAbstract {
 
         $languages = Lang::search()->read(['code']);
 
-        foreach($self as $chart_id => $account_chart) {
+        foreach($self as $id => $accountsChart) {
             $account_ids_map = [];
 
             foreach($template_accounts as $template_account_id => $template_account) {
                 $account = Account::create([
-                        'accounts_chart_id'     => $chart_id,
+                        'accounts_chart_id'    => $id,
                         'code'                 => $template_account['code'],
                         'description'          => $template_account['description'],
                         'account_type'         => $template_account['account_type'],

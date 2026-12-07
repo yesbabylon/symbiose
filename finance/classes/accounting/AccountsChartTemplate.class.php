@@ -10,7 +10,7 @@ namespace finance\accounting;
 class AccountsChartTemplate extends AccountsChartAbstract {
 
     public static function getModelTable(): string {
-        return 'finance_accounting_account_chart';
+        return 'finance_accounting_accountschart';
     }
 
     public static function getColumns(): array {

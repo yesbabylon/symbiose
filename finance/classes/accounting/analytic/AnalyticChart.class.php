@@ -4,7 +4,7 @@
     Some Rights Reserved, Yesbabylon SRL, 2020-2021
     Licensed under GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
-namespace finance\accounting;
+namespace finance\accounting\analytic;
 use equal\orm\Model;
 
 class AnalyticChart extends Model {
@@ -36,7 +36,7 @@ class AnalyticChart extends Model {
 
             'analytic_axes_ids' => [
                 'type'              => 'one2many',
-                'foreign_object'    => 'finance\accounting\AnalyticAxis',
+                'foreign_object'    => 'finance\accounting\analytic\AnalyticAxis',
                 'foreign_field'     => 'analytic_chart_id',
                 'description'       => "Analytic axes that belong to this analytic chart.",
                 'ondetach'          => 'delete'
@@ -44,7 +44,7 @@ class AnalyticChart extends Model {
 
             'analytic_rules_ids' => [
                 'type'              => 'one2many',
-                'foreign_object'    => 'finance\accounting\AnalyticRule',
+                'foreign_object'    => 'finance\accounting\analytic\AnalyticRule',
                 'foreign_field'     => 'analytic_chart_id',
                 'description'       => "Analytic rules that belong to this analytic chart.",
                 'ondetach'          => 'delete'

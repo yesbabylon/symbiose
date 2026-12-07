@@ -1,6 +1,6 @@
 [
     {
-        "name": "finance\\accounting\\AnalyticChart",
+        "name": "finance\\accounting\\analytic\\AnalyticChart",
         "lang": "en",
         "data": [
             {
@@ -11,7 +11,7 @@
         ]
     },
     {
-        "name": "finance\\accounting\\AnalyticChart",
+        "name": "finance\\accounting\\analytic\\AnalyticChart",
         "lang": "fr",
         "data": [
             {
