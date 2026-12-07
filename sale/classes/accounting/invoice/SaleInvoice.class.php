@@ -887,15 +887,40 @@ class SaleInvoice extends \finance\accounting\operation\AccountingOperation {
     private static function computeAccountingEntryLines($invoice_id) {
         $result = [];
 
+        $invoice = self::id($invoice_id)
+            ->read(['id', 'organization_id', 'price', 'invoice_type', 'invoice_lines_ids'])
+            ->first();
+
+        if(!$invoice) {
+            throw new \Exception('ORM::unknown invoice ['.$invoice_id.']', EQ_ERROR_INVALID_PARAM);
+        }
+
+        $setting_selector = ['organization_id' => $invoice['organization_id']];
+
         // retrieve specific accounts numbers
-        $account_sales = Setting::get_value('sale', 'accounting', 'account.sales', 'not_found');
-        $account_sales_taxes = Setting::get_value('sale', 'accounting', 'account.sales_taxes', 'not_found');
-        $account_trade_debtors = Setting::get_value('sale', 'accounting', 'account.trade_debtors', 'not_found');
+        $account_sales = Setting::get_value('sale', 'accounting', 'account.sales', 'not_found', $setting_selector);
+        $account_sales_taxes = Setting::get_value('sale', 'accounting', 'account.sales_taxes', 'not_found', $setting_selector);
+        $account_trade_debtors = Setting::get_value('sale', 'accounting', 'account.trade_debtors', 'not_found', $setting_selector);
         // $account_downpayments = Setting::get_value('sale', 'accounting', 'account.downpayment', 'not_found');
 
-        $accountSales = Account::search(['code', '=', $account_sales])->read(['id', 'description'])->first();
-        $accountSalesTaxes = Account::search(['code', '=', $account_sales_taxes])->read(['id', 'description'])->first();
-        $accountTradeDebtors = Account::search(['code', '=', $account_trade_debtors])->read(['id', 'description'])->first();
+        $accountSales = Account::search([
+                ['organization_id', '=', $invoice['organization_id']],
+                ['code', '=', $account_sales]
+            ])
+            ->read(['id', 'description'])
+            ->first();
+        $accountSalesTaxes = Account::search([
+                ['organization_id', '=', $invoice['organization_id']],
+                ['code', '=', $account_sales_taxes]
+            ])
+            ->read(['id', 'description'])
+            ->first();
+        $accountTradeDebtors = Account::search([
+                ['organization_id', '=', $invoice['organization_id']],
+                ['code', '=', $account_trade_debtors]
+            ])
+            ->read(['id', 'description'])
+            ->first();
         // $accountDownpayments = Account::search(['code', '=', $account_downpayments])->first();
 
 
@@ -909,12 +934,6 @@ class SaleInvoice extends \finance\accounting\operation\AccountingOperation {
 
         if(!$accountTradeDebtors) {
             throw new \Exception('APP::missing mandatory account trade debtors', EQ_ERROR_INVALID_CONFIG);
-        }
-
-        $invoice = self::id($invoice_id)->read(['id', 'price', 'invoice_type', 'invoice_lines_ids'])->first();
-
-        if(!$invoice) {
-            throw new \Exception('ORM::unknown invoice ['.$invoice_id.']', EQ_ERROR_INVALID_PARAM);
         }
 
         $map_accounting_entries = [];

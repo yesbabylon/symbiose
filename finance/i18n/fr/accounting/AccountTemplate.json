@@ -1,0 +1,169 @@
+{
+    "name": "Modèle de compte",
+    "plural": "Modèles de compte",
+    "description": "Compte réutilisable appartenant à un modèle de plan comptable.",
+    "model": {
+        "name": {
+            "label": "Libellé",
+            "description": "Libellé composé du code et de la description.",
+            "help": "Libellé composé du code et de la description."
+        },
+        "code": {
+            "label": "Code",
+            "description": "Code du compte modèle.",
+            "help": "Code du compte modèle."
+        },
+        "description": {
+            "label": "Description",
+            "description": "Description du compte modèle.",
+            "help": "Description du compte modèle."
+        },
+        "organization_id": {
+            "label": "Organisation",
+            "description": "Toujours vide pour un modèle.",
+            "help": "Toujours vide pour un modèle."
+        },
+        "account_chart_id": {
+            "label": "Modèle de plan comptable",
+            "description": "Modèle de plan contenant le compte.",
+            "help": "Modèle de plan contenant le compte."
+        },
+        "parent_account_id": {
+            "label": "Compte parent",
+            "description": "Compte modèle parent direct.",
+            "help": "Compte modèle parent direct."
+        },
+        "children_accounts_ids": {
+            "label": "Sous-comptes",
+            "description": "Sous-comptes modèles directs.",
+            "help": "Sous-comptes modèles directs."
+        },
+        "level": {
+            "label": "Niveau",
+            "description": "Niveau dérivé de la longueur du code.",
+            "help": "Niveau dérivé de la longueur du code."
+        },
+        "account_class": {
+            "label": "Classe",
+            "description": "Classe comptable dérivée du code.",
+            "help": "Classe comptable dérivée du code.",
+            "selection": {
+                "00": "Comptes de liaison et de clôture",
+                "01": "Capitaux propres, provisions et dettes à long terme",
+                "02": "Actifs immobilisés",
+                "03": "Stocks et commandes en cours",
+                "04": "Créances et dettes à court terme",
+                "05": "Comptes financiers",
+                "06": "Charges",
+                "07": "Produits"
+            }
+        },
+        "nature": {
+            "label": "État financier",
+            "description": "Bilan ou compte de résultat.",
+            "help": "Bilan ou compte de résultat.",
+            "selection": {
+                "B": "Bilan",
+                "I": "Compte de résultat"
+            }
+        },
+        "account_nature": {
+            "label": "Nature",
+            "description": "Nature actif ou passif.",
+            "help": "Nature actif ou passif.",
+            "selection": {
+                "asset": "Actif",
+                "liability": "Passif"
+            }
+        },
+        "account_type": {
+            "label": "Catégorie",
+            "description": "Catégorie fonctionnelle du compte.",
+            "help": "Catégorie fonctionnelle du compte.",
+            "selection": {
+                "debt": "Débiteur",
+                "bank": "Banque et liquidités",
+                "current_asset": "Actif circulant",
+                "fixed_asset": "Actif immobilisé",
+                "prepayment": "Charges à reporter",
+                "fixed_assets": "Immobilisations",
+                "payable": "Dettes fournisseurs",
+                "credit_card": "Carte de crédit",
+                "short_term_debt": "Dettes à court terme",
+                "fixed_liability": "Dettes à long terme",
+                "equity": "Capitaux propres",
+                "profits_yearly": "Résultat de l’exercice",
+                "income": "Produits",
+                "other_income": "Autres produits",
+                "expenses": "Charges",
+                "amortization": "Amortissements",
+                "cost_of_sale": "Coût des ventes",
+                "off_balance": "Hors bilan"
+            }
+        },
+        "is_control_account": {
+            "label": "Compte collectif",
+            "description": "Indique si le compte regroupe des sous-comptes.",
+            "help": "Indique si le compte regroupe des sous-comptes."
+        },
+        "operation_assignment": {
+            "label": "Affectation opérationnelle",
+            "description": "Rôle fonctionnel stable associé au compte.",
+            "help": "Rôle fonctionnel stable associé au compte.",
+            "selection": {
+                "": "Aucune",
+                "accrued_expenses": "Charges à imputer",
+                "accrued_income": "Produits acquis",
+                "adjustment_account": "Compte d'ajustement",
+                "bank_current": "Compte bancaire courant",
+                "bank_fees": "Frais bancaires",
+                "bank_savings": "Compte d'épargne",
+                "bank_transfer": "Transferts bancaires",
+                "deferred_expenses": "Charges à reporter",
+                "deferred_income": "Produits à reporter",
+                "pending_creditor_import": "Import créditeur en attente",
+                "pending_debtor_import": "Import débiteur en attente",
+                "private_expenses": "Dépenses privées",
+                "reinvoiced_private_expenses": "Dépenses privées refacturées",
+                "rounding_adjustment": "Ajustement d'arrondi",
+                "suppliers": "Fournisseurs",
+                "suppliers_supplier": "Compte fournisseur individuel"
+            }
+        },
+        "is_visible": {
+            "label": "Visible",
+            "description": "Indique si le compte créé depuis ce modèle sera visible.",
+            "help": "Indique si le compte créé depuis ce modèle sera visible."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        }
+    },
+    "view": {
+        "form.default": {
+            "name": "Modèle de compte",
+            "description": "Formulaire d'un modèle de compte.",
+            "layout": {
+                "section.general": {
+                    "label": "Informations générales"
+                },
+                "section.children_accounts": {
+                    "label": "Sous-comptes"
+                }
+            }
+        },
+        "list.default": {
+            "name": "Modèles de compte",
+            "description": "Liste des modèles de compte.",
+            "layout": {}
+        }
+    },
+    "error": {}
+}

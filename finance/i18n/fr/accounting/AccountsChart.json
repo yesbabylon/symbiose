@@ -1,0 +1,61 @@
+{
+    "name": "Plan comptable",
+    "plural": "Plans comptables",
+    "description": "Plan comptable propre à une organisation.",
+    "model": {
+        "name": {
+            "label": "Nom",
+            "description": "Nom du plan comptable.",
+            "help": "Nom du plan comptable."
+        },
+        "organization_id": {
+            "label": "Organisation",
+            "description": "Organisation propriétaire du plan comptable.",
+            "help": "Organisation propriétaire du plan comptable."
+        },
+        "accounts_ids": {
+            "label": "Comptes",
+            "description": "Comptes appartenant au plan comptable.",
+            "help": "Comptes appartenant au plan comptable."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        }
+    },
+    "view": {
+        "form.default": {
+            "name": "Plan comptable",
+            "description": "Formulaire d'un plan comptable.",
+            "layout": {
+                "section.accounting_rules_section": {
+                    "label": "Informations générales"
+                },
+                "section.account_chart_lines": {
+                    "label": "Comptes"
+                }
+            }
+        },
+        "list.default": {
+            "name": "Plans comptables",
+            "description": "Liste des plans comptables.",
+            "layout": {}
+        }
+    },
+    "error": {
+        "errors": {
+            "missing_organization": "Une organisation est requise.",
+            "chart_not_empty": "L'import n'est possible que dans un plan comptable vide.",
+            "missing_template": "Un modèle de plan comptable valide est requis.",
+            "invalid_template": "Le plan source doit être un modèle sans organisation.",
+            "empty_template": "Le modèle sélectionné ne contient aucun compte.",
+            "invalid_template_hierarchy": "Chaque compte parent doit appartenir au modèle sélectionné."
+        }
+    }
+}

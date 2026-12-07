@@ -149,6 +149,8 @@
             "invalid_journal": "Le journal comptable appartient à une autre organisation.",
             "missing_operation_lines": "La pièce doit contenir au moins une ligne comptable.",
             "missing_account": "Chaque ligne de la pièce doit utiliser un compte comptable.",
+            "invalid_account_organization": "Chaque compte doit appartenir à l'organisation de la pièce.",
+            "invalid_control_account": "Une écriture ne peut pas être imputée sur un compte collectif.",
             "unbalanced_operation": "Le total des débits doit correspondre au total des crédits.",
             "invalid_status": "Le statut de la pièce ne permet pas cette opération.",
             "already_reversed": "La pièce comptable a déjà été extournée.",

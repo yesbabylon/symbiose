@@ -8,7 +8,10 @@
     "limit": 1000,
     "order": "name,level",
     "sort": "asc",
-    "domain": ["is_visible", "=", true],
+    "domain": [
+        ["organization_id", "<>", null],
+        ["is_visible", "=", true]
+    ],
     "layout": {
         "items": [
             {
@@ -26,12 +29,11 @@
             {
                 "type": "field",
                 "value": "description",
-                "width": "30%"
+                "width": "25%"
             },
             {
                 "type": "field",
-                "label": "Analytic Section",
-                "value": "analytic_section_id",
+                "value": "operation_assignment",
                 "width": "20%"
             },
             {
@@ -54,7 +56,12 @@
             {
                 "type": "field",
                 "value": "account_type",
-                "width": "25%"
+                "width": "20%"
+            },
+            {
+                "type": "field",
+                "value": "is_control_account",
+                "width": "10%"
             }
         ]
     }

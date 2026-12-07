@@ -1,0 +1,17 @@
+{
+    "name": "Account Chart Templates",
+    "description": "Reusable chart of accounts templates.",
+    "access": {
+        "groups": ["finance.default.users"]
+    },
+    "domain": ["organization_id", "=", null],
+    "layout": {
+        "items": [
+            {
+                "type": "field",
+                "value": "name",
+                "width": "60%"
+            }
+        ]
+    }
+}

@@ -1,17 +1,17 @@
 [
     {
-        "name": "finance\\accounting\\AccountChart",
+        "name": "finance\\accounting\\AccountsChartTemplate",
         "lang": "en",
         "data": [
             {
                 "id": 1,
                 "name": "Account Chart",
-                "organization_id": 1
+                "organization_id": null
             }
         ]
     },
     {
-        "name": "finance\\accounting\\AccountChart",
+        "name": "finance\\accounting\\AccountsChartTemplate",
         "lang": "fr",
         "data": [
             {

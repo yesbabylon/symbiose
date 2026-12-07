@@ -1,44 +1,15 @@
 {
-    "name": "Accounting Chart",
-    "description": "Default form for accounting chart with all fields.",
+    "name": "Account Chart Template",
+    "description": "Reusable chart of accounts template.",
     "access": {
         "groups": ["finance.default.users"]
-     },
+    },
     "layout": {
         "groups": [
             {
                 "sections": [
                     {
-                        "label": "General Info",
-                        "id": "section.accounting_rules_section",
-                        "rows": [
-                            {
-                                "columns": [
-                                    {
-                                        "width": "50%",
-                                        "items": [
-                                            {
-                                                "type": "field",
-                                                "value": "name",
-                                                "width": "100%",
-                                                "widget": {
-                                                    "heading": true
-                                                }
-                                            },
-                                            {
-                                                "type": "field",
-                                                "value": "organization_id",
-                                                "width": "50%"
-                                            }
-                                        ]
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "label": "Accounts",
-                        "id": "section.account_chart_lines",
+                        "id": "section.general",
                         "rows": [
                             {
                                 "columns": [
@@ -47,7 +18,29 @@
                                         "items": [
                                             {
                                                 "type": "field",
-                                                "value": "account_chart_lines_ids",
+                                                "value": "name",
+                                                "width": "100%",
+                                                "widget": {
+                                                    "heading": true
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "id": "section.accounts",
+                        "rows": [
+                            {
+                                "columns": [
+                                    {
+                                        "width": "100%",
+                                        "items": [
+                                            {
+                                                "type": "field",
+                                                "value": "accounts_ids",
                                                 "width": "100%"
                                             }
                                         ]

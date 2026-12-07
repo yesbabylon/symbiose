@@ -4,7 +4,7 @@ use finance\bank\BankAccount;
 use finance\bank\BankStatement;
 use finance\bank\BankStatementLine;
 use finance\accounting\Account;
-use finance\accounting\AccountChart;
+use finance\accounting\AccountsChart;
 use finance\accounting\AccountingEntry;
 use finance\accounting\FiscalPeriod;
 use finance\accounting\FiscalYear;
@@ -182,7 +182,7 @@ $tests = [
                     ->first(true);
                 $created_bank_account = true;
             }
-            $account_chart = AccountChart::create([
+            $account_chart = AccountsChart::create([
                     'name'            => 'Bank statement test '.$suffix,
                     'organization_id' => 1
                 ])
@@ -370,7 +370,7 @@ $tests = [
                 $result['bank_accounting_account_id'],
                 $result['counterpart_account_id']
             ])->delete(true);
-            AccountChart::id($result['account_chart_id'])->delete(true);
+            AccountsChart::id($result['account_chart_id'])->delete(true);
         }
     ]
 ];

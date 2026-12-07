@@ -71,7 +71,10 @@ class AccountingOperationLine extends Model {
                 'description'    => 'Accounting account affected by the line.',
                 'required'       => true,
                 'ondelete'       => 'null',
-                'domain'         => ['is_control_account', '=', false],
+                'domain'         => [
+                    ['organization_id', '=', 'object.organization_id'],
+                    ['is_control_account', '=', false]
+                ],
                 'dependents'     => ['account_code', 'is_expense', 'is_income']
             ],
 

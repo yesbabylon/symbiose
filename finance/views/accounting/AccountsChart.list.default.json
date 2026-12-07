@@ -4,6 +4,7 @@
     "access": {
         "groups": ["finance.default.users"]
      },
+    "domain": ["organization_id", "<>", null],
     "layout": {
         "items": [
             {

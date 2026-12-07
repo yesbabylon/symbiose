@@ -230,10 +230,12 @@
             "invalid_reconciliation_status": "Seules les lignes réconciliées peuvent être comptabilisées.",
             "missing_accounting_account": "Un compte comptable de contrepartie est obligatoire.",
             "invalid_accounting_account": "Le compte de contrepartie ne peut pas être un compte collectif.",
+            "invalid_accounting_account_organization": "Le compte de contrepartie appartient à une autre organisation.",
             "missing_journal": "Un journal bancaire est obligatoire.",
             "invalid_journal": "Le journal bancaire appartient à une autre organisation.",
             "missing_bank_account": "Le journal bancaire doit posséder un compte comptable par défaut.",
             "invalid_bank_account": "Le compte par défaut du journal bancaire ne peut pas être collectif.",
+            "invalid_bank_account_organization": "Le compte par défaut du journal bancaire appartient à une autre organisation.",
             "invalid_fiscal_year": "L'exercice comptable n'accepte pas les écritures.",
             "invalid_fiscal_period": "La période comptable n'accepte pas les écritures.",
             "unbalanced_bank_statement": "Le relevé bancaire doit être équilibré avant la comptabilisation de ses lignes."

@@ -376,7 +376,7 @@ class AccountingOperation extends Model {
             'posting_date',
             'journal_id' => ['organization_id'],
             'operation_lines_ids' => [
-                'account_id',
+                'account_id' => ['organization_id', 'is_control_account'],
                 'debit',
                 'credit'
             ]
@@ -411,6 +411,12 @@ class AccountingOperation extends Model {
                 foreach($operation['operation_lines_ids'] as $line) {
                     if(!$line['account_id']) {
                         $errors['missing_account'] = 'Every accounting operation line requires an account.';
+                    }
+                    elseif($line['account_id']['organization_id'] !== $operation['organization_id']) {
+                        $errors['invalid_account_organization'] = 'Every accounting account must belong to the operation organization.';
+                    }
+                    elseif($line['account_id']['is_control_account']) {
+                        $errors['invalid_control_account'] = 'Accounting entries cannot be posted to a control account.';
                     }
                     $debit += (float) $line['debit'];
                     $credit += (float) $line['credit'];

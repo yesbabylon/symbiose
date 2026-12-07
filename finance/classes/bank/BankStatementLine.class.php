@@ -232,7 +232,10 @@ class BankStatementLine extends AccountingOperation {
                 'type'           => 'many2one',
                 'foreign_object' => 'finance\accounting\Account',
                 'description'    => 'Counterpart accounting account used for the bank movement.',
-                'domain'         => ['is_control_account', '=', false],
+                'domain'         => [
+                    ['organization_id', '=', 'object.organization_id'],
+                    ['is_control_account', '=', false]
+                ],
                 'ondelete'       => 'null'
             ],
             'accounting_account_code' => [
@@ -673,10 +676,10 @@ class BankStatementLine extends AccountingOperation {
             'posting_date',
             'amount',
             'reconciliation_status',
-            'accounting_account_id' => ['is_control_account'],
+            'accounting_account_id' => ['organization_id', 'is_control_account'],
             'journal_id' => [
                 'organization_id',
-                'default_account_id' => ['is_control_account']
+                'default_account_id' => ['organization_id', 'is_control_account']
             ],
             'fiscal_year_id' => ['status'],
             'fiscal_period_id' => ['status'],
@@ -706,6 +709,9 @@ class BankStatementLine extends AccountingOperation {
             elseif($line['accounting_account_id']['is_control_account']) {
                 $errors['invalid_accounting_account'] = 'The counterpart account cannot be a control account.';
             }
+            elseif($line['accounting_account_id']['organization_id'] !== $line['organization_id']) {
+                $errors['invalid_accounting_account_organization'] = 'The counterpart account belongs to another organization.';
+            }
             if(!$line['journal_id']) {
                 $errors['missing_journal'] = 'A bank journal is required.';
             }
@@ -718,6 +724,9 @@ class BankStatementLine extends AccountingOperation {
                 }
                 elseif($line['journal_id']['default_account_id']['is_control_account']) {
                     $errors['invalid_bank_account'] = 'The bank journal default account cannot be a control account.';
+                }
+                elseif($line['journal_id']['default_account_id']['organization_id'] !== $line['organization_id']) {
+                    $errors['invalid_bank_account_organization'] = 'The bank journal default account belongs to another organization.';
                 }
             }
             if(!$line['fiscal_year_id'] || !in_array($line['fiscal_year_id']['status'], ['preopen', 'open', 'preclosed'], true)) {

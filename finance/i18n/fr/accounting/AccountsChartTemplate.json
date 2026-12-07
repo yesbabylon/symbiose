@@ -1,0 +1,52 @@
+{
+    "name": "Modèle de plan comptable",
+    "plural": "Modèles de plan comptable",
+    "description": "Plan comptable réutilisable pour initialiser les comptes d'une organisation.",
+    "model": {
+        "name": {
+            "label": "Nom",
+            "description": "Nom du modèle de plan comptable.",
+            "help": "Nom du modèle de plan comptable."
+        },
+        "organization_id": {
+            "label": "Organisation",
+            "description": "Toujours vide pour un modèle.",
+            "help": "Toujours vide pour un modèle."
+        },
+        "accounts_ids": {
+            "label": "Comptes modèles",
+            "description": "Comptes appartenant au modèle de plan comptable.",
+            "help": "Comptes appartenant au modèle de plan comptable."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        }
+    },
+    "view": {
+        "form.default": {
+            "name": "Modèle de plan comptable",
+            "description": "Formulaire d'un modèle de plan comptable.",
+            "layout": {
+                "section.general": {
+                    "label": "Informations générales"
+                },
+                "section.accounts": {
+                    "label": "Comptes"
+                }
+            }
+        },
+        "list.default": {
+            "name": "Modèles de plan comptable",
+            "description": "Liste des modèles de plan comptable.",
+            "layout": {}
+        }
+    },
+    "error": {}
+}

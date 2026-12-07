@@ -39,6 +39,10 @@ class AccountingEntryLine extends Model {
                 'description'       => "Accounting account the entry relates to.",
                 'required'          => true,
                 'ondelete'          => 'null',
+                'domain'            => [
+                    ['organization_id', '<>', null],
+                    ['is_control_account', '=', false]
+                ],
                 'dependents'       => ['journal_id']
             ],
 

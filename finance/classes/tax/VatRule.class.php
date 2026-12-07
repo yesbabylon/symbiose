@@ -48,6 +48,10 @@ class VatRule extends Model {
                 'type'              => 'many2one',
                 'foreign_object'    => 'finance\accounting\Account',
                 'description'       => "Account which the tax amount relates to.",
+                'domain'            => [
+                    ['organization_id', '<>', null],
+                    ['is_control_account', '=', false]
+                ]
             ]
 
         ];

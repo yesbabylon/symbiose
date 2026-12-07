@@ -1,90 +1,176 @@
 {
-    "name": "Compte",
-    "plural": "Comptes",
-    "description": "Une ligne de plan comptable reprennent des informations relatices à un compte spécifique.",
+    "name": "Compte comptable",
+    "plural": "Comptes comptables",
+    "description": "Compte appartenant au plan comptable d'une organisation.",
     "model": {
         "name": {
             "label": "Libellé",
-            "description": "",
-            "help": ""
+            "description": "Libellé composé du code et de la description du compte.",
+            "help": "Libellé composé du code et de la description du compte."
         },
         "code": {
             "label": "Code",
-            "description": "",
-            "help": ""
+            "description": "Code identifiant le compte dans son plan comptable.",
+            "help": "Code identifiant le compte dans son plan comptable."
         },
-        "is_control_account": {
-            "label": "Compte collectif",
-            "description": "Indique si le compte centralise des écritures auxiliaires.",
-            "help": "Les écritures comptables ne peuvent être imputées que sur des comptes non collectifs."
+        "description": {
+            "label": "Description",
+            "description": "Description courte du compte.",
+            "help": "Description courte du compte."
         },
-        "nature": {
-            "label": "Nature",
-            "description": "Type d'opération auquel cette règle se rapporte.",
-            "selection": {
-                "B" : "Bilan",
-                "M" : "Gestion"
-            },
-            "help": ""
+        "organization_id": {
+            "label": "Organisation",
+            "description": "Organisation héritée du plan comptable.",
+            "help": "Organisation héritée du plan comptable."
         },
         "account_chart_id": {
             "label": "Plan comptable",
-            "description": "Type d'opération auquel cette règle se rapporte.",
-            "help": ""
+            "description": "Plan comptable contenant le compte.",
+            "help": "Plan comptable contenant le compte."
+        },
+        "parent_account_id": {
+            "label": "Compte parent",
+            "description": "Compte parent direct dans la hiérarchie.",
+            "help": "Le compte parent doit appartenir au même plan comptable."
+        },
+        "children_accounts_ids": {
+            "label": "Sous-comptes",
+            "description": "Sous-comptes directs dans la hiérarchie.",
+            "help": "Sous-comptes directs dans la hiérarchie."
+        },
+        "level": {
+            "label": "Niveau",
+            "description": "Niveau hiérarchique dérivé de la longueur du code.",
+            "help": "Niveau hiérarchique dérivé de la longueur du code."
         },
         "account_class": {
             "label": "Classe",
-            "description": "La classe du compte.",
+            "description": "Classe comptable dérivée du premier chiffre du code.",
+            "help": "Classe comptable dérivée du premier chiffre du code.",
             "selection": {
-                "00": "Ouverture et fermeture des comptes",
-                "01": "Capitaux propres",
-                "02": "Frais d’établissement, actifs immobilisés et créances à plus d'un an",
-                "03": "Stocks et commandes en-cours",
-                "04": "Créances et dettes à un an au plus",
-                "05": "Placements de trésorerie et valeurs disponibles",
+                "00": "Comptes de liaison et de clôture",
+                "01": "Capitaux propres, provisions et dettes à long terme",
+                "02": "Actifs immobilisés",
+                "03": "Stocks et commandes en cours",
+                "04": "Créances et dettes à court terme",
+                "05": "Comptes financiers",
                 "06": "Charges",
                 "07": "Produits"
             }
         },
-        "account_type": {
-            "label": "Type",
-            "description": "Type d'opération auquel cette règle se rapporte.",
+        "nature": {
+            "label": "État financier",
+            "description": "Section des états financiers dérivée du code.",
+            "help": "Section des états financiers dérivée du code.",
             "selection": {
-                "debt" : "Bilan>Immobilisations>Debtor",
-                "bank" : "Bilan>Immobilisations>Bank and liquidity",
-                "current_asset" : "Bilan>Immobilisations>Actif circulant",
-                "fixed_asset" : "Bilan>Immobilisations>Actif immobilisé",
-                "prepayment" : "Bilan>Immobilisations>Prépaiements",
-                "fixed_assets" : "Bilan>Immobilisations>Immobilisations",
-                "payable" : "Bilan>Liabilities>Payable",
-                "credit_card" : "Bilan>Liabilities>Carte de crédit",
-                "short_term_debt" : "Bilan>Liabilities>Dettes à court terme",
-                "fixed_liability" : "Bilan>Liabilities>Passif immobilisé",
-                "equity" : "Bilan>Capitaux propres>Capitaux propres",
-                "profits_yearly" : "Bilan>Capitaux propres>Bénéfices de l'année en cours",
-                "income" : "Pertes et Profits>Revenus>Revenus",
-                "other_income" : "Pertes et Profits>Revenus>Autres revenus",
-                "expenses" : "Pertes et Profits>Dépense>Dépenses",
-                "amortization" : "Pertes et Profits>Dépense>Amortissement",
-                "cost_of_sale" : "Pertes et Profits>Dépense>Coût des ventes",
-                "off_balance" : "Autre>Hors bilan"
-            },
-            "help": ""
+                "B": "Bilan",
+                "I": "Compte de résultat"
+            }
+        },
+        "account_nature": {
+            "label": "Nature",
+            "description": "Nature actif ou passif dérivée du code lorsque cela s'applique.",
+            "help": "Nature actif ou passif dérivée du code lorsque cela s'applique.",
+            "selection": {
+                "asset": "Actif",
+                "liability": "Passif"
+            }
+        },
+        "account_type": {
+            "label": "Catégorie",
+            "description": "Catégorie fonctionnelle utilisée pour les rapports comptables.",
+            "help": "Catégorie fonctionnelle utilisée pour les rapports comptables.",
+            "selection": {
+                "debt": "Débiteur",
+                "bank": "Banque et liquidités",
+                "current_asset": "Actif circulant",
+                "fixed_asset": "Actif immobilisé",
+                "prepayment": "Charges à reporter",
+                "fixed_assets": "Immobilisations",
+                "payable": "Dettes fournisseurs",
+                "credit_card": "Carte de crédit",
+                "short_term_debt": "Dettes à court terme",
+                "fixed_liability": "Dettes à long terme",
+                "equity": "Capitaux propres",
+                "profits_yearly": "Résultat de l’exercice",
+                "income": "Produits",
+                "other_income": "Autres produits",
+                "expenses": "Charges",
+                "amortization": "Amortissements",
+                "cost_of_sale": "Coût des ventes",
+                "off_balance": "Hors bilan"
+            }
+        },
+        "is_control_account": {
+            "label": "Compte collectif",
+            "description": "Indique si le compte regroupe des sous-comptes.",
+            "help": "Les écritures ne peuvent être imputées que sur des comptes non collectifs."
+        },
+        "operation_assignment": {
+            "label": "Affectation opérationnelle",
+            "description": "Rôle fonctionnel stable associé au compte.",
+            "help": "Cette valeur permet aux opérations génériques de retrouver le compte requis.",
+            "selection": {
+                "": "Aucune",
+                "accrued_expenses": "Charges à imputer",
+                "accrued_income": "Produits acquis",
+                "adjustment_account": "Compte d'ajustement",
+                "bank_current": "Compte bancaire courant",
+                "bank_fees": "Frais bancaires",
+                "bank_savings": "Compte d'épargne",
+                "bank_transfer": "Transferts bancaires",
+                "deferred_expenses": "Charges à reporter",
+                "deferred_income": "Produits à reporter",
+                "pending_creditor_import": "Import créditeur en attente",
+                "pending_debtor_import": "Import débiteur en attente",
+                "private_expenses": "Dépenses privées",
+                "reinvoiced_private_expenses": "Dépenses privées refacturées",
+                "rounding_adjustment": "Ajustement d'arrondi",
+                "suppliers": "Fournisseurs",
+                "suppliers_supplier": "Compte fournisseur individuel"
+            }
         },
         "analytic_section_id": {
             "label": "Section analytique",
-            "description": "Code la section analytique attachée.",
-            "help": ""
+            "description": "Section analytique éventuellement associée au compte.",
+            "help": "Section analytique éventuellement associée au compte."
         },
         "is_visible": {
             "label": "Visible",
-            "description": "Permet de masquer le compte dans les listes.",
-            "help": ""
+            "description": "Indique si le compte est visible pour les utilisateurs.",
+            "help": "Indique si le compte est visible pour les utilisateurs."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
         }
     },
     "view": {
+        "form.default": {
+            "name": "Compte comptable",
+            "description": "Formulaire d'un compte comptable.",
+            "layout": {
+                "section.children_accounts": {
+                    "label": "Sous-comptes"
+                }
+            }
+        },
+        "list.default": {
+            "name": "Comptes comptables",
+            "description": "Liste des comptes comptables.",
+            "layout": {}
+        },
+        "list.children": {
+            "name": "Sous-comptes",
+            "description": "Liste des sous-comptes.",
+            "layout": {}
+        }
     },
-    "error": {
-
-    }
+    "error": {}
 }
