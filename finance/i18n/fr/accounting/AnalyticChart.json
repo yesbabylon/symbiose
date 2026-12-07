@@ -6,12 +6,32 @@
         "name": {
             "label": "Nom",
             "description": "Nom du plan comptable analytique.",
-            "help": ""
+            "help": "Indiquez le nom du plan analytique de l'organisation."
         },
         "organization_id": {
             "label": "Organisation",
-            "description": "The organisation the chart belongs to.",
-            "help": ""
+            "description": "Organisation à laquelle appartient le plan analytique.",
+            "help": "Sélectionnez l'organisation propriétaire du plan analytique."
+        },
+        "analytic_axes_ids": {
+            "label": "Axes analytiques",
+            "description": "Axes appartenant au plan analytique.",
+            "help": "Configurez les dimensions analytiques de l'organisation."
+        },
+        "analytic_rules_ids": {
+            "label": "Règles analytiques",
+            "description": "Règles appartenant au plan analytique.",
+            "help": "Configurez les règles de ventilation analytique."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
         }
     },
     "view": {
@@ -19,8 +39,14 @@
             "name": "Tableau analytique",
             "description": "Formulaire par défaut pour le plan analytique avec tous les champs.",
             "layout": {
-                "section.accounting_rules_section": {
+                "section.general": {
                     "label": "Détails"
+                },
+                "section.analytic_axes": {
+                    "label": "Axes analytiques"
+                },
+                "section.analytic_rules": {
+                    "label": "Règles analytiques"
                 }
             }
         },

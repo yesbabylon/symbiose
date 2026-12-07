@@ -41,6 +41,11 @@
                                                 "type": "field",
                                                 "value": "credit",
                                                 "width": "100%"
+                                            },
+                                            {
+                                                "type": "field",
+                                                "value": "analytic_allocations_ids",
+                                                "width": "100%"
                                             }
                                         ]
                                     }

@@ -144,22 +144,20 @@ abstract class AccountAbstract extends Model {
                 'default'     => '',
                 'selection'   => [
                     '',
-                    'accrued_expenses',
-                    'accrued_income',
+                    'accrued_expenses',             // Expenses incurred but not yet recorded - used for PurchaseInvoice before a date range
+                    'accrued_income',               // Income earned but not yet recorded
                     'adjustment_account',
                     'bank_current',
                     'bank_fees',
                     'bank_savings',
                     'bank_transfer',
-                    'deferred_expenses',
-                    'deferred_income',
+                    'deferred_expenses',            // Recorded expenses attributable to future periods - used for PurchaseInvoice over a date range
+                    'deferred_income',              // Recorded income attributable to future periods
                     'pending_creditor_import',
                     'pending_debtor_import',
-                    'private_expenses',
-                    'reinvoiced_private_expenses',
                     'rounding_adjustment',
                     'suppliers',
-                    'suppliers_supplier'
+                    'suppliers_supplier'            // single Supplier
                 ]
             ],
 
@@ -173,7 +171,7 @@ abstract class AccountAbstract extends Model {
 
     public function getUniques(): array {
         return [
-            ['account_chart_id', 'code']
+            ['accounts_chart_id', 'code']
         ];
     }
 

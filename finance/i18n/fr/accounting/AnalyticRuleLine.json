@@ -1,0 +1,71 @@
+{
+    "name": "Ligne de règle analytique",
+    "plural": "Lignes de règle analytique",
+    "description": "Ligne définissant la part attribuée à un axe analytique et la classe d'objet attendue.",
+    "model": {
+        "name": {
+            "label": "Nom",
+            "description": "Nom identifiant la ligne de règle analytique.",
+            "help": "Indiquez un nom permettant d'identifier cette ventilation."
+        },
+        "share": {
+            "label": "Part",
+            "description": "Part du montant comptable affectée par cette ligne.",
+            "help": "Indiquez une valeur supérieure à 0 % et inférieure ou égale à 100 %."
+        },
+        "object_class": {
+            "label": "Classe d'objet",
+            "description": "Classe ORM optionnelle de l'objet analytique attendu.",
+            "help": "Utilisez le nom de classe complet avec son espace de noms."
+        },
+        "analytic_rule_id": {
+            "label": "Règle analytique",
+            "description": "Règle analytique parente.",
+            "help": "Sélectionnez la règle contenant cette ligne."
+        },
+        "analytic_axis_id": {
+            "label": "Axe analytique",
+            "description": "Axe analytique auquel la part s'applique.",
+            "help": "Sélectionnez un axe appartenant au même plan analytique que la règle."
+        },
+        "analytic_allocations_ids": {
+            "label": "Imputations analytiques",
+            "description": "Imputations comptables générées depuis cette ligne de règle.",
+            "help": "Ces imputations rendent la ligne de règle non modifiable."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        }
+    },
+    "view": {
+        "form.default": {
+            "name": "Ligne de règle analytique",
+            "description": "Formulaire par défaut d'une ligne de règle analytique.",
+            "layout": {
+                "section.general": {
+                    "label": "Informations générales"
+                }
+            }
+        },
+        "list.default": {
+            "name": "Lignes de règle analytique",
+            "description": "Liste des lignes de règle analytique.",
+            "layout": {}
+        }
+    },
+    "error": {
+        "share": {
+            "invalid_share": "La part doit être supérieure à 0 % et inférieure ou égale à 100 %."
+        },
+        "errors": {
+            "analytic_rule_line_in_use": "Une ligne de règle utilisée par des imputations comptables ne peut plus être modifiée ou supprimée."
+        }
+    }
+}

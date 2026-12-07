@@ -1,0 +1,64 @@
+{
+    "name": "Imputation analytique",
+    "plural": "Imputations analytiques",
+    "description": "Montant affecté à une ligne de règle analytique pour une ligne comptable.",
+    "model": {
+        "amount": {
+            "label": "Montant",
+            "description": "Montant signé imputé à la cible analytique.",
+            "help": "Le montant est déterminé lors de l'application de la règle et reste un instantané comptable."
+        },
+        "object_id": {
+            "label": "Objet",
+            "description": "Identifiant optionnel de l'objet analytique résolu.",
+            "help": "Cet identifiant est interprété avec la classe d'objet héritée de la ligne de règle."
+        },
+        "accounting_entry_line_id": {
+            "label": "Ligne comptable",
+            "description": "Ligne d'écriture recevant l'imputation analytique.",
+            "help": "Sélectionnez la ligne comptable ventilée."
+        },
+        "analytic_rule_line_id": {
+            "label": "Ligne de règle analytique",
+            "description": "Ligne de règle ayant produit l'imputation.",
+            "help": "La part de l'imputation est portée par cette ligne de règle."
+        },
+        "analytic_axis_id": {
+            "label": "Axe analytique",
+            "description": "Axe analytique hérité de la ligne de règle.",
+            "help": "Cette valeur est calculée automatiquement."
+        },
+        "object_class": {
+            "label": "Classe d'objet",
+            "description": "Classe ORM optionnelle héritée de la ligne de règle.",
+            "help": "Cette valeur est calculée automatiquement."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        }
+    },
+    "view": {
+        "form.default": {
+            "name": "Imputation analytique",
+            "description": "Formulaire par défaut d'une imputation analytique.",
+            "layout": {
+                "section.general": {
+                    "label": "Informations générales"
+                }
+            }
+        },
+        "list.default": {
+            "name": "Imputations analytiques",
+            "description": "Liste des imputations analytiques.",
+            "layout": {}
+        }
+    },
+    "error": {}
+}

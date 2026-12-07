@@ -23,7 +23,7 @@
             "description": "Toujours vide pour un modèle.",
             "help": "Toujours vide pour un modèle."
         },
-        "account_chart_id": {
+        "accounts_chart_id": {
             "label": "Modèle de plan comptable",
             "description": "Modèle de plan contenant le compte.",
             "help": "Modèle de plan contenant le compte."

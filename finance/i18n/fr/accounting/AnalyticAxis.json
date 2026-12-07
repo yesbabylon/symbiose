@@ -1,0 +1,69 @@
+{
+    "name": "Axe analytique",
+    "plural": "Axes analytiques",
+    "description": "Dimension indépendante utilisée pour ventiler les montants comptables.",
+    "model": {
+        "name": {
+            "label": "Nom",
+            "description": "Nom de l'axe analytique.",
+            "help": "Indiquez un nom explicite pour la dimension analytique."
+        },
+        "code": {
+            "label": "Code",
+            "description": "Code fonctionnel de l'axe dans son plan analytique.",
+            "help": "Le code doit être unique dans le plan analytique."
+        },
+        "description": {
+            "label": "Description",
+            "description": "Brève description de l'axe analytique.",
+            "help": "Précisez l'usage de cet axe."
+        },
+        "is_required": {
+            "label": "Obligatoire",
+            "description": "Indique si une imputation est requise pour cet axe.",
+            "help": "Activez cette option pour imposer la présence de cet axe dans les ventilations concernées."
+        },
+        "is_active": {
+            "label": "Actif",
+            "description": "Indique si l'axe peut être utilisé dans les règles analytiques.",
+            "help": "Désactivez l'axe pour empêcher son utilisation dans de nouvelles règles."
+        },
+        "analytic_chart_id": {
+            "label": "Plan analytique",
+            "description": "Plan analytique contenant l'axe.",
+            "help": "Sélectionnez le plan analytique de l'organisation."
+        },
+        "analytic_rule_lines_ids": {
+            "label": "Lignes de règle analytique",
+            "description": "Lignes de règle utilisant cet axe.",
+            "help": "Liste des répartitions configurées pour cet axe."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        }
+    },
+    "view": {
+        "form.default": {
+            "name": "Axe analytique",
+            "description": "Formulaire par défaut d'un axe analytique.",
+            "layout": {
+                "section.general": {
+                    "label": "Informations générales"
+                }
+            }
+        },
+        "list.default": {
+            "name": "Axes analytiques",
+            "description": "Liste des axes analytiques.",
+            "layout": {}
+        }
+    },
+    "error": {}
+}

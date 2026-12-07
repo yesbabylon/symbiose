@@ -1,0 +1,36 @@
+{
+    "name": "Analytic Axes",
+    "description": "Default list of analytic axes.",
+    "access": {
+        "groups": ["finance.default.users"]
+    },
+    "layout": {
+        "items": [
+            {
+                "type": "field",
+                "value": "code",
+                "width": "15%"
+            },
+            {
+                "type": "field",
+                "value": "name",
+                "width": "30%"
+            },
+            {
+                "type": "field",
+                "value": "analytic_chart_id",
+                "width": "25%"
+            },
+            {
+                "type": "field",
+                "value": "is_required",
+                "width": "15%"
+            },
+            {
+                "type": "field",
+                "value": "is_active",
+                "width": "15%"
+            }
+        ]
+    }
+}

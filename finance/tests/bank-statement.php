@@ -192,7 +192,7 @@ $tests = [
                     'code'               => '58'.substr($suffix, 0, 6),
                     'is_control_account' => false,
                     'account_class'      => '05',
-                    'account_chart_id'   => $account_chart['id'],
+                    'accounts_chart_id'   => $account_chart['id'],
                     'nature'             => 'B'
                 ])
                 ->read(['id'])
@@ -201,7 +201,7 @@ $tests = [
                     'code'               => '49'.substr($suffix, 0, 6),
                     'is_control_account' => false,
                     'account_class'      => '04',
-                    'account_chart_id'   => $account_chart['id'],
+                    'accounts_chart_id'   => $account_chart['id'],
                     'nature'             => 'B'
                 ])
                 ->read(['id'])
@@ -259,7 +259,7 @@ $tests = [
                 ->first(true);
 
             return [
-                'account_chart_id'          => $account_chart['id'],
+                'accounts_chart_id'          => $account_chart['id'],
                 'bank_accounting_account_id'=> $bank_accounting_account['id'],
                 'counterpart_account_id'    => $counterpart_account['id'],
                 'journal_id'                => $journal['id'],
@@ -370,7 +370,7 @@ $tests = [
                 $result['bank_accounting_account_id'],
                 $result['counterpart_account_id']
             ])->delete(true);
-            AccountsChart::id($result['account_chart_id'])->delete(true);
+            AccountsChart::id($result['accounts_chart_id'])->delete(true);
         }
     ]
 ];

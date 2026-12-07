@@ -1,0 +1,36 @@
+{
+    "name": "Analytic Rule Lines",
+    "description": "Default list of analytic rule lines.",
+    "access": {
+        "groups": ["finance.default.users"]
+    },
+    "layout": {
+        "items": [
+            {
+                "type": "field",
+                "value": "name",
+                "width": "25%"
+            },
+            {
+                "type": "field",
+                "value": "analytic_rule_id",
+                "width": "25%"
+            },
+            {
+                "type": "field",
+                "value": "analytic_axis_id",
+                "width": "20%"
+            },
+            {
+                "type": "field",
+                "value": "share",
+                "width": "15%"
+            },
+            {
+                "type": "field",
+                "value": "object_class",
+                "width": "15%"
+            }
+        ]
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "name": "Règle analytique",
+    "plural": "Règles analytiques",
+    "description": "Règle définissant la ventilation d'une ligne comptable entre plusieurs axes analytiques.",
+    "model": {
+        "name": {
+            "label": "Nom",
+            "description": "Nom de la règle analytique.",
+            "help": "Indiquez un nom permettant d'identifier la règle."
+        },
+        "description": {
+            "label": "Description",
+            "description": "Brève description de la règle analytique.",
+            "help": "Précisez le contexte d'utilisation de cette règle."
+        },
+        "is_active": {
+            "label": "Active",
+            "description": "Indique si la règle analytique peut être appliquée.",
+            "help": "Désactivez la règle pour empêcher son utilisation future."
+        },
+        "analytic_chart_id": {
+            "label": "Plan analytique",
+            "description": "Plan analytique contenant la règle.",
+            "help": "Sélectionnez le plan analytique de l'organisation."
+        },
+        "analytic_rule_lines_ids": {
+            "label": "Lignes de règle",
+            "description": "Lignes de ventilation de la règle analytique.",
+            "help": "Configurez les axes, classes d'objet et pourcentages de ventilation."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        }
+    },
+    "view": {
+        "form.default": {
+            "name": "Règle analytique",
+            "description": "Formulaire par défaut d'une règle analytique.",
+            "layout": {
+                "section.general": {
+                    "label": "Informations générales"
+                },
+                "section.rule_lines": {
+                    "label": "Lignes de ventilation"
+                }
+            }
+        },
+        "list.default": {
+            "name": "Règles analytiques",
+            "description": "Liste des règles analytiques.",
+            "layout": {}
+        }
+    },
+    "error": {}
+}

@@ -27,7 +27,7 @@
                                             },
                                             {
                                                 "type": "field",
-                                                "value": "account_chart_id",
+                                                "value": "accounts_chart_id",
                                                 "width": "50%"
                                             },
                                             {
@@ -53,11 +53,6 @@
                                             {
                                                 "type": "field",
                                                 "value": "operation_assignment",
-                                                "width": "50%"
-                                            },
-                                            {
-                                                "type": "field",
-                                                "value": "analytic_section_id",
                                                 "width": "50%"
                                             },
                                             {

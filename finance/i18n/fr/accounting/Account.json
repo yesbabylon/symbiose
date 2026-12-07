@@ -23,7 +23,7 @@
             "description": "Organisation héritée du plan comptable.",
             "help": "Organisation héritée du plan comptable."
         },
-        "account_chart_id": {
+        "accounts_chart_id": {
             "label": "Plan comptable",
             "description": "Plan comptable contenant le compte.",
             "help": "Plan comptable contenant le compte."
@@ -129,11 +129,6 @@
                 "suppliers": "Fournisseurs",
                 "suppliers_supplier": "Compte fournisseur individuel"
             }
-        },
-        "analytic_section_id": {
-            "label": "Section analytique",
-            "description": "Section analytique éventuellement associée au compte.",
-            "help": "Section analytique éventuellement associée au compte."
         },
         "is_visible": {
             "label": "Visible",

@@ -22,24 +22,40 @@ class AnalyticChart extends Model {
         return [
             'name' => [
                 'type'              => 'string',
-                'description'       => "Name of the analytical chart of accounts."
+                'description'       => "Name of the analytical chart of accounts.",
+                'required'          => true
             ],
 
             /* owner organization */
             'organization_id' => [
                 'type'              => 'many2one',
-                'foreign_object'    => 'identity\Identity',
+                'foreign_object'    => 'identity\Organization',
                 'description'       => "The organization the chart belongs to.",
                 'required'          => true
             ],
 
-            'analytic_sections_ids' => [
+            'analytic_axes_ids' => [
                 'type'              => 'one2many',
-                'foreign_object'    => 'finance\accounting\AnalyticSection',
+                'foreign_object'    => 'finance\accounting\AnalyticAxis',
                 'foreign_field'     => 'analytic_chart_id',
-                'description'       => "Sections that are related to this analytic chart."
+                'description'       => "Analytic axes that belong to this analytic chart.",
+                'ondetach'          => 'delete'
+            ],
+
+            'analytic_rules_ids' => [
+                'type'              => 'one2many',
+                'foreign_object'    => 'finance\accounting\AnalyticRule',
+                'foreign_field'     => 'analytic_chart_id',
+                'description'       => "Analytic rules that belong to this analytic chart.",
+                'ondetach'          => 'delete'
             ]
 
+        ];
+    }
+
+    public function getUniques(): array {
+        return [
+            ['organization_id']
         ];
     }
 

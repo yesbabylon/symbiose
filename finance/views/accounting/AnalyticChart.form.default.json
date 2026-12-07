@@ -10,7 +10,7 @@
                 "sections": [
                     {
                         "label": "General Info",
-                        "id": "section.accounting_rules_section",
+                        "id": "section.general",
                         "rows": [
                             {
                                 "columns": [
@@ -35,7 +35,47 @@
                                 ]
                             }
                         ]
-                    }                    
+                    },
+                    {
+                        "label": "Analytic Axes",
+                        "id": "section.analytic_axes",
+                        "rows": [
+                            {
+                                "columns": [
+                                    {
+                                        "width": "100%",
+                                        "items": [
+                                            {
+                                                "type": "field",
+                                                "value": "analytic_axes_ids",
+                                                "width": "100%"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Analytic Rules",
+                        "id": "section.analytic_rules",
+                        "rows": [
+                            {
+                                "columns": [
+                                    {
+                                        "width": "100%",
+                                        "items": [
+                                            {
+                                                "type": "field",
+                                                "value": "analytic_rules_ids",
+                                                "width": "100%"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
                 ]
             }
         ]

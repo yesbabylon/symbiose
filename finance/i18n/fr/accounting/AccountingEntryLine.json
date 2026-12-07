@@ -1,0 +1,70 @@
+{
+    "name": "Ligne d'écriture comptable",
+    "plural": "Lignes d'écriture comptable",
+    "description": "Ligne détaillant un mouvement au débit ou au crédit d'un compte.",
+    "model": {
+        "name": {
+            "label": "Libellé",
+            "description": "Libellé identifiant la ligne comptable.",
+            "help": "Indiquez un libellé décrivant le mouvement."
+        },
+        "accounting_entry_id": {
+            "label": "Écriture comptable",
+            "description": "Écriture comptable contenant la ligne.",
+            "help": "Sélectionnez l'écriture comptable parente."
+        },
+        "account_id": {
+            "label": "Compte",
+            "description": "Compte comptable mouvementé par la ligne.",
+            "help": "Sélectionnez un compte mouvementable de l'organisation."
+        },
+        "journal_id": {
+            "label": "Journal",
+            "description": "Journal hérité de l'écriture comptable.",
+            "help": "Cette valeur est calculée automatiquement."
+        },
+        "debit": {
+            "label": "Débit",
+            "description": "Montant débité du compte.",
+            "help": "Indiquez le montant au débit de la ligne."
+        },
+        "credit": {
+            "label": "Crédit",
+            "description": "Montant crédité sur le compte.",
+            "help": "Indiquez le montant au crédit de la ligne."
+        },
+        "analytic_allocations_ids": {
+            "label": "Imputations analytiques",
+            "description": "Imputations analytiques attachées à la ligne comptable.",
+            "help": "Une ligne peut recevoir plusieurs imputations sur un ou plusieurs axes."
+        },
+        "locked": {
+            "label": "Verrouillé le",
+            "description": "Date et heure du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        },
+        "lock": {
+            "label": "Verrou",
+            "description": "Identifiant du verrou applicatif.",
+            "help": "Cette valeur est gérée automatiquement."
+        }
+    },
+    "view": {
+        "form.default": {
+            "name": "Ligne d'écriture comptable",
+            "description": "Formulaire par défaut d'une ligne comptable.",
+            "layout": {}
+        },
+        "list.default": {
+            "name": "Lignes d'écriture comptable",
+            "description": "Liste des lignes comptables.",
+            "layout": {}
+        },
+        "list.entry": {
+            "name": "Lignes de l'écriture comptable",
+            "description": "Liste des lignes d'une écriture comptable.",
+            "layout": {}
+        }
+    },
+    "error": {}
+}

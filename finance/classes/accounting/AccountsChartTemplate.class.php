@@ -26,7 +26,7 @@ class AccountsChartTemplate extends AccountsChartAbstract {
             'accounts_ids' => [
                 'type'           => 'one2many',
                 'foreign_object' => 'finance\accounting\AccountTemplate',
-                'foreign_field'  => 'account_chart_id',
+                'foreign_field'  => 'accounts_chart_id',
                 'description'    => 'Account templates belonging to the chart template.',
                 'domain'         => ['organization_id', '=', null],
                 'ondetach'       => 'delete'

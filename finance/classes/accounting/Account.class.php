@@ -20,7 +20,7 @@ class Account extends AccountAbstract {
                 'result_type'    => 'many2one',
                 'foreign_object' => 'identity\Organization',
                 'description'    => 'Organization inherited from the account chart.',
-                'relation'       => ['account_chart_id' => 'organization_id'],
+                'relation'       => ['accounts_chart_id' => 'organization_id'],
                 'store'          => true,
                 'instant'        => true,
                 'readonly'       => true
@@ -30,7 +30,7 @@ class Account extends AccountAbstract {
                 'type'           => 'many2one',
                 'foreign_object' => 'finance\accounting\Account',
                 'description'    => 'Nearest parent account in the chart hierarchy.',
-                'domain'         => ['account_chart_id', '=', 'object.account_chart_id'],
+                'domain'         => ['accounts_chart_id', '=', 'object.accounts_chart_id'],
                 'ondelete'       => 'null'
             ],
 
@@ -41,7 +41,7 @@ class Account extends AccountAbstract {
                 'description'    => 'Direct child accounts in the chart hierarchy.'
             ],
 
-            'account_chart_id' => [
+            'accounts_chart_id' => [
                 'type'           => 'many2one',
                 'foreign_object' => 'finance\accounting\AccountsChart',
                 'description'    => 'Chart of accounts containing the account.',
@@ -49,13 +49,6 @@ class Account extends AccountAbstract {
                 'dependents'     => ['organization_id'],
                 'required'       => true,
                 'ondelete'       => 'cascade'
-            ],
-
-            'analytic_section_id' => [
-                'type'           => 'many2one',
-                'foreign_object' => 'finance\accounting\AnalyticSection',
-                'description'    => 'Related analytic section, if any.',
-                'ondelete'       => 'null'
             ]
         ];
     }

@@ -1,0 +1,26 @@
+{
+    "name": "Analytic Rules",
+    "description": "Default list of analytic rules.",
+    "access": {
+        "groups": ["finance.default.users"]
+    },
+    "layout": {
+        "items": [
+            {
+                "type": "field",
+                "value": "name",
+                "width": "35%"
+            },
+            {
+                "type": "field",
+                "value": "analytic_chart_id",
+                "width": "35%"
+            },
+            {
+                "type": "field",
+                "value": "is_active",
+                "width": "15%"
+            }
+        ]
+    }
+}

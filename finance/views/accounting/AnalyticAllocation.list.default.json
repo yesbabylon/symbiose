@@ -1,29 +1,34 @@
 {
-    "name": "Analytic Section List",
-    "description": "This view is intented for displaying the analytic section.",
+    "name": "Analytic Allocations",
+    "description": "Default list of analytic allocations.",
     "access": {
         "groups": ["finance.default.users"]
-     },
+    },
     "layout": {
         "items": [
             {
                 "type": "field",
-                "value": "name",
+                "value": "accounting_entry_line_id",
+                "width": "25%"
+            },
+            {
+                "type": "field",
+                "value": "analytic_axis_id",
                 "width": "20%"
             },
             {
                 "type": "field",
-                "value": "code",
+                "value": "object_class",
                 "width": "20%"
             },
             {
                 "type": "field",
-                "value": "label",
-                "width": "20%"
+                "value": "object_id",
+                "width": "15%"
             },
             {
                 "type": "field",
-                "value": "analytic_chart_id",
+                "value": "amount",
                 "width": "20%"
             }
         ]

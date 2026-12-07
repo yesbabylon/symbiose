@@ -69,6 +69,14 @@ class AccountingEntryLine extends Model {
                 'description'       => 'Amount to be credited on the account.',
                 'default'           => 0.0,
                 'dependents'        => ['accounting_entry_id' => 'credit']
+            ],
+
+            'analytic_allocations_ids' => [
+                'type'              => 'one2many',
+                'foreign_object'    => 'finance\accounting\AnalyticAllocation',
+                'foreign_field'     => 'accounting_entry_line_id',
+                'description'       => 'Analytic allocations attached to the accounting entry line.',
+                'ondetach'          => 'delete'
             ]
         ];
     }

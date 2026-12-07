@@ -28,7 +28,7 @@
                                             },
                                             {
                                                 "type": "field",
-                                                "value": "account_chart_id",
+                                                "value": "accounts_chart_id",
                                                 "width": "50%"
                                             },
                                             {

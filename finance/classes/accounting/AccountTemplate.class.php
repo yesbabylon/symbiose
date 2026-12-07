@@ -27,7 +27,7 @@ class AccountTemplate extends AccountAbstract {
                 'type'           => 'many2one',
                 'foreign_object' => 'finance\accounting\AccountTemplate',
                 'description'    => 'Nearest parent account template in the hierarchy.',
-                'domain'         => ['account_chart_id', '=', 'object.account_chart_id'],
+                'domain'         => ['accounts_chart_id', '=', 'object.accounts_chart_id'],
                 'ondelete'       => 'null'
             ],
 
@@ -38,7 +38,7 @@ class AccountTemplate extends AccountAbstract {
                 'description'    => 'Direct child account templates in the hierarchy.'
             ],
 
-            'account_chart_id' => [
+            'accounts_chart_id' => [
                 'type'           => 'many2one',
                 'foreign_object' => 'finance\accounting\AccountsChartTemplate',
                 'description'    => 'Template chart containing the account template.',

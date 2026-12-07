@@ -28,7 +28,7 @@ class AccountsChart extends AccountsChartAbstract {
             'accounts_ids' => [
                 'type'           => 'one2many',
                 'foreign_object' => 'finance\accounting\Account',
-                'foreign_field'  => 'account_chart_id',
+                'foreign_field'  => 'accounts_chart_id',
                 'description'    => 'Accounts belonging to the chart.',
                 'domain'         => ['organization_id', '=', 'object.organization_id'],
                 'ondetach'       => 'delete'
@@ -110,7 +110,7 @@ class AccountsChart extends AccountsChartAbstract {
 
     protected static function doImportAccounts($self, $values, $lang): void {
         $template_accounts = AccountTemplate::search(
-                [['account_chart_id', '=', (int) $values['chart_template_id']]],
+                [['accounts_chart_id', '=', (int) $values['chart_template_id']]],
                 ['sort' => ['code' => 'asc']]
             )
             ->read([
@@ -130,7 +130,7 @@ class AccountsChart extends AccountsChartAbstract {
 
             foreach($template_accounts as $template_account_id => $template_account) {
                 $account = Account::create([
-                        'account_chart_id'     => $chart_id,
+                        'accounts_chart_id'     => $chart_id,
                         'code'                 => $template_account['code'],
                         'description'          => $template_account['description'],
                         'account_type'         => $template_account['account_type'],

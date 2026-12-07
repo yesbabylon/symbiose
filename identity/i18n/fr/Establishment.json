@@ -84,11 +84,6 @@
             "description": "Numéro d'identification de la banque.",
             "help": "Indiquez le code BIC de la banque liée au compte."
         },
-        "analytic_section_id":{
-            "label":"Section analytique", 
-            "description": "Code de la section analytique associée.",
-            "help": "Sélectionnez la section analytique associée à l'établissement."
-        },
         "signature": {
             "label": "Signature",
             "description": "Signature de l'établissement ajoutée aux communications.",
