@@ -19,7 +19,7 @@ class AccountTemplate extends AccountAbstract {
                 'type'           => 'many2one',
                 'foreign_object' => 'identity\Organization',
                 'description'    => 'Organization inherited from the template chart; always empty.',
-                'default'        => true,
+                'default'        => null,
                 'readonly'       => true
             ],
 
