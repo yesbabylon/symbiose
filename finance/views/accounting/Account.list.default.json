@@ -5,20 +5,35 @@
         "groups": ["finance.default.users"]
     },
     "group_by": ["account_class"],
-    "limit": 1000,
+    "limit": 25,
     "order": "name,level",
     "sort": "asc",
     "domain": [
         ["organization_id", "<>", null],
         ["is_visible", "=", true]
     ],
+    "header": {
+        "actions": {
+            "ACTION.CREATE": {
+                "view": false,
+                "edit": true
+            }
+        }
+    },
     "layout": {
         "items": [
             {
                 "type": "field",
+                "value": "id",
+                "width": "0%",
+                "visible": false
+            },
+            {
+                "type": "field",
                 "value": "code",
                 "width": "10%",
-                "align": "left"
+                "align": "left",
+                "sortable": true
             },
             {
                 "type": "field",
@@ -29,7 +44,8 @@
             {
                 "type": "field",
                 "value": "description",
-                "width": "25%"
+                "width": "25%",
+                "sortable": true
             },
             {
                 "type": "field",
@@ -39,7 +55,7 @@
             {
                 "type": "field",
                 "value": "level",
-                "width": "15%",
+                "width": "0%",
                 "visible": false
             },
             {
@@ -51,16 +67,29 @@
             {
                 "type": "field",
                 "value": "account_class",
-                "width": "25%"
+                "width": "10%",
+                "sortable": true
             },
             {
                 "type": "field",
                 "value": "account_type",
-                "width": "20%"
+                "width": "10%",
+                "sortable": true
+            },
+            {
+                "type": "field",
+                "value": "account_nature",
+                "width": "10%",
+                "sortable": true
             },
             {
                 "type": "field",
                 "value": "is_control_account",
+                "width": "10%"
+            },
+            {
+                "type": "field",
+                "value": "is_visible",
                 "width": "10%"
             }
         ]

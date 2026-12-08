@@ -48,7 +48,17 @@
                                             {
                                                 "type": "field",
                                                 "value": "accounts_ids",
-                                                "width": "100%"
+                                                "width": "100%",
+                                                "widget": {
+                                                    "selection": false,
+                                                    "actions": {
+                                                        "ACTION.CREATE": [
+                                                            {
+                                                                "view_id": "form.default"
+                                                            }
+                                                        ]
+                                                    }
+                                                }
                                             }
                                         ]
                                     }

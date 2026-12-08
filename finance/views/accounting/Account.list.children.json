@@ -10,6 +10,19 @@
         "items": [
             {
                 "type": "field",
+                "value": "id",
+                "width": "0%",
+                "visible": false
+            },
+            {
+                "type": "field",
+                "value": "code",
+                "width": "10%",
+                "align": "left",
+                "sortable": true
+            },
+            {
+                "type": "field",
                 "value": "name",
                 "width": "15%",
                 "align": "right"
@@ -17,12 +30,13 @@
             {
                 "type": "field",
                 "value": "description",
-                "width": "35%"
+                "width": "25%",
+                "sortable": true
             },
             {
                 "type": "field",
                 "value": "level",
-                "width": "15%",
+                "width": "0%",
                 "visible": false
             },
             {
@@ -34,12 +48,25 @@
             {
                 "type": "field",
                 "value": "account_class",
-                "width": "25%"
+                "width": "10%",
+                "sortable": true
             },
             {
                 "type": "field",
                 "value": "account_type",
-                "width": "25%"
+                "width": "10%",
+                "sortable": true
+            },
+            {
+                "type": "field",
+                "value": "account_nature",
+                "width": "10%",
+                "sortable": true
+            },
+            {
+                "type": "field",
+                "value": "is_control_account",
+                "width": "10%"
             },
             {
                 "type": "field",

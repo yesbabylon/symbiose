@@ -5,8 +5,8 @@
         "groups": ["finance.default.users"]
     },
     "group_by": ["account_class"],
-    "limit": 1000,
-    "order": "code",
+    "limit": 25,
+    "order": "name,level",
     "sort": "asc",
     "domain": ["organization_id", "=", null],
     "layout": {
@@ -14,12 +14,24 @@
             {
                 "type": "field",
                 "value": "code",
-                "width": "15%"
+                "width": "10%",
+                "align": "left"
+            },
+            {
+                "type": "field",
+                "value": "level",
+                "width": "0%",
+                "visible": false
+            },
+            {
+                "type": "field",
+                "value": "account_class",
+                "width": "20%"
             },
             {
                 "type": "field",
                 "value": "description",
-                "width": "45%"
+                "width": "25%"
             },
             {
                 "type": "field",
@@ -29,7 +41,22 @@
             {
                 "type": "field",
                 "value": "is_control_account",
-                "width": "15%"
+                "width": "10%"
+            },
+            {
+                "type": "field",
+                "value": "account_type",
+                "width": "10%"
+            },
+            {
+                "type": "field",
+                "value": "account_nature",
+                "width": "10%"
+            },
+            {
+                "type": "field",
+                "value": "is_visible",
+                "width": "10%"
             }
         ]
     }
