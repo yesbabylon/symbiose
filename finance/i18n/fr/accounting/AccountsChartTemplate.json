@@ -8,6 +8,36 @@
             "description": "Nom du modèle de plan comptable.",
             "help": "Nom du modèle de plan comptable."
         },
+        "catalog_code": {
+            "label": "Code catalogue",
+            "description": "Identifiant stable de la définition fournie avec le catalogue.",
+            "help": "Ce code identifie le modèle indépendamment de son nom affiché."
+        },
+        "country_code": {
+            "label": "Pays",
+            "description": "Code pays ISO 3166-1 alpha-2 de la définition du catalogue.",
+            "help": "Ce champ est vide pour un modèle générique."
+        },
+        "profile": {
+            "label": "Profil",
+            "description": "Profil métier auquel la définition du catalogue est destinée.",
+            "help": "Le profil distingue notamment les plans standards, associatifs et génériques.",
+            "selection": {
+                "standard": "Standard",
+                "nonprofit": "Association",
+                "generic": "Générique"
+            }
+        },
+        "source_version": {
+            "label": "Version du catalogue",
+            "description": "Version de la définition du catalogue installée.",
+            "help": "Cette version évolue lorsque le contenu livré est mis à jour."
+        },
+        "source_checksum": {
+            "label": "Empreinte du catalogue",
+            "description": "Empreinte SHA-256 de la définition du catalogue installée.",
+            "help": "Cette valeur technique permet de détecter une version différente du contenu source."
+        },
         "organization_id": {
             "label": "Organisation",
             "description": "Toujours vide pour un modèle.",
@@ -48,5 +78,41 @@
             "layout": {}
         }
     },
-    "error": {}
+    "error": {
+        "errors": {
+            "account_chart_template_unknown": "Le modèle demandé n'existe pas dans le catalogue.",
+            "account_chart_template_file_unreadable": "Le fichier du modèle de plan comptable ne peut pas être lu.",
+            "account_chart_template_json_invalid": "Le fichier du modèle de plan comptable ne contient pas un JSON valide.",
+            "account_chart_template_root_invalid": "La racine de la définition du modèle est invalide.",
+            "account_chart_template_required_field_missing": "Un champ obligatoire manque dans la définition du modèle.",
+            "account_chart_template_schema_version_unsupported": "La version du format de la définition n'est pas prise en charge.",
+            "account_chart_template_code_mismatch": "Le code de la définition ne correspond pas au modèle sélectionné.",
+            "account_chart_template_country_invalid": "Le code pays de la définition est invalide.",
+            "account_chart_template_profile_invalid": "Le profil de la définition est invalide.",
+            "account_chart_template_name_invalid": "Le nom de la définition est invalide.",
+            "account_chart_template_version_invalid": "La version de la définition est invalide.",
+            "account_chart_template_legacy_names_invalid": "La liste des anciens noms de la définition est invalide.",
+            "account_chart_template_legacy_name_invalid": "Un ancien nom de la définition est invalide.",
+            "account_chart_template_accounts_invalid": "La liste des comptes de la définition est invalide ou vide.",
+            "account_chart_template_account_invalid": "Une définition de compte est invalide.",
+            "account_chart_template_account_code_invalid": "Un code de compte est invalide.",
+            "account_chart_template_account_code_duplicate": "Un code de compte apparaît plusieurs fois dans la définition.",
+            "account_chart_template_account_description_missing": "La description d'un compte est manquante.",
+            "account_chart_template_account_description_unavailable": "Aucune description d'un compte n'est disponible dans une langue installée.",
+            "account_chart_template_account_description_invalid": "Une description traduite de compte est invalide.",
+            "account_chart_template_account_type_invalid": "Le type fonctionnel d'un compte est invalide.",
+            "account_chart_template_operation_assignment_invalid": "L'affectation fonctionnelle d'un compte est invalide.",
+            "account_chart_template_operation_assignment_duplicate": "Une affectation fonctionnelle apparaît sur plusieurs comptes.",
+            "account_chart_template_account_visibility_invalid": "La visibilité d'un compte est invalide.",
+            "account_chart_template_parent_code_invalid": "Le code parent d'un compte est invalide.",
+            "account_chart_template_parent_unknown": "Le compte parent indiqué n'existe pas dans la définition.",
+            "account_chart_template_parent_self_reference": "Un compte ne peut pas être son propre parent.",
+            "account_chart_template_hierarchy_cyclic": "La hiérarchie des comptes contient un cycle.",
+            "account_chart_template_duplicate": "Plusieurs modèles installés utilisent le même code catalogue.",
+            "account_chart_template_version_conflict": "Une autre version de ce modèle est déjà installée.",
+            "account_chart_template_legacy_duplicate": "Plusieurs anciens modèles correspondent à cette définition.",
+            "account_chart_template_duplicate_account": "Le modèle installé contient plusieurs comptes portant le même code.",
+            "account_chart_template_contains_unknown_accounts": "Le modèle installé contient des comptes absents de la définition du catalogue."
+        }
+    }
 }

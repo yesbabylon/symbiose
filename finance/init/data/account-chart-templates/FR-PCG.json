@@ -1,0 +1,6045 @@
+{
+    "schema_version": 1,
+    "code": "FR-PCG",
+    "country": "FR",
+    "profile": "standard",
+    "name": "French PCG",
+    "version": "2026",
+    "accounts": [
+        {
+            "code": "1",
+            "description": {
+                "fr": "Comptes de capitaux"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "10",
+            "description": {
+                "fr": "Capital et réserves"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "101",
+            "description": {
+                "fr": "Capital"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1011",
+            "description": {
+                "fr": "Capital souscrit - non appelé"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1012",
+            "description": {
+                "fr": "Capital souscrit - appelé, non versé"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1013",
+            "description": {
+                "fr": "Capital souscrit - appelé, versé"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "10131",
+            "description": {
+                "fr": "Capital non amorti"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "10132",
+            "description": {
+                "fr": "Capital amorti"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1018",
+            "description": {
+                "fr": "Capital souscrit soumis à des réglementations particulières"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "102",
+            "description": {
+                "fr": "Fonds fiduciaires"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "104",
+            "description": {
+                "fr": "Primes liées au capital"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1041",
+            "description": {
+                "fr": "Primes d'émission"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1042",
+            "description": {
+                "fr": "Primes de fusion"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1043",
+            "description": {
+                "fr": "Primes d'apport"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1044",
+            "description": {
+                "fr": "Primes de conversion d'obligations en actions"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1045",
+            "description": {
+                "fr": "Bons de souscription de titres en capital"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "105",
+            "description": {
+                "fr": "Écarts de réévaluation"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "106",
+            "description": {
+                "fr": "Réserves"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1061",
+            "description": {
+                "fr": "Réserve légale"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1062",
+            "description": {
+                "fr": "Réserves indisponibles"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1063",
+            "description": {
+                "fr": "Réserves statutaires ou contractuelles"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1064",
+            "description": {
+                "fr": "Réserves réglementées"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1068",
+            "description": {
+                "fr": "Autres réserves"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "107",
+            "description": {
+                "fr": "Écart d'équivalence"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "108",
+            "description": {
+                "fr": "Compte de l'exploitant"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "109",
+            "description": {
+                "fr": "Actionnaires : capital souscrit - non appelé"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "11",
+            "description": {
+                "fr": "Report à nouveau"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "110",
+            "description": {
+                "fr": "Report à nouveau - solde créditeur"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "119",
+            "description": {
+                "fr": "Report à nouveau - solde débiteur"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "12",
+            "description": {
+                "fr": "Résultat de l'exercice"
+            },
+            "account_type": "profits_yearly"
+        },
+        {
+            "code": "120",
+            "description": {
+                "fr": "Résultat de l'exercice - bénéfice"
+            },
+            "account_type": "profits_yearly"
+        },
+        {
+            "code": "1209",
+            "description": {
+                "fr": "Acomptes sur dividendes"
+            },
+            "account_type": "profits_yearly"
+        },
+        {
+            "code": "129",
+            "description": {
+                "fr": "Résultat de l'exercice – perte"
+            },
+            "account_type": "profits_yearly"
+        },
+        {
+            "code": "13",
+            "description": {
+                "fr": "Subventions d'investissement"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "131",
+            "description": {
+                "fr": "Subventions d'investissement octroyées"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "139",
+            "description": {
+                "fr": "Subventions d'investissement inscrites au compte de résultat"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "14",
+            "description": {
+                "fr": "Provisions réglementées"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "143",
+            "description": {
+                "fr": "Provisions réglementées pour hausse de prix"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "145",
+            "description": {
+                "fr": "Amortissements dérogatoires"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "148",
+            "description": {
+                "fr": "Autres provisions réglementées"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "15",
+            "description": {
+                "fr": "Provisions"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "151",
+            "description": {
+                "fr": "Provisions pour risques"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1511",
+            "description": {
+                "fr": "Provisions pour litiges"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1512",
+            "description": {
+                "fr": "Provisions pour garanties données aux clients"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1514",
+            "description": {
+                "fr": "Provisions pour amendes et pénalités"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1515",
+            "description": {
+                "fr": "Provisions pour pertes de change"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1516",
+            "description": {
+                "fr": "Provisions pour pertes sur contrats"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1518",
+            "description": {
+                "fr": "Autres provisions pour risques"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "152",
+            "description": {
+                "fr": "Provisions pour charges"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1521",
+            "description": {
+                "fr": "Provisions pour pensions et obligations similaires"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1522",
+            "description": {
+                "fr": "Provisions pour restructurations"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1523",
+            "description": {
+                "fr": "Provisions pour impôts"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1524",
+            "description": {
+                "fr": "Provisions pour renouvellement des immobilisations - entreprises concessionnaires"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1525",
+            "description": {
+                "fr": "Provisions pour gros entretien ou grandes révisions"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1526",
+            "description": {
+                "fr": "Provisions pour remise en état"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "1527",
+            "description": {
+                "fr": "Autres provisions pour charges"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "16",
+            "description": {
+                "fr": "Emprunts et dettes assimilées, fonds non remboursables et avances conditionnées"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "161",
+            "description": {
+                "fr": "Emprunts obligataires convertibles si non-inscrits dans le compte 167"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1618",
+            "description": {
+                "fr": "Intérêts courus sur emprunts obligataires convertibles"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "162",
+            "description": {
+                "fr": "Obligations représentatives de passifs nets remis en fiducie si non-inscrites dans le compte 167"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "163",
+            "description": {
+                "fr": "Autres emprunts obligataires si non-inscrits dans le compte 167"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1638",
+            "description": {
+                "fr": "Intérêts courus sur autres emprunts obligataires"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "164",
+            "description": {
+                "fr": "Emprunts auprès des établissements de crédit si non-inscrits dans le compte 167"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1648",
+            "description": {
+                "fr": "Intérêts courus sur emprunts auprès des établissements de crédit"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "165",
+            "description": {
+                "fr": "Dépôts et cautionnements reçus"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1651",
+            "description": {
+                "fr": "Dépôts"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1655",
+            "description": {
+                "fr": "Cautionnements"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1658",
+            "description": {
+                "fr": "Intérêts courus sur dépôts et cautionnements reçus"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "166",
+            "description": {
+                "fr": "Participation des salariés aux résultats"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1661",
+            "description": {
+                "fr": "Comptes bloqués"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1662",
+            "description": {
+                "fr": "Fonds de participation"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1668",
+            "description": {
+                "fr": "Intérêts courus sur participation des salariés aux résultats"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "167",
+            "description": {
+                "fr": "Fonds non remboursables et avances conditionnées"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1671",
+            "description": {
+                "fr": "Fonds non remboursables montant principal"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "16711",
+            "description": {
+                "fr": "Titres participatifs montant principal"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "16712",
+            "description": {
+                "fr": "Autres fonds non remboursables montant principal"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1673",
+            "description": {
+                "fr": "Avances conditionnées montant principal"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1674",
+            "description": {
+                "fr": "Avances conditionnées intérêts courus"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "168",
+            "description": {
+                "fr": "Autres emprunts et dettes assimilées"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1681",
+            "description": {
+                "fr": "Autres emprunts"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1682",
+            "description": {
+                "fr": "Emprunts participatifs"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1685",
+            "description": {
+                "fr": "Rentes viagères capitalisées"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1687",
+            "description": {
+                "fr": "Autres dettes"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "1688",
+            "description": {
+                "fr": "Intérêts courus sur autres emprunts et dettes assimilées"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "169",
+            "description": {
+                "fr": "Primes de remboursement des emprunts"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "17",
+            "description": {
+                "fr": "Dettes rattachées à des participations"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "171",
+            "description": {
+                "fr": "Dettes rattachées à des participations - groupe"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "174",
+            "description": {
+                "fr": "Dettes rattachées à des participations - hors groupe"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "178",
+            "description": {
+                "fr": "Dettes rattachées à des sociétés en participation"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "18",
+            "description": {
+                "fr": "Comptes de liaison des établissements et sociétés en participation"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "181",
+            "description": {
+                "fr": "Comptes de liaison des établissements"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "186",
+            "description": {
+                "fr": "Biens et prestations de services échangés entre établissements - charges"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "187",
+            "description": {
+                "fr": "Biens et prestations de services échangés entre établissements - produits"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "188",
+            "description": {
+                "fr": "Comptes de liaison des sociétés en participation"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "2",
+            "description": {
+                "fr": "Comptes d'immobilisations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "20",
+            "description": {
+                "fr": "Immobilisations incorporelles et frais d’établissement"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "201",
+            "description": {
+                "fr": "Frais d'établissement"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2011",
+            "description": {
+                "fr": "Frais de constitution"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2012",
+            "description": {
+                "fr": "Frais de premier établissement"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "20121",
+            "description": {
+                "fr": "Frais de prospection"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "20122",
+            "description": {
+                "fr": "Frais de publicité"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2013",
+            "description": {
+                "fr": "Frais d'augmentation de capital et d'opérations diverses - fusions, scissions, transformations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "203",
+            "description": {
+                "fr": "Frais de développement"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "205",
+            "description": {
+                "fr": "Concessions et droits similaires, brevets, licences, marques, procédés, solutions informatiques, droits et valeurs similaires"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "206",
+            "description": {
+                "fr": "Droit au bail"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "207",
+            "description": {
+                "fr": "Fonds commercial"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "208",
+            "description": {
+                "fr": "Autres immobilisations incorporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2081",
+            "description": {
+                "fr": "Mali de fusion sur actifs incorporels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "21",
+            "description": {
+                "fr": "Immobilisations corporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "211",
+            "description": {
+                "fr": "Terrains"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2111",
+            "description": {
+                "fr": "Terrains nus"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2112",
+            "description": {
+                "fr": "Terrains aménagés"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2113",
+            "description": {
+                "fr": "Sous-sols et sur-sols"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2114",
+            "description": {
+                "fr": "Terrains de carrières (Tréfonds)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2115",
+            "description": {
+                "fr": "Terrains bâtis"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "212",
+            "description": {
+                "fr": "Agencements et aménagements de terrains (même ventilation que celle du compte 211)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "213",
+            "description": {
+                "fr": "Constructions"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2131",
+            "description": {
+                "fr": "Bâtiments"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2135",
+            "description": {
+                "fr": "Installations générales - agencements - aménagements des constructions"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2138",
+            "description": {
+                "fr": "Ouvrages d'infrastructure"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "214",
+            "description": {
+                "fr": "Constructions sur sol d'autrui (même ventilation que celle du compte 213)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "215",
+            "description": {
+                "fr": "Installations techniques, matériels et outillages industriels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2151",
+            "description": {
+                "fr": "Installations complexes spécialisées"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "21511",
+            "description": {
+                "fr": "Installations complexes spécialisées sur sol propre"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "21514",
+            "description": {
+                "fr": "Installations complexes spécialisées sur sol d'autrui"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2153",
+            "description": {
+                "fr": "Installations à caractère spécifique"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "21531",
+            "description": {
+                "fr": "Installations à caractère spécifique sur sol propre"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "21534",
+            "description": {
+                "fr": "Installations à caractère spécifique sur sol d'autrui"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2154",
+            "description": {
+                "fr": "Matériels industriels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2155",
+            "description": {
+                "fr": "Outillages industriels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2157",
+            "description": {
+                "fr": "Agencements et aménagements des matériels et outillages industriels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "218",
+            "description": {
+                "fr": "Autres immobilisations corporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2181",
+            "description": {
+                "fr": "Installations générales, agencements, aménagements divers"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2182",
+            "description": {
+                "fr": "Matériel de transport"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2183",
+            "description": {
+                "fr": "Matériel de bureau et matériel informatique"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2184",
+            "description": {
+                "fr": "Mobilier"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2185",
+            "description": {
+                "fr": "Cheptel"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2186",
+            "description": {
+                "fr": "Emballages récupérables"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2187",
+            "description": {
+                "fr": "Mali de fusion sur actifs corporels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "22",
+            "description": {
+                "fr": "Immobilisations mises en concession"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "229",
+            "description": {
+                "fr": "Droits du concédant (présentés dans la rubrique autres fonds propres)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "23",
+            "description": {
+                "fr": "Immobilisations en cours, avances et acomptes"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "231",
+            "description": {
+                "fr": "Immobilisations corporelles en cours"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "232",
+            "description": {
+                "fr": "Immobilisations incorporelles en cours"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "237",
+            "description": {
+                "fr": "Avances et acomptes versés sur commandes d'immobilisations incorporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "238",
+            "description": {
+                "fr": "Avances et acomptes versés sur commandes d'immobilisations corporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "26",
+            "description": {
+                "fr": "Participations et créances rattachées à des participations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "261",
+            "description": {
+                "fr": "Titres de participation"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2611",
+            "description": {
+                "fr": "Actions"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2618",
+            "description": {
+                "fr": "Autres titres"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "262",
+            "description": {
+                "fr": "Titres évalués par équivalence"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "266",
+            "description": {
+                "fr": "Autres formes de participation"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2661",
+            "description": {
+                "fr": "Droits représentatifs d'actifs nets remis en fiducie"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "267",
+            "description": {
+                "fr": "Créances rattachées à des participations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2671",
+            "description": {
+                "fr": "Créances rattachées à des participations - groupe"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2674",
+            "description": {
+                "fr": "Créances rattachées à des participations - hors groupe"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2675",
+            "description": {
+                "fr": "Versements représentatifs d'apports non capitalisés - appel de fonds"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2676",
+            "description": {
+                "fr": "Avances consolidables"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2677",
+            "description": {
+                "fr": "Autres créances rattachées à des participations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2678",
+            "description": {
+                "fr": "Intérêts courus"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "268",
+            "description": {
+                "fr": "Créances rattachées à des sociétés en participation"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2681",
+            "description": {
+                "fr": "Principal"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2688",
+            "description": {
+                "fr": "Intérêts courus"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "269",
+            "description": {
+                "fr": "Versements restant à effectuer sur titres de participation non libérés"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "27",
+            "description": {
+                "fr": "Autres immobilisations financières"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "271",
+            "description": {
+                "fr": "Titres immobilisés autres que les titres immobilisés de l'activité de portefeuille (droit de propriété)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2711",
+            "description": {
+                "fr": "Actions"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2718",
+            "description": {
+                "fr": "Autres titres"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "272",
+            "description": {
+                "fr": "Titres immobilisés (droit de créance)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2721",
+            "description": {
+                "fr": "Obligations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2722",
+            "description": {
+                "fr": "Bons"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "273",
+            "description": {
+                "fr": "Titres immobilisés de l'activité de portefeuille"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "274",
+            "description": {
+                "fr": "Prêts"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2741",
+            "description": {
+                "fr": "Prêts participatifs"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2742",
+            "description": {
+                "fr": "Prêts aux associés"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2743",
+            "description": {
+                "fr": "Prêts au personnel"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2748",
+            "description": {
+                "fr": "Autres prêts"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "275",
+            "description": {
+                "fr": "Dépôts et cautionnements versés"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2751",
+            "description": {
+                "fr": "Dépôts"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2755",
+            "description": {
+                "fr": "Cautionnements"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "276",
+            "description": {
+                "fr": "Autres créances immobilisées"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2761",
+            "description": {
+                "fr": "Créances diverses"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2768",
+            "description": {
+                "fr": "Intérêts courus"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "27682",
+            "description": {
+                "fr": "Intérêts courus sur titres immobilisés (droit de créance)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "27684",
+            "description": {
+                "fr": "Intérêts courus sur prêts"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "27685",
+            "description": {
+                "fr": "Intérêts courus sur dépôts et cautionnements"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "27688",
+            "description": {
+                "fr": "Intérêts courus sur créances diverses"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "277",
+            "description": {
+                "fr": "Actions propres ou parts propres"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2771",
+            "description": {
+                "fr": "Actions propres ou parts propres"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2772",
+            "description": {
+                "fr": "Actions propres ou parts propres en voie d’annulation"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "278",
+            "description": {
+                "fr": "Mali de fusion sur actifs financiers"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "279",
+            "description": {
+                "fr": "Versements restant à effectuer sur titres immobilisés non libérés"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "28",
+            "description": {
+                "fr": "Amortissements des immobilisations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "280",
+            "description": {
+                "fr": "Amortissements des immobilisations incorporelles et des frais d’établissement (même ventilation que celle du compte 20)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2801",
+            "description": {
+                "fr": "Frais d'établissement (même ventilation que celle du compte 201)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2803",
+            "description": {
+                "fr": "Frais de développement"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2805",
+            "description": {
+                "fr": "Concessions et droits similaires, brevets, licences, solutions informatiques, droits et valeurs similaires"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2806",
+            "description": {
+                "fr": "Droit au bail"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2807",
+            "description": {
+                "fr": "Fonds commercial"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2808",
+            "description": {
+                "fr": "Autres immobilisations incorporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "281",
+            "description": {
+                "fr": "Amortissements des immobilisations corporelles (même ventilation que celle du compte 21)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2812",
+            "description": {
+                "fr": "Agencements, aménagements de terrains (même ventilation que celle du compte 212)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2813",
+            "description": {
+                "fr": "Constructions (même ventilation que celle du compte 213)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2814",
+            "description": {
+                "fr": "Constructions sur sol d'autrui (même ventilation que celle du compte 214)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2815",
+            "description": {
+                "fr": "Installations, matériel et outillage industriels (même ventilation que celle du compte 215)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2818",
+            "description": {
+                "fr": "Autres immobilisations corporelles (même ventilation que celle du compte 218)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "28187",
+            "description": {
+                "fr": "Amortissement du mali de fusion sur actifs corporels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "282",
+            "description": {
+                "fr": "Amortissements des immobilisations mises en concession"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "29",
+            "description": {
+                "fr": "Dépréciations des immobilisations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "290",
+            "description": {
+                "fr": "Dépréciations des immobilisations incorporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2901",
+            "description": {
+                "fr": "Frais d’établissement"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2903",
+            "description": {
+                "fr": "Frais de développement"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2905",
+            "description": {
+                "fr": "Marques, procédés, droits et valeurs similaires"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2906",
+            "description": {
+                "fr": "Droit au bail"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2907",
+            "description": {
+                "fr": "Fonds commercial"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2908",
+            "description": {
+                "fr": "Autres immobilisations incorporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "29081",
+            "description": {
+                "fr": "Dépréciation du mali de fusion sur actifs incorporels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "291",
+            "description": {
+                "fr": "Dépréciations des immobilisations corporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2911",
+            "description": {
+                "fr": "Terrains"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2912",
+            "description": {
+                "fr": "Agencements et aménagements de terrains"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2913",
+            "description": {
+                "fr": "Constructions"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2914",
+            "description": {
+                "fr": "Constructions sur sol d'autrui"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2915",
+            "description": {
+                "fr": "Installations techniques, matériels et outillages industriels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2918",
+            "description": {
+                "fr": "Autres immobilisations corporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "29187",
+            "description": {
+                "fr": "Dépréciation du mali de fusion sur actifs corporels"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "292",
+            "description": {
+                "fr": "Dépréciations des immobilisations mises en concession"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "293",
+            "description": {
+                "fr": "Dépréciations des immobilisations en cours"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2931",
+            "description": {
+                "fr": "Immobilisations corporelles en cours"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2932",
+            "description": {
+                "fr": "Immobilisations incorporelles en cours"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "296",
+            "description": {
+                "fr": "Dépréciations des participations et créances rattachées à des participations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2961",
+            "description": {
+                "fr": "Titres de participation"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2962",
+            "description": {
+                "fr": "Titres évalués par équivalence"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2966",
+            "description": {
+                "fr": "Autres formes de participation"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2967",
+            "description": {
+                "fr": "Créances rattachées à des participations (même ventilation que celle du compte 267)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2968",
+            "description": {
+                "fr": "Créances rattachées à des sociétés en participation (même ventilation que celle du compte 268)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "297",
+            "description": {
+                "fr": "Dépréciations des autres immobilisations financières"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2971",
+            "description": {
+                "fr": "Titres immobilisés autres que les titres immobilisés de l'activité de portefeuille (droit de propriété)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2972",
+            "description": {
+                "fr": "Titres immobilisés (droit de créance)"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2973",
+            "description": {
+                "fr": "Titres immobilisés de l'activité de portefeuille"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2974",
+            "description": {
+                "fr": "Prêts"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2975",
+            "description": {
+                "fr": "Dépôts et cautionnements versés"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "2976",
+            "description": {
+                "fr": "Autres créances immobilisées"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "3",
+            "description": {
+                "fr": "Comptes de stocks et en-cours"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "31",
+            "description": {
+                "fr": "Matières premières et fournitures"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "32",
+            "description": {
+                "fr": "Autres approvisionnements"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "321",
+            "description": {
+                "fr": "Matières consommables"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "322",
+            "description": {
+                "fr": "Fournitures consommables"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3221",
+            "description": {
+                "fr": "Combustibles"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3222",
+            "description": {
+                "fr": "Produits d'entretien"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3223",
+            "description": {
+                "fr": "Fournitures d'atelier et d'usine"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3224",
+            "description": {
+                "fr": "Fournitures de magasin"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3225",
+            "description": {
+                "fr": "Fournitures de bureau"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "326",
+            "description": {
+                "fr": "Emballages"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3261",
+            "description": {
+                "fr": "Emballages perdus"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3265",
+            "description": {
+                "fr": "Emballages récupérables non identifiables"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3267",
+            "description": {
+                "fr": "Emballages à usage mixte"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "33",
+            "description": {
+                "fr": "En-cours de production de biens"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "331",
+            "description": {
+                "fr": "Produits en cours"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "335",
+            "description": {
+                "fr": "Travaux en cours"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "34",
+            "description": {
+                "fr": "En-cours de production de services"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "341",
+            "description": {
+                "fr": "Études en cours"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "345",
+            "description": {
+                "fr": "Prestations de services en cours"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "35",
+            "description": {
+                "fr": "Stocks de produits"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "351",
+            "description": {
+                "fr": "Produits intermédiaires"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "355",
+            "description": {
+                "fr": "Produits finis"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "358",
+            "description": {
+                "fr": "Produits résiduels ou matières de récupération"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3581",
+            "description": {
+                "fr": "Déchets"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3585",
+            "description": {
+                "fr": "Rebuts"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "3586",
+            "description": {
+                "fr": "Matières de récupération"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "36",
+            "description": {
+                "fr": "(Compte à ouvrir, le cas échéant, sous l'intitulé « Stocks provenant d'immobilisations »)"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "37",
+            "description": {
+                "fr": "Stocks de marchandises"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "38",
+            "description": {
+                "fr": "(Le compte 38 peut être utilisé pour comptabiliser les stocks en voie d'acheminement, mis en dépôt ou donnés en consignation)"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "39",
+            "description": {
+                "fr": "Dépréciations des stocks et en-cours"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "391",
+            "description": {
+                "fr": "Dépréciations des matières premières et fournitures"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "392",
+            "description": {
+                "fr": "Dépréciations des autres approvisionnements"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "393",
+            "description": {
+                "fr": "Dépréciations des en-cours de production de biens"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "394",
+            "description": {
+                "fr": "Dépréciations des en-cours de production de services"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "395",
+            "description": {
+                "fr": "Dépréciations des stocks de produits"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "397",
+            "description": {
+                "fr": "Dépréciations des stocks de marchandises"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4",
+            "description": {
+                "fr": "Comptes de tiers"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "40",
+            "description": {
+                "fr": "Fournisseurs et comptes rattachés"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "401",
+            "description": {
+                "fr": "Fournisseurs"
+            },
+            "account_type": "payable",
+            "operation_assignment": "suppliers"
+        },
+        {
+            "code": "4011",
+            "description": {
+                "fr": "Fournisseurs - Achats de biens et prestations de services"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4017",
+            "description": {
+                "fr": "Fournisseurs - Retenues de garantie"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "403",
+            "description": {
+                "fr": "Fournisseurs - Effets à payer"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "404",
+            "description": {
+                "fr": "Fournisseurs d'immobilisations"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4041",
+            "description": {
+                "fr": "Fournisseurs - Achats d'immobilisations"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4047",
+            "description": {
+                "fr": "Fournisseurs d'immobilisations - Retenues de garantie"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "405",
+            "description": {
+                "fr": "Fournisseurs d'immobilisations - Effets à payer"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "408",
+            "description": {
+                "fr": "Fournisseurs - Factures non parvenues"
+            },
+            "account_type": "payable",
+            "operation_assignment": "accrued_expenses"
+        },
+        {
+            "code": "4081",
+            "description": {
+                "fr": "Fournisseurs"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4084",
+            "description": {
+                "fr": "Fournisseurs d'immobilisations"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4088",
+            "description": {
+                "fr": "Fournisseurs - Intérêts courus"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "409",
+            "description": {
+                "fr": "Fournisseurs débiteurs"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4091",
+            "description": {
+                "fr": "Fournisseurs - Avances et acomptes versés sur commandes"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4096",
+            "description": {
+                "fr": "Fournisseurs - Créances pour emballages et matériel à rendre"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4097",
+            "description": {
+                "fr": "Fournisseurs - Autres avoirs"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "40971",
+            "description": {
+                "fr": "Fournisseurs d'exploitation"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "40974",
+            "description": {
+                "fr": "Fournisseurs d'immobilisations"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4098",
+            "description": {
+                "fr": "Rabais, remises, ristournes à obtenir et autres avoirs non encore reçus"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "41",
+            "description": {
+                "fr": "Clients et comptes rattachés"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "411",
+            "description": {
+                "fr": "Clients"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4111",
+            "description": {
+                "fr": "Clients - Ventes de biens ou de prestations de services"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4117",
+            "description": {
+                "fr": "Clients - Retenues de garantie"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "413",
+            "description": {
+                "fr": "Clients - Effets à recevoir"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "416",
+            "description": {
+                "fr": "Clients douteux ou litigieux"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "418",
+            "description": {
+                "fr": "Clients - Produits non encore facturés"
+            },
+            "account_type": "current_asset",
+            "operation_assignment": "accrued_income"
+        },
+        {
+            "code": "4181",
+            "description": {
+                "fr": "Clients - Factures à établir"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4188",
+            "description": {
+                "fr": "Clients - Intérêts courus"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "419",
+            "description": {
+                "fr": "Clients créditeurs"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4191",
+            "description": {
+                "fr": "Clients - Avances et acomptes reçus sur commandes"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4196",
+            "description": {
+                "fr": "Clients - Dettes sur emballages et matériels consignés"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4197",
+            "description": {
+                "fr": "Clients - Autres avoirs"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4198",
+            "description": {
+                "fr": "Rabais, remises, ristournes à accorder et autres avoirs à établir"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "42",
+            "description": {
+                "fr": "Personnel et comptes rattachés"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "421",
+            "description": {
+                "fr": "Personnel - Rémunérations dues"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "422",
+            "description": {
+                "fr": "Comité social et économique"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "424",
+            "description": {
+                "fr": "Participation des salariés aux résultats"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "4246",
+            "description": {
+                "fr": "Réserve spéciale"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "4248",
+            "description": {
+                "fr": "Comptes courants"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "425",
+            "description": {
+                "fr": "Personnel - Avances et acomptes et autres comptes débiteurs"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "426",
+            "description": {
+                "fr": "Personnel - Dépôts"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "427",
+            "description": {
+                "fr": "Personnel - Oppositions"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "428",
+            "description": {
+                "fr": "Personnel - Charges à payer"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "4282",
+            "description": {
+                "fr": "Dettes provisionnées pour congés à payer"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "4284",
+            "description": {
+                "fr": "Dettes provisionnées pour participation des salariés aux résultats"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "4286",
+            "description": {
+                "fr": "Autres charges à payer"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "43",
+            "description": {
+                "fr": "Sécurité sociale et autres organismes sociaux"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "431",
+            "description": {
+                "fr": "Sécurité sociale"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "437",
+            "description": {
+                "fr": "Autres organismes sociaux"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "438",
+            "description": {
+                "fr": "Organismes sociaux - Charges à payer"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "4382",
+            "description": {
+                "fr": "Charges sociales sur congés à payer"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "4386",
+            "description": {
+                "fr": "Autres charges à payer"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "439",
+            "description": {
+                "fr": "Organismes sociaux - Produits à recevoir"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "44",
+            "description": {
+                "fr": "État et autres collectivités publiques"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "441",
+            "description": {
+                "fr": "État - Subventions et aides à recevoir"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "442",
+            "description": {
+                "fr": "Contributions, impôts et taxes recouvrés pour le compte de l'État"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4421",
+            "description": {
+                "fr": "Prélèvements à la source (Impôt sur le revenu)"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4422",
+            "description": {
+                "fr": "Prélèvements forfaitaires non libératoires"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4423",
+            "description": {
+                "fr": "Retenues et prélèvements sur les distributions"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "444",
+            "description": {
+                "fr": "État - Impôts sur les bénéfices"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "445",
+            "description": {
+                "fr": "État - Taxes sur le chiffre d'affaires"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4452",
+            "description": {
+                "fr": "TVA due intracommunautaire"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4455",
+            "description": {
+                "fr": "Taxes sur le chiffre d'affaires à décaisser"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44551",
+            "description": {
+                "fr": "TVA à décaisser"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44558",
+            "description": {
+                "fr": "Taxes assimilées à la TVA"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4456",
+            "description": {
+                "fr": "Taxes sur le chiffre d'affaires déductibles"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44562",
+            "description": {
+                "fr": "TVA sur immobilisations"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44563",
+            "description": {
+                "fr": "TVA transférée par d'autres entités"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44566",
+            "description": {
+                "fr": "TVA sur autres biens et services"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44567",
+            "description": {
+                "fr": "Crédit de TVA à reporter"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44568",
+            "description": {
+                "fr": "Taxes assimilées à la TVA"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4457",
+            "description": {
+                "fr": "Taxes sur le chiffre d'affaires collectées"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44571",
+            "description": {
+                "fr": "TVA collectée"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44578",
+            "description": {
+                "fr": "Taxes assimilées à la TVA"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4458",
+            "description": {
+                "fr": "Taxes sur le chiffre d'affaires à régulariser ou en attente"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44581",
+            "description": {
+                "fr": "Acomptes - Régime simplifié d'imposition"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44583",
+            "description": {
+                "fr": "Remboursement de taxes sur le chiffre d'affaires demandé"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44584",
+            "description": {
+                "fr": "TVA récupérée d’avance"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44586",
+            "description": {
+                "fr": "Taxes sur le chiffre d’affaires sur factures non parvenues"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44587",
+            "description": {
+                "fr": "Taxes sur le chiffre d’affaires sur factures à établir"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "446",
+            "description": {
+                "fr": "Obligations cautionnées"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "447",
+            "description": {
+                "fr": "Autres impôts, taxes et versements assimilés"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "448",
+            "description": {
+                "fr": "État - Charges à payer et produits à recevoir"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4481",
+            "description": {
+                "fr": "État - Charges à Payer"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44811",
+            "description": {
+                "fr": "Charges fiscales sur congés à payer"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "44812",
+            "description": {
+                "fr": "Charges à payer"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4482",
+            "description": {
+                "fr": "État - Produits à recevoir"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "449",
+            "description": {
+                "fr": "Quotas d’émission à acquérir"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "45",
+            "description": {
+                "fr": "Groupe et associés"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "451",
+            "description": {
+                "fr": "Groupe"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "455",
+            "description": {
+                "fr": "Associés - Comptes courants"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4551",
+            "description": {
+                "fr": "Principal"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4558",
+            "description": {
+                "fr": "Intérêts courus"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "456",
+            "description": {
+                "fr": "Associés - Opérations sur le capital"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4561",
+            "description": {
+                "fr": "Associés - Comptes d'apport en société"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "45611",
+            "description": {
+                "fr": "Apports en nature"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "45615",
+            "description": {
+                "fr": "Apports en numéraire"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4562",
+            "description": {
+                "fr": "Apporteurs - Capital appelé, non versé"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "45621",
+            "description": {
+                "fr": "Actionnaires - Capital souscrit et appelé, non versé"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "45625",
+            "description": {
+                "fr": "Associés - Capital appelé, non versé"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4563",
+            "description": {
+                "fr": "Associés - Versements reçus sur augmentation de capital"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4564",
+            "description": {
+                "fr": "Associés - Versements anticipés"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4566",
+            "description": {
+                "fr": "Actionnaires défaillants"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4567",
+            "description": {
+                "fr": "Associés - Capital à rembourser"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "457",
+            "description": {
+                "fr": "Associés - Dividendes à payer"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "458",
+            "description": {
+                "fr": "Associés - Opérations faites en commun et en GIE"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4581",
+            "description": {
+                "fr": "Opérations courantes"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4588",
+            "description": {
+                "fr": "Intérêts courus"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "46",
+            "description": {
+                "fr": "Débiteurs divers et créditeurs divers"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "462",
+            "description": {
+                "fr": "Créances sur cessions d'immobilisations"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "464",
+            "description": {
+                "fr": "Dettes sur acquisitions de valeurs mobilières de placement"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "465",
+            "description": {
+                "fr": "Créances sur cessions de valeurs mobilières de placement"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "467",
+            "description": {
+                "fr": "Divers comptes débiteurs et produits à recevoir"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "468",
+            "description": {
+                "fr": "Divers comptes créditeurs et charges à payer"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "47",
+            "description": {
+                "fr": "Comptes transitoires ou d'attente"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "471",
+            "description": {
+                "fr": "Comptes d'attente"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "472",
+            "description": {
+                "fr": "Comptes d'attente"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "473",
+            "description": {
+                "fr": "Comptes d'attente"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "474",
+            "description": {
+                "fr": "Différences d’évaluation – Actif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4741",
+            "description": {
+                "fr": "Différences d'évaluation sur instruments financiers à terme - Actif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4742",
+            "description": {
+                "fr": "Différences d'évaluation sur jetons détenus - Actif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4746",
+            "description": {
+                "fr": "Différences d’évaluation de jetons sur des passifs - Actif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "475",
+            "description": {
+                "fr": "Différences d’évaluation – Passif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4751",
+            "description": {
+                "fr": "Différences d'évaluation sur instruments financiers à terme - Passif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4752",
+            "description": {
+                "fr": "Différences d'évaluation sur jetons détenus - Passif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4756",
+            "description": {
+                "fr": "Différences d’évaluation de jetons sur des passifs - Passif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "476",
+            "description": {
+                "fr": "Différence de conversion - Actif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4761",
+            "description": {
+                "fr": "Diminution des créances"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4762",
+            "description": {
+                "fr": "Augmentation des dettes"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4768",
+            "description": {
+                "fr": "Différences compensées par couverture de change"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "477",
+            "description": {
+                "fr": "Différences de conversion - Passif"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4771",
+            "description": {
+                "fr": "Augmentation des créances"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4772",
+            "description": {
+                "fr": "Diminution des dettes"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4778",
+            "description": {
+                "fr": "Différences compensées par couverture de change"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "478",
+            "description": {
+                "fr": "Autres comptes transitoires"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "4781",
+            "description": {
+                "fr": "Mali de fusion sur actif circulant"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "48",
+            "description": {
+                "fr": "Comptes de régularisation"
+            },
+            "account_type": "prepayment"
+        },
+        {
+            "code": "481",
+            "description": {
+                "fr": "Frais d’émission des emprunts"
+            },
+            "account_type": "prepayment"
+        },
+        {
+            "code": "486",
+            "description": {
+                "fr": "Charges constatées d'avance"
+            },
+            "account_type": "prepayment",
+            "operation_assignment": "deferred_expenses"
+        },
+        {
+            "code": "487",
+            "description": {
+                "fr": "Produits constatés d'avance"
+            },
+            "account_type": "prepayment",
+            "operation_assignment": "deferred_income"
+        },
+        {
+            "code": "4871",
+            "description": {
+                "fr": "Produits constatés d’avance sur jetons émis"
+            },
+            "account_type": "prepayment"
+        },
+        {
+            "code": "488",
+            "description": {
+                "fr": "Comptes de répartition périodique des charges et des produits"
+            },
+            "account_type": "prepayment"
+        },
+        {
+            "code": "4886",
+            "description": {
+                "fr": "Charges"
+            },
+            "account_type": "prepayment"
+        },
+        {
+            "code": "4887",
+            "description": {
+                "fr": "Produits"
+            },
+            "account_type": "prepayment"
+        },
+        {
+            "code": "49",
+            "description": {
+                "fr": "Dépréciations des comptes de tiers"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "491",
+            "description": {
+                "fr": "Dépréciations des comptes de clients"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "495",
+            "description": {
+                "fr": "Dépréciations des comptes du groupe et des associés"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4951",
+            "description": {
+                "fr": "Comptes du groupe"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4955",
+            "description": {
+                "fr": "Comptes courants des associés"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4958",
+            "description": {
+                "fr": "Opérations faites en commun et en GIE"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "496",
+            "description": {
+                "fr": "Dépréciations des comptes de débiteurs divers"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4962",
+            "description": {
+                "fr": "Créances sur cessions d'immobilisations"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4965",
+            "description": {
+                "fr": "Créances sur cessions de valeurs mobilières de placement"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4967",
+            "description": {
+                "fr": "Autres comptes débiteurs"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "5",
+            "description": {
+                "fr": "Comptes financiers"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "50",
+            "description": {
+                "fr": "Valeurs mobilières de placement"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "502",
+            "description": {
+                "fr": "Actions propres"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "5021",
+            "description": {
+                "fr": "Actions destinées à être attribuées aux employés et affectées à des plans déterminés"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "5022",
+            "description": {
+                "fr": "Actions disponibles pour être attribuées aux employés ou pour la régularisation des cours de bourse"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "503",
+            "description": {
+                "fr": "Actions"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "5031",
+            "description": {
+                "fr": "Titres cotés"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "5035",
+            "description": {
+                "fr": "Titres non cotés"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "504",
+            "description": {
+                "fr": "Autres titres conférant un droit de propriété"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "505",
+            "description": {
+                "fr": "Obligations et bons émis par la société et rachetés par elle"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "506",
+            "description": {
+                "fr": "Obligations"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "5061",
+            "description": {
+                "fr": "Titres cotés"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "5065",
+            "description": {
+                "fr": "Titres non cotés"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "507",
+            "description": {
+                "fr": "Bons du Trésor et bons de caisse à court terme"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "508",
+            "description": {
+                "fr": "Autres valeurs mobilières de placement et autres créances assimilées"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "5081",
+            "description": {
+                "fr": "Autres valeurs mobilières"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "5082",
+            "description": {
+                "fr": "Bons de souscription"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "5088",
+            "description": {
+                "fr": "Intérêts courus sur obligations, bons et valeurs assimilés"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "509",
+            "description": {
+                "fr": "Versements restant à effectuer sur valeurs mobilières de placement non libérées"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "51",
+            "description": {
+                "fr": "Banques, établissements financiers et assimilés"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "511",
+            "description": {
+                "fr": "Valeurs à l'encaissement"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5111",
+            "description": {
+                "fr": "Coupons échus à l'encaissement"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5112",
+            "description": {
+                "fr": "Chèques à encaisser"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5113",
+            "description": {
+                "fr": "Effets à l'encaissement"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5114",
+            "description": {
+                "fr": "Effets à l'escompte"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "512",
+            "description": {
+                "fr": "Banques"
+            },
+            "account_type": "bank",
+            "operation_assignment": "bank_current"
+        },
+        {
+            "code": "5121",
+            "description": {
+                "fr": "Comptes en euros"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5124",
+            "description": {
+                "fr": "Comptes en devises"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "517",
+            "description": {
+                "fr": "Autres organismes financiers"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "518",
+            "description": {
+                "fr": "Intérêts courus"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5181",
+            "description": {
+                "fr": "Intérêts courus à payer"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5188",
+            "description": {
+                "fr": "Intérêts courus à recevoir"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "519",
+            "description": {
+                "fr": "Concours bancaires courants"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5191",
+            "description": {
+                "fr": "Crédit de mobilisation de créances commerciales"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5193",
+            "description": {
+                "fr": "Mobilisation de créances nées à l'étranger"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "5198",
+            "description": {
+                "fr": "Intérêts courus sur concours bancaires courants"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "52",
+            "description": {
+                "fr": "Instruments financiers à terme et jetons détenus"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "521",
+            "description": {
+                "fr": "Instruments financiers à terme"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "522",
+            "description": {
+                "fr": "Jetons détenus"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "523",
+            "description": {
+                "fr": "Jetons auto-détenus"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "524",
+            "description": {
+                "fr": "Jetons empruntés"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "53",
+            "description": {
+                "fr": "Caisse"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "58",
+            "description": {
+                "fr": "Virements internes"
+            },
+            "account_type": "bank",
+            "operation_assignment": "bank_transfer"
+        },
+        {
+            "code": "59",
+            "description": {
+                "fr": "Dépréciations des comptes financiers"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "590",
+            "description": {
+                "fr": "Dépréciations des valeurs mobilières de placement"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "5903",
+            "description": {
+                "fr": "Actions"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "5904",
+            "description": {
+                "fr": "Autres titres conférant un droit de propriété"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "5906",
+            "description": {
+                "fr": "Obligations"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "5908",
+            "description": {
+                "fr": "Autres valeurs mobilières de placement et créances assimilées"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "6",
+            "description": {
+                "fr": "Comptes de charges"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "60",
+            "description": {
+                "fr": "Achats (sauf 603)"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "601",
+            "description": {
+                "fr": "Achats stockés - Matières premières et fournitures"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "602",
+            "description": {
+                "fr": "Achats stockés - Autres approvisionnements"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6021",
+            "description": {
+                "fr": "Matières consommables"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6022",
+            "description": {
+                "fr": "Fournitures consommables"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "60221",
+            "description": {
+                "fr": "Combustibles"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "60222",
+            "description": {
+                "fr": "Produits d'entretien"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "60223",
+            "description": {
+                "fr": "Fournitures d'atelier et d'usine"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "60224",
+            "description": {
+                "fr": "Fournitures de magasin"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "60225",
+            "description": {
+                "fr": "Fourniture de bureau"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6026",
+            "description": {
+                "fr": "Emballages"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "60261",
+            "description": {
+                "fr": "Emballages perdus"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "60262",
+            "description": {
+                "fr": "Malis sur emballage"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "60265",
+            "description": {
+                "fr": "Emballages récupérables non identifiables"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "60267",
+            "description": {
+                "fr": "Emballages à usage mixte"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "604",
+            "description": {
+                "fr": "Achats d'études et prestations de services"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "605",
+            "description": {
+                "fr": "Achats de matériel, équipements et travaux"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "606",
+            "description": {
+                "fr": "Achats non stockés de matière et fournitures"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6061",
+            "description": {
+                "fr": "Fournitures non stockables (eau, énergie, etc.)"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6063",
+            "description": {
+                "fr": "Fournitures d'entretien et de petit équipement"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6064",
+            "description": {
+                "fr": "Fournitures administratives"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6068",
+            "description": {
+                "fr": "Autres matières et fournitures"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "607",
+            "description": {
+                "fr": "Achats de marchandises"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "608",
+            "description": {
+                "fr": "(Compte réservé, le cas échéant, au regroupement des frais accessoires incorporés aux achats)"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "609",
+            "description": {
+                "fr": "Rabais, remises et ristournes obtenus sur achats (même ventilation que celle du compte 60)"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6098",
+            "description": {
+                "fr": "Rabais, remises et ristournes non affectés"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "603",
+            "description": {
+                "fr": "Variation des stocks d'approvisionnements et de marchandises"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6031",
+            "description": {
+                "fr": "Variation des stocks de matières premières et fournitures"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6032",
+            "description": {
+                "fr": "Variation des stocks des autres approvisionnements"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "6037",
+            "description": {
+                "fr": "Variation des stocks de marchandises"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "61",
+            "description": {
+                "fr": "Services extérieurs"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "611",
+            "description": {
+                "fr": "Sous-traitance générale"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "612",
+            "description": {
+                "fr": "Redevances de crédit-bail"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6122",
+            "description": {
+                "fr": "Crédit-bail mobilier"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6125",
+            "description": {
+                "fr": "Crédit-bail immobilier"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "613",
+            "description": {
+                "fr": "Locations"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6132",
+            "description": {
+                "fr": "Locations immobilières"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6135",
+            "description": {
+                "fr": "Locations mobilières"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "614",
+            "description": {
+                "fr": "Charges locatives et de copropriété"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "615",
+            "description": {
+                "fr": "Entretien et réparation"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6152",
+            "description": {
+                "fr": "Entretien et réparation sur biens immobiliers"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6155",
+            "description": {
+                "fr": "Entretien et réparation sur biens mobiliers"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6156",
+            "description": {
+                "fr": "Maintenance"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "616",
+            "description": {
+                "fr": "Primes d'assurances"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6161",
+            "description": {
+                "fr": "Multirisques"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6162",
+            "description": {
+                "fr": "Assurance obligatoire dommage construction"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6163",
+            "description": {
+                "fr": "Assurance - transport"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "61636",
+            "description": {
+                "fr": "sur achats"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "61637",
+            "description": {
+                "fr": "sur ventes"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "61638",
+            "description": {
+                "fr": "sur autres biens"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6164",
+            "description": {
+                "fr": "Risques d'exploitation"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6165",
+            "description": {
+                "fr": "Insolvabilité clients"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "617",
+            "description": {
+                "fr": "Études et recherches"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "618",
+            "description": {
+                "fr": "Divers"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6181",
+            "description": {
+                "fr": "Documentation générale"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6183",
+            "description": {
+                "fr": "Documentation technique"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6185",
+            "description": {
+                "fr": "Frais de colloques, séminaires, conférences"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "619",
+            "description": {
+                "fr": "Rabais, remises et ristournes obtenus sur services extérieurs"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "62",
+            "description": {
+                "fr": "Autres services extérieurs"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "621",
+            "description": {
+                "fr": "Personnel extérieur à l'entité"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6211",
+            "description": {
+                "fr": "Personnel intérimaire"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6214",
+            "description": {
+                "fr": "Personnel détaché ou prêté à l'entité"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "622",
+            "description": {
+                "fr": "Rémunérations d'intermédiaires et honoraires"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6221",
+            "description": {
+                "fr": "Commissions et courtages sur achats"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6222",
+            "description": {
+                "fr": "Commissions et courtages sur ventes"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6224",
+            "description": {
+                "fr": "Rémunérations des transitaires"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6225",
+            "description": {
+                "fr": "Rémunérations d'affacturage"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6226",
+            "description": {
+                "fr": "Honoraires"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6227",
+            "description": {
+                "fr": "Frais d'actes et de contentieux"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6228",
+            "description": {
+                "fr": "Divers"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "623",
+            "description": {
+                "fr": "Publicité, publications, relations publiques"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6231",
+            "description": {
+                "fr": "Annonces et insertions"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6232",
+            "description": {
+                "fr": "Échantillons"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6233",
+            "description": {
+                "fr": "Foires et expositions"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6234",
+            "description": {
+                "fr": "Cadeaux à la clientèle"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6235",
+            "description": {
+                "fr": "Primes"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6236",
+            "description": {
+                "fr": "Catalogues et imprimés"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6237",
+            "description": {
+                "fr": "Publications"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6238",
+            "description": {
+                "fr": "Divers (pourboires, dons courants)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "624",
+            "description": {
+                "fr": "Transports de biens et transports collectifs du personnel"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6241",
+            "description": {
+                "fr": "Transports sur achats"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6242",
+            "description": {
+                "fr": "Transports sur ventes"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6243",
+            "description": {
+                "fr": "Transports entre établissements ou chantiers"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6244",
+            "description": {
+                "fr": "Transports administratifs"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6247",
+            "description": {
+                "fr": "Transports collectifs du personnel"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6248",
+            "description": {
+                "fr": "Divers"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "625",
+            "description": {
+                "fr": "Déplacements, missions et réceptions"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6251",
+            "description": {
+                "fr": "Voyages et déplacements"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6255",
+            "description": {
+                "fr": "Frais de déménagement"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6256",
+            "description": {
+                "fr": "Missions"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6257",
+            "description": {
+                "fr": "Réceptions"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "626",
+            "description": {
+                "fr": "Frais postaux et de télécommunications"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "627",
+            "description": {
+                "fr": "Services bancaires et assimilés"
+            },
+            "account_type": "expenses",
+            "operation_assignment": "bank_fees"
+        },
+        {
+            "code": "6271",
+            "description": {
+                "fr": "Frais sur titres (achat, vente, garde)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6272",
+            "description": {
+                "fr": "Commissions et frais sur émission d'emprunts"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6275",
+            "description": {
+                "fr": "Frais sur effets"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6276",
+            "description": {
+                "fr": "Location de coffres"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6278",
+            "description": {
+                "fr": "Autres frais et commissions sur prestations de services"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "628",
+            "description": {
+                "fr": "Divers"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6281",
+            "description": {
+                "fr": "Concours divers (cotisations)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6284",
+            "description": {
+                "fr": "Frais de recrutement de personnel"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "629",
+            "description": {
+                "fr": "Rabais, remises et ristournes obtenus sur autres services extérieurs"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "63",
+            "description": {
+                "fr": "Impôts, taxes et versements assimilés"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "631",
+            "description": {
+                "fr": "Impôts, taxes et versements assimilés sur rémunérations (administrations des impôts)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6311",
+            "description": {
+                "fr": "Taxe sur les salaires"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6314",
+            "description": {
+                "fr": "Cotisation pour défaut d'investissement obligatoire dans la construction"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6318",
+            "description": {
+                "fr": "Autres"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "633",
+            "description": {
+                "fr": "Impôts, taxes et versements assimilés sur rémunérations (autres organismes)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6331",
+            "description": {
+                "fr": "Versement de transport"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6332",
+            "description": {
+                "fr": "Allocations logement"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6333",
+            "description": {
+                "fr": "Contribution unique des employeurs à la formation professionnelle"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6334",
+            "description": {
+                "fr": "Participation des employeurs à l'effort de construction"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6335",
+            "description": {
+                "fr": "Versements libératoires ouvrant droit à l'exonération de la taxe d'apprentissage"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6338",
+            "description": {
+                "fr": "Autres"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "635",
+            "description": {
+                "fr": "Autres impôts, taxes et versements assimilés (administrations des impôts)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6351",
+            "description": {
+                "fr": "Impôts directs (sauf impôts sur les bénéfices)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "63511",
+            "description": {
+                "fr": "Contribution économique territoriale"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "63512",
+            "description": {
+                "fr": "Taxes foncières"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "63513",
+            "description": {
+                "fr": "Autres impôts locaux"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "63514",
+            "description": {
+                "fr": "Taxe sur les véhicules des sociétés"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6352",
+            "description": {
+                "fr": "Taxe sur le chiffre d'affaires non récupérables"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6353",
+            "description": {
+                "fr": "Impôts indirects"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6354",
+            "description": {
+                "fr": "Droits d'enregistrement et de timbre"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "63541",
+            "description": {
+                "fr": "Droits de mutation"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6358",
+            "description": {
+                "fr": "Autres droits"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "637",
+            "description": {
+                "fr": "Autres impôts, taxes et versements assimilés (autres organismes)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6371",
+            "description": {
+                "fr": "Contribution sociale de solidarité à la charge des sociétés"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6372",
+            "description": {
+                "fr": "Taxes perçues par les organismes publics internationaux"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6374",
+            "description": {
+                "fr": "Impôts et taxes exigibles à l'étranger"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6378",
+            "description": {
+                "fr": "Taxes diverses"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "638",
+            "description": {
+                "fr": "Rappel d’impôts (autres qu’impôts sur les bénéfices)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "64",
+            "description": {
+                "fr": "Charges de personnel"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "641",
+            "description": {
+                "fr": "Rémunérations du personnel"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6411",
+            "description": {
+                "fr": "Salaires, appointements"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6412",
+            "description": {
+                "fr": "Congés payés"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6413",
+            "description": {
+                "fr": "Primes et gratifications"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6414",
+            "description": {
+                "fr": "Indemnités et avantages divers"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6415",
+            "description": {
+                "fr": "Supplément familial"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "644",
+            "description": {
+                "fr": "Rémunération du travail de l'exploitant"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "645",
+            "description": {
+                "fr": "Cotisations de sécurité sociale et de prévoyance"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6451",
+            "description": {
+                "fr": "Cotisations à l'Urssaf"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6452",
+            "description": {
+                "fr": "Cotisations aux mutuelles"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6453",
+            "description": {
+                "fr": "Cotisations aux caisses de retraites"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6454",
+            "description": {
+                "fr": "Cotisations à Pôle emploi"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6458",
+            "description": {
+                "fr": "Cotisations aux autres organismes sociaux"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "646",
+            "description": {
+                "fr": "Cotisations sociales personnelles de l'exploitant"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "647",
+            "description": {
+                "fr": "Autres cotisations sociales"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6471",
+            "description": {
+                "fr": "Prestations directes"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6472",
+            "description": {
+                "fr": "Versements au comité social et économique"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6474",
+            "description": {
+                "fr": "Versements aux autres œuvres sociales"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6475",
+            "description": {
+                "fr": "Médecine du travail, pharmacie"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "648",
+            "description": {
+                "fr": "Autres charges de personnel"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "649",
+            "description": {
+                "fr": "Remboursements de charges de personnel"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "65",
+            "description": {
+                "fr": "Autres charges de gestion courante"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "651",
+            "description": {
+                "fr": "Redevances pour concessions, brevets, licences, marques, procédés, solutions informatiques, droits et valeurs similaires"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6511",
+            "description": {
+                "fr": "Redevances pour concessions, brevets, licences, marques, procédés, solutions informatiques"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6516",
+            "description": {
+                "fr": "Droits d'auteur et de reproduction"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6518",
+            "description": {
+                "fr": "Autres droits et valeurs similaires"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "653",
+            "description": {
+                "fr": "Rémunérations de l’activité des administrateurs et des gérants"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "654",
+            "description": {
+                "fr": "Pertes sur créances irrécouvrables"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6541",
+            "description": {
+                "fr": "Créances de l'exercice"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6544",
+            "description": {
+                "fr": "Créances des exercices antérieurs"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "655",
+            "description": {
+                "fr": "Quote-part de résultat sur opérations faites en commun"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6551",
+            "description": {
+                "fr": "Quote-part de bénéfice transférée - comptabilité du gérant"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6555",
+            "description": {
+                "fr": "Quote-part de perte supportée - comptabilité des associés non gérants"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "656",
+            "description": {
+                "fr": "Pertes de change sur créances et dettes commerciales"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "657",
+            "description": {
+                "fr": "Valeurs comptables des immobilisations incorporelles et corporelles cédées"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "658",
+            "description": {
+                "fr": "Pénalités et autres charges"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6581",
+            "description": {
+                "fr": "Pénalités sur marchés (et dédits payés sur achats et ventes)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6582",
+            "description": {
+                "fr": "Pénalités, amendes fiscales et pénales"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6583",
+            "description": {
+                "fr": "Malis provenant de clauses d’indexation"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6584",
+            "description": {
+                "fr": "Lots"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6588",
+            "description": {
+                "fr": "Opérations de constitution ou liquidation des fiducies"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "66",
+            "description": {
+                "fr": "Charges financières"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "661",
+            "description": {
+                "fr": "Charges d'intérêts"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6611",
+            "description": {
+                "fr": "Intérêts des emprunts et dettes"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "66116",
+            "description": {
+                "fr": "Intérêts des emprunts et dettes assimilées"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "66117",
+            "description": {
+                "fr": "Intérêts des dettes rattachées à des participations"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6612",
+            "description": {
+                "fr": "Charges de la fiducie, résultat de la période"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6615",
+            "description": {
+                "fr": "Intérêts des comptes courants et des dépôts créditeurs"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6616",
+            "description": {
+                "fr": "Intérêts bancaires et sur opérations de financement (escompte…)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6617",
+            "description": {
+                "fr": "Intérêts des obligations cautionnées"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6618",
+            "description": {
+                "fr": "Intérêts des autres dettes"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "66181",
+            "description": {
+                "fr": "Intérêts des dettes commerciales"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "66188",
+            "description": {
+                "fr": "Intérêts des dettes diverses"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "664",
+            "description": {
+                "fr": "Pertes sur créances liées à des participations"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "665",
+            "description": {
+                "fr": "Escomptes accordés"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "666",
+            "description": {
+                "fr": "Pertes de change financières"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "667",
+            "description": {
+                "fr": "Charges sur cession d’éléments financiers"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6671",
+            "description": {
+                "fr": "Valeurs comptables des immobilisations financières cédées"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6672",
+            "description": {
+                "fr": "Charges nettes sur cessions de titres immobilisés de l’activité de portefeuille"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6673",
+            "description": {
+                "fr": "Charges nettes sur cessions de valeurs mobilières de placement"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6674",
+            "description": {
+                "fr": "Charges nettes sur cessions de jetons"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "668",
+            "description": {
+                "fr": "Autres charges financières"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6683",
+            "description": {
+                "fr": "Mali provenant du rachat par l’entité d’actions et obligations émises par elle- même"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "67",
+            "description": {
+                "fr": "Charges exceptionnelles"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "672",
+            "description": {
+                "fr": "(Compte à la disposition des entités pour enregistrer, en cours d'exercice, les charges sur exercices antérieurs)"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "678",
+            "description": {
+                "fr": "Autres charges exceptionnelles"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "68",
+            "description": {
+                "fr": "Dotations aux amortissements, aux dépréciations et aux provisions"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "681",
+            "description": {
+                "fr": "Dotations aux amortissements, aux dépréciations et aux provisions (à inscrire dans les charges d'exploitation)"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6811",
+            "description": {
+                "fr": "Dotations aux amortissements sur immobilisations incorporelles et corporelles"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "68111",
+            "description": {
+                "fr": "Immobilisations incorporelles et frais d’établissement"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "68112",
+            "description": {
+                "fr": "Immobilisations corporelles"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6815",
+            "description": {
+                "fr": "Dotations aux provisions d'exploitation"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6816",
+            "description": {
+                "fr": "Dotations pour dépréciations des immobilisations incorporelles et corporelles"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "68161",
+            "description": {
+                "fr": "Immobilisations incorporelles"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "68162",
+            "description": {
+                "fr": "Immobilisations corporelles"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6817",
+            "description": {
+                "fr": "Dotations pour dépréciations des actifs circulants"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "68173",
+            "description": {
+                "fr": "Stocks et en-cours"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "68174",
+            "description": {
+                "fr": "Créances"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "686",
+            "description": {
+                "fr": "Dotations aux amortissements, aux dépréciations et aux provisions (à inscrire dans les charges financières)"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6861",
+            "description": {
+                "fr": "Dotations aux amortissements des primes de remboursement des emprunts"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6862",
+            "description": {
+                "fr": "Dotations aux amortissements des frais d'émission des emprunts"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6865",
+            "description": {
+                "fr": "Dotations aux provisions financières"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6866",
+            "description": {
+                "fr": "Dotations pour dépréciation des éléments financiers"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "68662",
+            "description": {
+                "fr": "Immobilisations financières"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "68665",
+            "description": {
+                "fr": "Valeurs mobilières de placement"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "687",
+            "description": {
+                "fr": "Dotations aux amortissements, aux dépréciations et aux provisions (à inscrire dans les charges exceptionnelles)"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6871",
+            "description": {
+                "fr": "Dotations aux amortissements exceptionnels des immobilisations"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6872",
+            "description": {
+                "fr": "Dotations aux provisions réglementées (immobilisations)"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "68725",
+            "description": {
+                "fr": "Amortissements dérogatoires"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6873",
+            "description": {
+                "fr": "Dotations aux provisions réglementées (stocks)"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6874",
+            "description": {
+                "fr": "Dotations aux autres provisions réglementées"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6875",
+            "description": {
+                "fr": "Dotations aux provisions exceptionnelles"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "6876",
+            "description": {
+                "fr": "Dotations pour dépréciations exceptionnelles"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "69",
+            "description": {
+                "fr": "Participation des salariés - Impôts sur les bénéfices et assimilés"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "691",
+            "description": {
+                "fr": "Participation des salariés aux résultats"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "695",
+            "description": {
+                "fr": "Impôts sur les bénéfices"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6951",
+            "description": {
+                "fr": "Impôts dus en France"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6952",
+            "description": {
+                "fr": "Contribution additionnelle à l'impôt sur les bénéfices"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6954",
+            "description": {
+                "fr": "Impôts dus à l'étranger"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "696",
+            "description": {
+                "fr": "Suppléments d'impôt sur les sociétés liés aux distributions"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "698",
+            "description": {
+                "fr": "Intégration fiscale"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6981",
+            "description": {
+                "fr": "Intégration fiscale - Charges"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "6989",
+            "description": {
+                "fr": "Intégration fiscale - Produits"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "699",
+            "description": {
+                "fr": "Produits - Reports en arrière des déficits"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "7",
+            "description": {
+                "fr": "Comptes de produits"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "70",
+            "description": {
+                "fr": "Ventes de produits fabriqués, prestations de services, marchandises"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "701",
+            "description": {
+                "fr": "Ventes de produits finis"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "702",
+            "description": {
+                "fr": "Ventes de produits intermédiaires"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "703",
+            "description": {
+                "fr": "Ventes de produits résiduels"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "704",
+            "description": {
+                "fr": "Travaux"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "705",
+            "description": {
+                "fr": "Études"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "706",
+            "description": {
+                "fr": "Prestations de services"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "707",
+            "description": {
+                "fr": "Ventes de marchandises"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "708",
+            "description": {
+                "fr": "Produits des activités annexes"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7081",
+            "description": {
+                "fr": "Produits des services exploités dans l'intérêt du personnel"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7082",
+            "description": {
+                "fr": "Commissions et courtages"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7083",
+            "description": {
+                "fr": "Locations diverses"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7084",
+            "description": {
+                "fr": "Mise à disposition de personnel facturée"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7085",
+            "description": {
+                "fr": "Ports et frais accessoires facturés"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7086",
+            "description": {
+                "fr": "Bonis sur reprises d'emballages consignés"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7087",
+            "description": {
+                "fr": "Bonifications obtenues des clients et primes sur ventes"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7088",
+            "description": {
+                "fr": "Autres produits d'activités annexes (cessions d'approvisionnements)"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "709",
+            "description": {
+                "fr": "Rabais, remises et ristournes accordés"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7091",
+            "description": {
+                "fr": "Rabais, remises et ristournes accordés sur ventes de produits finis"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7092",
+            "description": {
+                "fr": "Rabais, remises et ristournes accordés sur ventes de produits intermédiaires"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7094",
+            "description": {
+                "fr": "Rabais, remises et ristournes accordés sur travaux"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7095",
+            "description": {
+                "fr": "Rabais, remises et ristournes accordés sur études"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7096",
+            "description": {
+                "fr": "Rabais, remises et ristournes accordés sur prestations de services"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7097",
+            "description": {
+                "fr": "Rabais, remises et ristournes accordés sur ventes de marchandises"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "7098",
+            "description": {
+                "fr": "Rabais, remises et ristournes accordés sur produits des activités annexes"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "71",
+            "description": {
+                "fr": "Production stockée (ou déstockage)"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "713",
+            "description": {
+                "fr": "Variation des stocks des en-cours de production et de produits"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7133",
+            "description": {
+                "fr": "Variation des en-cours de production de biens"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "71331",
+            "description": {
+                "fr": "Produits en cours"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "71335",
+            "description": {
+                "fr": "Travaux en cours"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7134",
+            "description": {
+                "fr": "Variation des en-cours de production de services"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "71341",
+            "description": {
+                "fr": "Études en cours"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "71345",
+            "description": {
+                "fr": "Prestations de services en cours"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7135",
+            "description": {
+                "fr": "Variation des stocks de produits"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "71351",
+            "description": {
+                "fr": "Produits intermédiaires"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "71355",
+            "description": {
+                "fr": "Produits finis"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "71358",
+            "description": {
+                "fr": "Produits résiduels"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "72",
+            "description": {
+                "fr": "Production immobilisée"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "721",
+            "description": {
+                "fr": "Immobilisations incorporelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "722",
+            "description": {
+                "fr": "Immobilisations corporelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "74",
+            "description": {
+                "fr": "Subventions"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "741",
+            "description": {
+                "fr": "Subventions d’exploitation"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "742",
+            "description": {
+                "fr": "Subventions d’équilibre"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "747",
+            "description": {
+                "fr": "Quote-part des subventions d’investissement virée au résultat de l’exercice"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "75",
+            "description": {
+                "fr": "Autres produits de gestion courante"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "751",
+            "description": {
+                "fr": "Redevances pour concessions, brevets, licences, marques, procédés, solutions informatiques, droits et valeurs similaires"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7511",
+            "description": {
+                "fr": "Redevances pour concessions, brevets, licences, marques, procédés, solutions informatiques"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7516",
+            "description": {
+                "fr": "Droits d'auteur et de reproduction"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7518",
+            "description": {
+                "fr": "Autres droits et valeurs similaires"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "752",
+            "description": {
+                "fr": "Revenus des immeubles non affectés à des activités professionnelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "753",
+            "description": {
+                "fr": "Rémunérations de l’activité des administrateurs et des gérants"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "754",
+            "description": {
+                "fr": "Ristournes perçues des coopératives provenant des excédents"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "755",
+            "description": {
+                "fr": "Quote-part de résultat sur opérations faites en commun"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7551",
+            "description": {
+                "fr": "Quote-part de perte transférée - comptabilité du gérant"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7555",
+            "description": {
+                "fr": "Quote-part de bénéfice attribuée - comptabilité des associés non-gérants"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "756",
+            "description": {
+                "fr": "Gains de change sur créances et dettes commerciales"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "757",
+            "description": {
+                "fr": "Produits des cessions d’immobilisations incorporelles et corporelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "758",
+            "description": {
+                "fr": "Indemnités et autres produits"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7581",
+            "description": {
+                "fr": "Dédits et pénalités perçus sur achats et ventes"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7582",
+            "description": {
+                "fr": "Libéralités reçues"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7583",
+            "description": {
+                "fr": "Rentrées sur créances amorties"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7584",
+            "description": {
+                "fr": "Dégrèvements d’impôts autres qu’impôts sur les bénéfices"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7585",
+            "description": {
+                "fr": "Bonis provenant de clauses d’indexation"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7586",
+            "description": {
+                "fr": "Lots"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7587",
+            "description": {
+                "fr": "Indemnités d’assurance"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7588",
+            "description": {
+                "fr": "Opérations de constitution ou liquidation des fiducies"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "76",
+            "description": {
+                "fr": "Produits financiers"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "761",
+            "description": {
+                "fr": "Produits de participations"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7611",
+            "description": {
+                "fr": "Revenus des titres de participation"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7612",
+            "description": {
+                "fr": "Produits de la fiducie, résultat de la période"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7616",
+            "description": {
+                "fr": "Revenus sur autres formes de participation"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7617",
+            "description": {
+                "fr": "Revenus des créances rattachées à des participations"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "762",
+            "description": {
+                "fr": "Produits des autres immobilisations financières"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7621",
+            "description": {
+                "fr": "Revenus des titres immobilisés"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7626",
+            "description": {
+                "fr": "Revenus des prêts"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7627",
+            "description": {
+                "fr": "Revenus des créances immobilisées"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "763",
+            "description": {
+                "fr": "Revenus des autres créances"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7631",
+            "description": {
+                "fr": "Revenus des créances commerciales"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7638",
+            "description": {
+                "fr": "Revenus des créances diverses"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "764",
+            "description": {
+                "fr": "Revenus des valeurs mobilières de placement"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "765",
+            "description": {
+                "fr": "Escomptes obtenus"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "766",
+            "description": {
+                "fr": "Gains de change financiers"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "767",
+            "description": {
+                "fr": "Produits sur cession d’éléments financiers"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7671",
+            "description": {
+                "fr": "Produits des cessions d’immobilisations financières"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7672",
+            "description": {
+                "fr": "Produits nets sur cessions de titres immobilisés de l’activité de portefeuille"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7673",
+            "description": {
+                "fr": "Produits nets sur cessions de valeurs mobilières de placement"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7674",
+            "description": {
+                "fr": "Produits nets sur cessions de jetons"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "768",
+            "description": {
+                "fr": "Autres produits financiers"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7683",
+            "description": {
+                "fr": "Bonis provenant du rachat par l’entreprise d’actions et d’obligations émises par elle-même"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "77",
+            "description": {
+                "fr": "Produits exceptionnels"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "772",
+            "description": {
+                "fr": "(Compte à la disposition des entités pour enregistrer, en cours d'exercice, les produits sur exercices antérieurs)"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "778",
+            "description": {
+                "fr": "Autres produits exceptionnels"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78",
+            "description": {
+                "fr": "Reprises sur amortissements, dépréciations et provisions"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "781",
+            "description": {
+                "fr": "Reprises sur amortissements, dépréciations et provisions (à inscrire dans les produits d'exploitation)"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7811",
+            "description": {
+                "fr": "Reprises sur amortissements des immobilisations incorporelles et corporelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78111",
+            "description": {
+                "fr": "Immobilisations incorporelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78112",
+            "description": {
+                "fr": "Immobilisations corporelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7815",
+            "description": {
+                "fr": "Reprises sur provisions d'exploitation"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7816",
+            "description": {
+                "fr": "Reprises sur dépréciations des immobilisations incorporelles et corporelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78161",
+            "description": {
+                "fr": "Immobilisations incorporelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78162",
+            "description": {
+                "fr": "Immobilisations corporelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7817",
+            "description": {
+                "fr": "Reprises sur dépréciations des actifs circulants"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78173",
+            "description": {
+                "fr": "Stocks et en-cours"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78174",
+            "description": {
+                "fr": "Créances"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "786",
+            "description": {
+                "fr": "Reprises sur dépréciations et provisions (à inscrire dans les produits financiers)"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7865",
+            "description": {
+                "fr": "Reprises sur provisions financières"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7866",
+            "description": {
+                "fr": "Reprises sur dépréciations des éléments financiers"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78662",
+            "description": {
+                "fr": "Immobilisations financières"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78665",
+            "description": {
+                "fr": "Valeurs mobilières de placement"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "787",
+            "description": {
+                "fr": "Reprises sur dépréciations et provisions (à inscrire dans les produits exceptionnels)"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7872",
+            "description": {
+                "fr": "Reprises sur provisions réglementées (immobilisations)"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "78725",
+            "description": {
+                "fr": "Amortissements dérogatoires"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7873",
+            "description": {
+                "fr": "Reprises sur provisions réglementées (stocks)"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7874",
+            "description": {
+                "fr": "Reprises sur autres provisions réglementées"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7875",
+            "description": {
+                "fr": "Reprises sur provisions exceptionnelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "7876",
+            "description": {
+                "fr": "Reprises sur dépréciations exceptionnelles"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "8",
+            "description": {
+                "fr": "Comptes spéciaux"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "80",
+            "description": {
+                "fr": "Engagements"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "801",
+            "description": {
+                "fr": "Engagements donnés par l'entité"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8011",
+            "description": {
+                "fr": "Avals, cautions, garanties"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8014",
+            "description": {
+                "fr": "Effets circulant sous l'endos de l'entité"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8016",
+            "description": {
+                "fr": "Redevances crédit-bail restant à courir"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "80161",
+            "description": {
+                "fr": "Crédit-bail mobilier"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "80165",
+            "description": {
+                "fr": "Crédit-bail immobilier"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8018",
+            "description": {
+                "fr": "Autres engagements donnés"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "802",
+            "description": {
+                "fr": "Engagements reçus par l'entité"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8021",
+            "description": {
+                "fr": "Avals, cautions, garanties"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8024",
+            "description": {
+                "fr": "Créances escomptées non échues"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8026",
+            "description": {
+                "fr": "Engagements reçus pour utilisation en crédit-bail"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "80261",
+            "description": {
+                "fr": "Crédit-bail mobilier"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "80265",
+            "description": {
+                "fr": "Crédit-bail immobilier"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8028",
+            "description": {
+                "fr": "Autres engagements reçus"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "809",
+            "description": {
+                "fr": "Contrepartie des engagements"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8091",
+            "description": {
+                "fr": "Contrepartie 801"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "8092",
+            "description": {
+                "fr": "Contrepartie 802"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "88",
+            "description": {
+                "fr": "Résultat en instance d'affectation"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "89",
+            "description": {
+                "fr": "Bilan"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "890",
+            "description": {
+                "fr": "Bilan d'ouverture"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "891",
+            "description": {
+                "fr": "Bilan de clôture"
+            },
+            "account_type": "off_balance"
+        }
+    ]
+}

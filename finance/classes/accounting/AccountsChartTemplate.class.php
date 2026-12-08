@@ -15,6 +15,46 @@ class AccountsChartTemplate extends AccountsChartAbstract {
 
     public static function getColumns(): array {
         return [
+            'catalog_code' => [
+                'type'        => 'string',
+                'usage'       => 'text/plain:64',
+                'description' => 'Stable identifier of the packaged catalog definition.',
+                'readonly'    => true
+            ],
+
+            'country_code' => [
+                'type'        => 'string',
+                'usage'       => 'text/plain:2',
+                'description' => 'ISO 3166-1 alpha-2 country code of the catalog definition.',
+                'readonly'    => true
+            ],
+
+            'profile' => [
+                'type'        => 'string',
+                'description' => 'Business profile targeted by the catalog definition.',
+                'selection'   => [
+                    'standard',
+                    'nonprofit',
+                    'generic'
+                ],
+                'readonly'    => true
+            ],
+
+            'source_version' => [
+                'type'        => 'string',
+                'usage'       => 'text/plain:32',
+                'description' => 'Version of the installed catalog definition.',
+                'readonly'    => true
+            ],
+
+            'source_checksum' => [
+                'type'        => 'string',
+                'usage'       => 'text/plain:64',
+                'description' => 'SHA-256 checksum of the installed catalog definition.',
+                'readonly'    => true,
+                'visible'     => false
+            ],
+
             'organization_id' => [
                 'type'           => 'many2one',
                 'foreign_object' => 'identity\Organization',
@@ -31,6 +71,12 @@ class AccountsChartTemplate extends AccountsChartAbstract {
                 'domain'         => ['organization_id', '=', null],
                 'ondetach'       => 'delete'
             ]
+        ];
+    }
+
+    public function getUniques(): array {
+        return [
+            ['catalog_code']
         ];
     }
 }

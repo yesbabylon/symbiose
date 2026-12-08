@@ -10,7 +10,27 @@
             {
                 "type": "field",
                 "value": "name",
-                "width": "60%"
+                "width": "40%"
+            },
+            {
+                "type": "field",
+                "value": "catalog_code",
+                "width": "20%"
+            },
+            {
+                "type": "field",
+                "value": "country_code",
+                "width": "10%"
+            },
+            {
+                "type": "field",
+                "value": "profile",
+                "width": "15%"
+            },
+            {
+                "type": "field",
+                "value": "source_version",
+                "width": "15%"
             }
         ]
     }

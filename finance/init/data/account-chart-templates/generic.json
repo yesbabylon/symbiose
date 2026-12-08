@@ -1,0 +1,467 @@
+{
+    "schema_version": 1,
+    "code": "generic",
+    "country": null,
+    "profile": "generic",
+    "name": "Generic account chart",
+    "version": "2026",
+    "legacy_names": [],
+    "accounts": [
+        {
+            "code": "0",
+            "description": {
+                "en": "Off-balance-sheet accounts",
+                "fr": "Comptes hors bilan"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "00",
+            "description": {
+                "en": "Guarantees and commitments",
+                "fr": "Garanties et engagements"
+            },
+            "account_type": "off_balance"
+        },
+        {
+            "code": "1",
+            "description": {
+                "en": "Equity and long-term liabilities",
+                "fr": "Capitaux propres et dettes à long terme"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "10",
+            "description": {
+                "en": "Equity",
+                "fr": "Capitaux propres"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "101",
+            "description": {
+                "en": "Contributed capital",
+                "fr": "Capital apporté"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "106",
+            "description": {
+                "en": "Reserves",
+                "fr": "Réserves"
+            },
+            "account_type": "equity"
+        },
+        {
+            "code": "12",
+            "description": {
+                "en": "Current-year result",
+                "fr": "Résultat de l'exercice"
+            },
+            "account_type": "profits_yearly"
+        },
+        {
+            "code": "16",
+            "description": {
+                "en": "Long-term borrowings",
+                "fr": "Emprunts à long terme"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "164",
+            "description": {
+                "en": "Bank loans",
+                "fr": "Emprunts bancaires"
+            },
+            "account_type": "fixed_liability"
+        },
+        {
+            "code": "2",
+            "description": {
+                "en": "Fixed assets",
+                "fr": "Immobilisations"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "20",
+            "description": {
+                "en": "Intangible fixed assets",
+                "fr": "Immobilisations incorporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "21",
+            "description": {
+                "en": "Tangible fixed assets",
+                "fr": "Immobilisations corporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "218",
+            "description": {
+                "en": "Other tangible fixed assets",
+                "fr": "Autres immobilisations corporelles"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "28",
+            "description": {
+                "en": "Accumulated depreciation",
+                "fr": "Amortissements cumulés"
+            },
+            "account_type": "fixed_asset"
+        },
+        {
+            "code": "3",
+            "description": {
+                "en": "Inventories and work in progress",
+                "fr": "Stocks et en-cours"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "31",
+            "description": {
+                "en": "Raw materials",
+                "fr": "Matières premières"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "37",
+            "description": {
+                "en": "Goods for resale",
+                "fr": "Marchandises"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "4",
+            "description": {
+                "en": "Receivables and payables",
+                "fr": "Créances et dettes"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "40",
+            "description": {
+                "en": "Suppliers and related accounts",
+                "fr": "Fournisseurs et comptes rattachés"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "401",
+            "description": {
+                "en": "Suppliers",
+                "fr": "Fournisseurs"
+            },
+            "account_type": "payable",
+            "operation_assignment": "suppliers"
+        },
+        {
+            "code": "408",
+            "description": {
+                "en": "Supplier invoices not yet received",
+                "fr": "Factures fournisseurs non parvenues"
+            },
+            "account_type": "payable",
+            "operation_assignment": "accrued_expenses"
+        },
+        {
+            "code": "41",
+            "description": {
+                "en": "Customers and related accounts",
+                "fr": "Clients et comptes rattachés"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "411",
+            "description": {
+                "en": "Customers",
+                "fr": "Clients"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "418",
+            "description": {
+                "en": "Income earned but not yet invoiced",
+                "fr": "Produits acquis non encore facturés"
+            },
+            "account_type": "current_asset",
+            "operation_assignment": "accrued_income"
+        },
+        {
+            "code": "42",
+            "description": {
+                "en": "Personnel",
+                "fr": "Personnel"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "43",
+            "description": {
+                "en": "Social security",
+                "fr": "Sécurité sociale"
+            },
+            "account_type": "short_term_debt"
+        },
+        {
+            "code": "44",
+            "description": {
+                "en": "Taxes and duties",
+                "fr": "Impôts et taxes"
+            },
+            "account_type": "payable"
+        },
+        {
+            "code": "48",
+            "description": {
+                "en": "Accruals and deferrals",
+                "fr": "Comptes de régularisation"
+            },
+            "account_type": "prepayment"
+        },
+        {
+            "code": "486",
+            "description": {
+                "en": "Deferred expenses",
+                "fr": "Charges constatées d'avance"
+            },
+            "account_type": "prepayment",
+            "operation_assignment": "deferred_expenses"
+        },
+        {
+            "code": "487",
+            "description": {
+                "en": "Deferred income",
+                "fr": "Produits constatés d'avance"
+            },
+            "account_type": "prepayment",
+            "operation_assignment": "deferred_income"
+        },
+        {
+            "code": "5",
+            "description": {
+                "en": "Financial accounts",
+                "fr": "Comptes financiers"
+            },
+            "account_type": "current_asset"
+        },
+        {
+            "code": "50",
+            "description": {
+                "en": "Investments",
+                "fr": "Placements"
+            },
+            "account_type": "fixed_assets"
+        },
+        {
+            "code": "51",
+            "description": {
+                "en": "Banks and financial institutions",
+                "fr": "Banques et établissements financiers"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "512",
+            "description": {
+                "en": "Current bank account",
+                "fr": "Compte bancaire courant"
+            },
+            "account_type": "bank",
+            "operation_assignment": "bank_current"
+        },
+        {
+            "code": "53",
+            "description": {
+                "en": "Cash",
+                "fr": "Caisse"
+            },
+            "account_type": "bank"
+        },
+        {
+            "code": "58",
+            "description": {
+                "en": "Internal transfers",
+                "fr": "Virements internes"
+            },
+            "account_type": "bank",
+            "operation_assignment": "bank_transfer"
+        },
+        {
+            "code": "6",
+            "description": {
+                "en": "Expenses",
+                "fr": "Charges"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "60",
+            "description": {
+                "en": "Purchases and cost of sales",
+                "fr": "Achats et coût des ventes"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "601",
+            "description": {
+                "en": "Raw material purchases",
+                "fr": "Achats de matières premières"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "607",
+            "description": {
+                "en": "Goods purchased for resale",
+                "fr": "Achats de marchandises"
+            },
+            "account_type": "cost_of_sale"
+        },
+        {
+            "code": "61",
+            "description": {
+                "en": "External services",
+                "fr": "Services extérieurs"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "62",
+            "description": {
+                "en": "Other external services",
+                "fr": "Autres services extérieurs"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "627",
+            "description": {
+                "en": "Bank fees",
+                "fr": "Frais bancaires"
+            },
+            "account_type": "expenses",
+            "operation_assignment": "bank_fees"
+        },
+        {
+            "code": "63",
+            "description": {
+                "en": "Taxes and duties",
+                "fr": "Impôts et taxes"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "64",
+            "description": {
+                "en": "Personnel expenses",
+                "fr": "Charges de personnel"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "65",
+            "description": {
+                "en": "Other operating expenses",
+                "fr": "Autres charges d'exploitation"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "66",
+            "description": {
+                "en": "Financial expenses",
+                "fr": "Charges financières"
+            },
+            "account_type": "expenses"
+        },
+        {
+            "code": "68",
+            "description": {
+                "en": "Depreciation and provisions",
+                "fr": "Amortissements et provisions"
+            },
+            "account_type": "amortization"
+        },
+        {
+            "code": "7",
+            "description": {
+                "en": "Income",
+                "fr": "Produits"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "70",
+            "description": {
+                "en": "Sales and services",
+                "fr": "Ventes et prestations"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "706",
+            "description": {
+                "en": "Services",
+                "fr": "Prestations de services"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "707",
+            "description": {
+                "en": "Sales of goods",
+                "fr": "Ventes de marchandises"
+            },
+            "account_type": "income"
+        },
+        {
+            "code": "74",
+            "description": {
+                "en": "Operating grants",
+                "fr": "Subventions d'exploitation"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "75",
+            "description": {
+                "en": "Other operating income",
+                "fr": "Autres produits d'exploitation"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "76",
+            "description": {
+                "en": "Financial income",
+                "fr": "Produits financiers"
+            },
+            "account_type": "other_income"
+        },
+        {
+            "code": "8",
+            "description": {
+                "en": "Special and memorandum accounts",
+                "fr": "Comptes spéciaux et de suivi"
+            },
+            "account_type": "off_balance"
+        }
+    ]
+}
