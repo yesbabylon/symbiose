@@ -96,18 +96,6 @@ if(!is_string($definition['profile']) || !in_array($definition['profile'], ['sta
 if(!is_string($definition['name']) || trim($definition['name']) === '') {
     throw new Exception('account_chart_template_name_invalid', EQ_ERROR_INVALID_CONFIG);
 }
-if(!is_string($definition['version']) || !preg_match('/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/', $definition['version'])) {
-    throw new Exception('account_chart_template_version_invalid', EQ_ERROR_INVALID_CONFIG);
-}
-$definition['legacy_names'] = $definition['legacy_names'] ?? [];
-if(!is_array($definition['legacy_names']) || $definition['legacy_names'] !== array_values($definition['legacy_names'])) {
-    throw new Exception('account_chart_template_legacy_names_invalid', EQ_ERROR_INVALID_CONFIG);
-}
-foreach($definition['legacy_names'] as $legacy_name) {
-    if(!is_string($legacy_name) || trim($legacy_name) === '') {
-        throw new Exception('account_chart_template_legacy_name_invalid', EQ_ERROR_INVALID_CONFIG);
-    }
-}
 
 $account_columns = AccountAbstract::getColumns();
 $account_type_selection = $account_columns['account_type']['selection'];

@@ -5,7 +5,6 @@
     "profile": "generic",
     "name": "Generic account chart",
     "version": "2026",
-    "legacy_names": [],
     "accounts": [
         {
             "code": "0",

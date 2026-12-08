@@ -96,8 +96,6 @@
             "account_chart_template_country_invalid": "Le code pays de la définition est invalide.",
             "account_chart_template_profile_invalid": "Le profil de la définition est invalide.",
             "account_chart_template_name_invalid": "Le nom de la définition est invalide.",
-            "account_chart_template_version_invalid": "La version de la définition est invalide.",
-            "account_chart_template_legacy_names_invalid": "La liste des anciens noms de la définition est invalide.",
             "account_chart_template_legacy_name_invalid": "Un ancien nom de la définition est invalide.",
             "account_chart_template_accounts_invalid": "La liste des comptes de la définition est invalide ou vide.",
             "account_chart_template_account_invalid": "Une définition de compte est invalide.",

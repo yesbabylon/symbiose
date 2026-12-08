@@ -58,7 +58,7 @@
             "help": ""
         },
         "finance.accounting.accounting_operations": {
-            "label": "Opérations comptables",
+            "label": "Pièces comptables",
             "help": ""
         },
         "finance.accounting.accounting_entries": {
