@@ -16,6 +16,11 @@
                 "type": "field",            
                 "value": "organization_id",
                 "width": "20%"
+            },
+            {
+                "type": "field",
+                "value": "accounts_chart_template_id",
+                "width": "20%"
             }
         ]
     }

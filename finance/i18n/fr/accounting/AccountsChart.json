@@ -13,6 +13,11 @@
             "description": "Organisation propriétaire du plan comptable.",
             "help": "Organisation propriétaire du plan comptable."
         },
+        "accounts_chart_template_id": {
+            "label": "Modèle de plan comptable",
+            "description": "Modèle réutilisable utilisé pour initialiser le plan comptable.",
+            "help": "Ce champ est renseigné automatiquement lors de l'import des comptes."
+        },
         "accounts_ids": {
             "label": "Comptes",
             "description": "Comptes appartenant au plan comptable.",
@@ -33,6 +38,12 @@
         "form.default": {
             "name": "Plan comptable",
             "description": "Formulaire d'un plan comptable.",
+            "actions": {
+                "action.import_accounts": {
+                    "label": "Importer les comptes",
+                    "description": "Choisir un modèle installé et initialiser ce plan comptable avec ses comptes."
+                }
+            },
             "layout": {
                 "section.accounting_rules_section": {
                     "label": "Informations générales"
@@ -50,12 +61,12 @@
     },
     "error": {
         "errors": {
+            "unknown_accounts_chart": "Le plan comptable demandé est introuvable.",
             "missing_organization": "Une organisation est requise.",
             "chart_not_empty": "L'import n'est possible que dans un plan comptable vide.",
             "missing_template": "Un modèle de plan comptable valide est requis.",
             "invalid_template": "Le plan source doit être un modèle sans organisation.",
-            "empty_template": "Le modèle sélectionné ne contient aucun compte.",
-            "invalid_template_hierarchy": "Chaque compte parent doit appartenir au modèle sélectionné."
+            "empty_template": "Le modèle sélectionné ne contient aucun compte."
         }
     }
 }

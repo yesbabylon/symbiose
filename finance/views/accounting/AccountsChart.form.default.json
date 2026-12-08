@@ -3,7 +3,18 @@
     "description": "Default form for accounting chart with all fields.",
     "access": {
         "groups": ["finance.default.users"]
-     },
+    },
+    "actions": [
+        {
+            "id": "action.import_accounts",
+            "label": "Import accounts",
+            "description": "Select an installed template and populate this chart of accounts.",
+            "controller": "finance_accounting_accountschart_import",
+            "params": {
+                "id": "object.id"
+            }
+        }
+    ],
     "layout": {
         "groups": [
             {
@@ -29,6 +40,12 @@
                                                 "type": "field",
                                                 "value": "organization_id",
                                                 "width": "50%"
+                                            },
+                                            {
+                                                "type": "field",
+                                                "value": "accounts_chart_template_id",
+                                                "width": "50%",
+                                                "readonly": true
                                             }
                                         ]
                                     }

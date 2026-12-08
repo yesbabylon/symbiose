@@ -25,6 +25,13 @@ class AccountsChart extends AccountsChartAbstract {
                 'ondelete'       => 'cascade'
             ],
 
+            'accounts_chart_template_id' => [
+                'type'           => 'many2one',
+                'foreign_object' => 'finance\accounting\AccountsChartTemplate',
+                'description'    => 'Reusable template used to populate the chart of accounts.',
+                'ondelete'       => 'null'
+            ],
+
             'accounts_ids' => [
                 'type'           => 'one2many',
                 'foreign_object' => 'finance\accounting\Account',
@@ -55,36 +62,32 @@ class AccountsChart extends AccountsChartAbstract {
         ]);
     }
 
-    protected static function policyAccountsImportable($self, $values): array {
+    protected static function policyAccountsImportable($self): array {
         $result = [];
-        $template_id = (int) ($values['chart_template_id'] ?? 0);
-        $template = null;
-        $template_hierarchy_valid = true;
+        $template_ids = [];
+        $templates = [];
 
-        if($template_id > 0) {
-            $template = AccountsChartTemplate::id($template_id)
-                ->read(['organization_id', 'accounts_ids'])
-                ->first();
-
-            if($template && count($template['accounts_ids']) > 0) {
-                $template_account_ids = array_fill_keys($template['accounts_ids'], true);
-                $template_accounts = AccountTemplate::ids($template['accounts_ids'])
-                    ->read(['parent_account_id']);
-
-                foreach($template_accounts as $template_account) {
-                    if(
-                        $template_account['parent_account_id']
-                        && !isset($template_account_ids[$template_account['parent_account_id']])
-                    ) {
-                        $template_hierarchy_valid = false;
-                        break;
-                    }
-                }
+        $self->read(['organization_id', 'accounts_chart_template_id', 'accounts_ids']);
+        foreach($self as $accounts_chart) {
+            if($accounts_chart['accounts_chart_template_id']) {
+                $template_ids[] = (int) $accounts_chart['accounts_chart_template_id'];
             }
         }
 
-        $self->read(['organization_id', 'accounts_ids']);
+        if(count($template_ids) > 0) {
+            $template_ids = array_values(array_unique($template_ids));
+            $template_collection = AccountsChartTemplate::ids($template_ids)
+                ->read(['organization_id', 'accounts_ids']);
+
+            foreach($template_collection as $template_id => $template) {
+                $templates[$template_id] = $template;
+            }
+        }
+
         foreach($self as $id => $accountsChart) {
+            $template_id = (int) $accountsChart['accounts_chart_template_id'];
+            $template = $templates[$template_id] ?? null;
+
             if(!$accountsChart['organization_id']) {
                 $result[$id]['missing_organization'] = 'An organization chart requires an organization.';
             }
@@ -100,32 +103,30 @@ class AccountsChart extends AccountsChartAbstract {
             elseif(count($template['accounts_ids']) === 0) {
                 $result[$id]['empty_template'] = 'The selected chart template does not contain accounts.';
             }
-            elseif(!$template_hierarchy_valid) {
-                $result[$id]['invalid_template_hierarchy'] = 'Every parent account must belong to the selected template.';
-            }
         }
 
         return $result;
     }
 
-    protected static function doImportAccounts($self, $values, $lang): void {
-        $template_accounts = AccountTemplate::search(
-                [['accounts_chart_id', '=', (int) $values['chart_template_id']]],
-                ['sort' => ['code' => 'asc']]
-            )
-            ->read([
-                'code',
-                'description',
-                'parent_account_id',
-                'account_type',
-                'is_control_account',
-                'operation_assignment',
-                'is_visible'
-            ], $lang);
-
+    protected static function doImportAccounts($self, $lang): void {
+        $self->read(['accounts_chart_template_id']);
         $languages = Lang::search()->read(['code']);
 
         foreach($self as $id => $accountsChart) {
+            $template_accounts = AccountTemplate::search(
+                    [['accounts_chart_id', '=', (int) $accountsChart['accounts_chart_template_id']]],
+                    ['sort' => ['code' => 'asc']]
+                )
+                ->read([
+                    'code',
+                    'description',
+                    'parent_account_id',
+                    'account_type',
+                    'is_control_account',
+                    'operation_assignment',
+                    'is_visible'
+                ], $lang);
+
             $account_ids_map = [];
 
             foreach($template_accounts as $template_account_id => $template_account) {
