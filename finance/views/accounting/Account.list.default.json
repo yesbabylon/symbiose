@@ -4,7 +4,6 @@
     "access": {
         "groups": ["finance.default.users"]
     },
-    "group_by": ["account_class"],
     "limit": 25,
     "order": "name,level",
     "sort": "asc",
