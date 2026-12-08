@@ -5,6 +5,16 @@
         "groups": ["finance.default.users"]
     },
     "domain": ["organization_id", "=", null],
+    "actions": [
+        {
+            "id": "action.install",
+            "label": "Import an account chart template",
+            "icon": "download",
+            "description": "Select the account chart template to import from the finance catalog.",
+            "controller": "finance_accounting_accountscharttemplate_install",
+            "confirm": true
+        }
+    ],
     "layout": {
         "items": [
             {

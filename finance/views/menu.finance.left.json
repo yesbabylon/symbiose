@@ -57,10 +57,21 @@
             {
                 "id": "bank",
                 "label": "Bank",
-                "icon": "list_alt",
+                "icon": "account_balance",
                 "description": "Bank statements & info.",
                 "type": "parent",
                 "children": [
+                    {
+                        "id": "finance.bank.bank_accounts",
+                        "type": "entry",
+                        "label": "Bank accounts",
+                        "icon": "account_balance",
+                        "description": "List and manage bank accounts.",
+                        "context": {
+                            "entity": "finance\\bank\\BankAccount",
+                            "view": "list.default"
+                        }
+                    },
                     {
                         "id": "bank_statements.all",
                         "type": "entry",
@@ -89,25 +100,71 @@
                 "id": "accounting",
                 "type": "parent",
                 "label": "Accounting",
-                "icon": "person",
+                "icon": "edit_note",
                 "children": [
+                    {
+                        "id": "finance.accounting.fiscal_years",
+                        "type": "entry",
+                        "label": "Fiscal years",
+                        "icon": "date_range",
+                        "description": "Manage and define fiscal years.",
+                        "context": {
+                            "entity": "finance\\accounting\\FiscalYear",
+                            "view": "list.default"
+                        }
+                    },
                     {
                         "id": "finance.accounting.accounting_journals",
                         "type": "entry",
                         "label": "Journals",
-                        "description": "",
+                        "icon": "auto_stories",
+                        "description": "Manage accounting journals.",
                         "context": {
                             "entity": "finance\\accounting\\Journal",
                             "view": "list.default"
                         }
                     },
                     {
+                        "id": "finance.accounting.accounts_charts",
+                        "type": "entry",
+                        "label": "Charts of accounts",
+                        "icon": "menu_book",
+                        "description": "Manage charts of accounts.",
+                        "context": {
+                            "entity": "finance\\accounting\\AccountsChart",
+                            "view": "list.default"
+                        }
+                    },
+                    {
                         "id": "finance.accounting.account_chart",
                         "type": "entry",
-                        "label": "Chart of accounts",
-                        "description": "",
+                        "label": "Accounts",
+                        "icon": "account_tree",
+                        "description": "View and manage accounting accounts.",
                         "context": {
                             "entity": "finance\\accounting\\Account",
+                            "view": "list.default"
+                        }
+                    },
+                    {
+                        "id": "finance.accounting.accounting_operations",
+                        "type": "entry",
+                        "label": "Accounting operations",
+                        "icon": "post_add",
+                        "description": "View and manage accounting operations.",
+                        "context": {
+                            "entity": "finance\\accounting\\operation\\AccountingOperation",
+                            "view": "list.default"
+                        }
+                    },
+                    {
+                        "id": "finance.accounting.accounting_entries",
+                        "type": "entry",
+                        "label": "Accounting entries",
+                        "icon": "edit_note",
+                        "description": "View and manage accounting entries.",
+                        "context": {
+                            "entity": "finance\\accounting\\AccountingEntry",
                             "view": "list.default"
                         }
                     }
@@ -121,10 +178,22 @@
                 "description": "Settings parent menu.",
                 "children": [
                     {
+                        "id": "settings.accounting.accounts_chart_templates",
+                        "type": "entry",
+                        "label": "Chart of accounts templates",
+                        "icon": "import_contacts",
+                        "description": "Manage chart of accounts templates.",
+                        "context": {
+                            "entity": "finance\\accounting\\AccountsChartTemplate",
+                            "view": "list.default"
+                        }
+                    },
+                    {
                         "id": "settings.accounting.vat_rules",
                         "type": "entry",
                         "label": "VAT rules",
-                        "description": "",
+                        "icon": "price_check",
+                        "description": "Configure VAT and tax rules.",
                         "context": {
                             "entity": "finance\\tax\\VatRule",
                             "view": "list.default"
@@ -134,7 +203,8 @@
                         "id": "settings.accounting.accounting_rules",
                         "type": "entry",
                         "label": "Accounting rules",
-                        "description": "",
+                        "icon": "rule",
+                        "description": "Configure accounting rules.",
                         "context": {
                             "entity": "finance\\accounting\\AccountingRule",
                             "view": "list.default"

@@ -1,84 +1,84 @@
 {
     "description": "",
     "view": {
-        "item.bank_statements": {
-            "label": "Extraits bancaires",
-            "help": ""
-        },
-        "item.bank_statements.all": {
-            "label": "Tous les extraits",
-            "help": ""
-        },
-        "item.exports": {
-            "label": "Exports",
-            "help": ""
-        },
-        "item.exports.downloads": {
-            "label": "Exports à télécharger",
-            "help": ""
-        },
-        "item.exports.all": {
-            "label": "Tous les exports",
-            "help": ""
-        },
         "item.invoices": {
             "label": "Factures",
             "help": ""
         },
-        "item.invoices.all": {
-            "label": "Toutes les factures",
+        "invoices.sales": {
+            "label": "Factures de vente",
             "help": ""
         },
-        "item.fundings": {
-            "label": "Paiements",
+        "invoices.purchase": {
+            "label": "Factures d'achat",
             "help": ""
         },
-        "item.fundings.reimburse": {
-            "label": "Paiements à rembourser",
+        "fundings": {
+            "label": "Financements",
             "help": ""
         },
-        "item.settings": {
-            "label": "Paramètres",
+        "fundings.all": {
+            "label": "Tous les financements",
             "help": ""
         },
         "bank": {
             "label": "Banque",
             "help": ""
         },
-        "bank_statements.statements_to_process": {
-            "label": "Extraits à réconcilier",
+        "finance.bank.bank_accounts": {
+            "label": "Comptes bancaires",
             "help": ""
         },
         "bank_statements.all": {
             "label": "Tous les extraits",
             "help": ""
         },
-        "bank_statements.lines_to_review": {
-            "label": "Paiements à réconcilier",
+        "bank_statements.lines.all": {
+            "label": "Toutes les lignes d'extrait",
             "help": ""
         },
-        "bank_statements.statements_ready": {
-            "label": "Paiements réconciliés",
+        "accounting": {
+            "label": "Comptabilité",
             "help": ""
         },
-        "bank_statements.all_lines": {
-            "label": "Tous les paiements",
-            "help": ""
-        },
-        "finance.accounting.vat_rules": {
-            "label": "Règles TVA",
-            "help": ""
-        },
-        "finance.accounting.accounting_rules": {
-            "label": "Règles comptables",
-            "help": ""
-        },
-        "finance.accounting.account_chart": {
-            "label": "Plan comptable",
+        "finance.accounting.fiscal_years": {
+            "label": "Exercices comptables",
             "help": ""
         },
         "finance.accounting.accounting_journals": {
             "label": "Journaux comptables",
+            "help": ""
+        },
+        "finance.accounting.accounts_charts": {
+            "label": "Plans comptables",
+            "help": ""
+        },
+        "finance.accounting.account_chart": {
+            "label": "Comptes comptables",
+            "help": ""
+        },
+        "finance.accounting.accounting_operations": {
+            "label": "Opérations comptables",
+            "help": ""
+        },
+        "finance.accounting.accounting_entries": {
+            "label": "Écritures comptables",
+            "help": ""
+        },
+        "settings": {
+            "label": "Paramètres",
+            "help": ""
+        },
+        "settings.accounting.accounts_chart_templates": {
+            "label": "Modèles de plans comptables",
+            "help": ""
+        },
+        "settings.accounting.vat_rules": {
+            "label": "Règles TVA",
+            "help": ""
+        },
+        "settings.accounting.accounting_rules": {
+            "label": "Règles comptables",
             "help": ""
         }
     }
