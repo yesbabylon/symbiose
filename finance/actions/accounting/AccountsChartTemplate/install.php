@@ -167,6 +167,9 @@ foreach($definition['accounts'] as $account) {
     if(isset($account['is_visible']) && !is_bool($account['is_visible'])) {
         throw new Exception('account_chart_template_account_visibility_invalid', EQ_ERROR_INVALID_CONFIG);
     }
+    if(array_key_exists('is_control_account', $account) && !is_bool($account['is_control_account'])) {
+        throw new Exception('account_chart_template_control_account_invalid', EQ_ERROR_INVALID_CONFIG);
+    }
     if(array_key_exists('parent_code', $account) && $account['parent_code'] !== null && !is_string($account['parent_code'])) {
         throw new Exception('account_chart_template_parent_code_invalid', EQ_ERROR_INVALID_CONFIG);
     }
@@ -177,7 +180,8 @@ foreach($definition['accounts'] as $account) {
         'parent_code'          => $account['parent_code'] ?? null,
         'account_type'         => $account_type,
         'operation_assignment' => $operation_assignment,
-        'is_visible'           => $account['is_visible'] ?? true
+        'is_visible'           => $account['is_visible'] ?? true,
+        'is_control_account'   => $account['is_control_account'] ?? null
     ];
 }
 
@@ -235,7 +239,8 @@ usort($definition['accounts'], static function(array $left, array $right) use ($
     return $depth_comparison !== 0 ? $depth_comparison : strcmp($left['code'], $right['code']);
 });
 foreach($definition['accounts'] as &$account) {
-    $account['is_control_account'] = isset($control_accounts[$account['code']]);
+    $account['is_control_account'] = $account['is_control_account']
+        ?? isset($control_accounts[$account['code']]);
 }
 unset($account);
 $definition['checksum'] = hash('sha256', $definition_json);

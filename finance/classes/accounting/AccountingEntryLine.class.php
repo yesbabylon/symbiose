@@ -43,7 +43,42 @@ class AccountingEntryLine extends Model {
                     ['organization_id', '<>', null],
                     ['is_control_account', '=', false]
                 ],
-                'dependents'       => ['journal_id']
+                'dependents'       => ['journal_id', 'organization_id', 'supplier_id', 'customer_id']
+            ],
+
+            'organization_id' => [
+                'type'           => 'computed',
+                'result_type'    => 'many2one',
+                'foreign_object' => 'identity\Organization',
+                'description'    => 'Organization inherited from the accounting account.',
+                'relation'       => ['account_id' => 'organization_id'],
+                'store'          => true,
+                'instant'        => true,
+                'readonly'       => true
+            ],
+
+            'supplier_id' => [
+                'type'           => 'computed',
+                'result_type'    => 'many2one',
+                'foreign_object' => 'purchase\supplier\Supplier',
+                'description'    => 'Supplier inherited from the accounting account, if any.',
+                'relation'       => ['account_id' => 'supplier_id'],
+                'domain'         => ['organization_id', '=', 'object.organization_id'],
+                'store'          => true,
+                'instant'        => true,
+                'readonly'       => true
+            ],
+
+            'customer_id' => [
+                'type'           => 'computed',
+                'result_type'    => 'many2one',
+                'foreign_object' => 'sale\customer\Customer',
+                'description'    => 'Customer inherited from the accounting account, if any.',
+                'relation'       => ['account_id' => 'customer_id'],
+                'domain'         => ['organization_id', '=', 'object.organization_id'],
+                'store'          => true,
+                'instant'        => true,
+                'readonly'       => true
             ],
 
             'journal_id' => [
@@ -79,6 +114,13 @@ class AccountingEntryLine extends Model {
                 'ondetach'          => 'delete'
             ]
         ];
+    }
+
+    public function getIndexes(): array {
+        return array_merge(parent::getIndexes(), [
+            ['organization_id', 'supplier_id'],
+            ['organization_id', 'customer_id']
+        ]);
     }
 
 }

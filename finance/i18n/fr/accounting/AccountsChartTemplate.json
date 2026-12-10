@@ -63,6 +63,12 @@
         "form.default": {
             "name": "Modèle de plan comptable",
             "description": "Formulaire d'un modèle de plan comptable.",
+            "actions": {
+                "action.remove": {
+                    "label": "Supprimer",
+                    "description": "Supprimer ce modèle de plan comptable."
+                }
+            },
             "layout": {
                 "section.general": {
                     "label": "Informations générales"
@@ -108,6 +114,7 @@
             "account_chart_template_operation_assignment_invalid": "L'affectation fonctionnelle d'un compte est invalide.",
             "account_chart_template_operation_assignment_duplicate": "Une affectation fonctionnelle apparaît sur plusieurs comptes.",
             "account_chart_template_account_visibility_invalid": "La visibilité d'un compte est invalide.",
+            "account_chart_template_control_account_invalid": "L'indicateur de compte collectif doit être un booléen.",
             "account_chart_template_parent_code_invalid": "Le code parent d'un compte est invalide.",
             "account_chart_template_parent_unknown": "Le compte parent indiqué n'existe pas dans la définition.",
             "account_chart_template_parent_self_reference": "Un compte ne peut pas être son propre parent.",

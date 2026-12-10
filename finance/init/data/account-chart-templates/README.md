@@ -38,9 +38,10 @@ Each account requires `code`, a non-empty translated `description`, and `account
 the implicit ORM language: `description.en` is used as the base value when available, otherwise the
 first description available in an installed language is used. Only description languages installed
 through `core\Lang` are imported; other translations are ignored. At least one description must
-remain after filtering. An account may also define `parent_code`, `operation_assignment`, and
-`is_visible`. When `parent_code` is omitted, the nearest existing code prefix is used.
-Control-account flags are derived from the resulting hierarchy.
+remain after filtering. An account may also define `parent_code`, `operation_assignment`,
+`is_visible`, and `control_account`. When `parent_code` is omitted, the nearest existing code
+prefix is used. Control-account flags are derived from the resulting hierarchy unless
+`control_account` is explicitly set to `true` or `false`.
 
 Install a definition explicitly from the project root:
 

@@ -18,6 +18,21 @@
             "description": "Compte comptable mouvementé par la ligne.",
             "help": "Sélectionnez un compte mouvementable de l'organisation."
         },
+        "organization_id": {
+            "label": "Organisation",
+            "description": "Organisation héritée du compte comptable.",
+            "help": "Cette valeur est calculée automatiquement."
+        },
+        "supplier_id": {
+            "label": "Fournisseur",
+            "description": "Fournisseur hérité du compte comptable, le cas échéant.",
+            "help": "Cette valeur est calculée automatiquement."
+        },
+        "customer_id": {
+            "label": "Client",
+            "description": "Client hérité du compte comptable, le cas échéant.",
+            "help": "Cette valeur est calculée automatiquement."
+        },
         "journal_id": {
             "label": "Journal",
             "description": "Journal hérité de l'écriture comptable.",

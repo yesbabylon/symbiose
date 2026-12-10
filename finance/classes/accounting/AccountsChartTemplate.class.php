@@ -74,6 +74,33 @@ class AccountsChartTemplate extends AccountsChartAbstract {
         ];
     }
 
+    public static function getPolicies(): array {
+        return array_merge(parent::getPolicies(), [
+            'can_remove' => [
+                'description' => 'Check whether the account chart template can be removed.',
+                'function'    => 'policyCanRemove'
+            ]
+        ]);
+    }
+
+    public static function getActions(): array {
+        return array_merge(parent::getActions(), [
+            'remove' => [
+                'description' => 'Remove the account chart template.',
+                'policies'    => ['can_remove'],
+                'function'    => 'doRemove'
+            ]
+        ]);
+    }
+
+    protected static function policyCanRemove($self): array {
+        return [];
+    }
+
+    protected static function doRemove($self) {
+        $self->delete(true);
+    }
+
     public function getUniques(): array {
         return [
             ['catalog_code']

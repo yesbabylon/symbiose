@@ -23,6 +23,16 @@
             "description": "Organisation héritée du plan comptable.",
             "help": "Organisation héritée du plan comptable."
         },
+        "supplier_id": {
+            "label": "Fournisseur",
+            "description": "Fournisseur représenté par ce compte individuel.",
+            "help": "Le fournisseur doit appartenir à l'organisation du compte et ne peut plus être modifié après la première écriture."
+        },
+        "customer_id": {
+            "label": "Client",
+            "description": "Client représenté par ce compte individuel.",
+            "help": "Le client doit appartenir à l'organisation du compte et ne peut plus être modifié après la première écriture."
+        },
         "accounts_chart_id": {
             "label": "Plan comptable",
             "description": "Plan comptable contenant le compte.",
@@ -102,7 +112,7 @@
             }
         },
         "is_control_account": {
-            "label": "Compte collectif",
+            "label": "Compte collecteur",
             "description": "Indique si le compte regroupe des sous-comptes.",
             "help": "Les écritures ne peuvent être imputées que sur des comptes non collectifs."
         },
@@ -167,5 +177,19 @@
             "layout": {}
         }
     },
-    "error": {}
+    "error": {
+        "supplier_id": {
+            "mutually_exclusive_party": "Un compte ne peut pas représenter simultanément un fournisseur et un client.",
+            "invalid_party_organization": "Le fournisseur doit appartenir à l'organisation du compte."
+        },
+        "customer_id": {
+            "mutually_exclusive_party": "Un compte ne peut pas représenter simultanément un fournisseur et un client.",
+            "invalid_party_organization": "Le client doit appartenir à l'organisation du compte."
+        },
+        "errors": {
+            "mutually_exclusive_party": "Un compte ne peut pas représenter simultanément un fournisseur et un client.",
+            "invalid_party_organization": "Le tiers doit appartenir à l'organisation du compte.",
+            "account_party_locked": "Le fournisseur ou le client d'un compte ne peut plus être modifié après la première écriture."
+        }
+    }
 }

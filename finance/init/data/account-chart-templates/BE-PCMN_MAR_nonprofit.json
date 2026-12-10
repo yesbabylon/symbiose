@@ -1815,7 +1815,8 @@
                 "nl": "Handelsdebiteuren",
                 "de": "Kunden"
             },
-            "account_type": "current_asset"
+            "account_type": "current_asset",
+            "is_control_account": true
         },
         {
             "code": "401",
@@ -2026,6 +2027,7 @@
                 "de": "Lieferanten"
             },
             "account_type": "payable",
+            "is_control_account": true,
             "operation_assignment": "suppliers"
         },
         {

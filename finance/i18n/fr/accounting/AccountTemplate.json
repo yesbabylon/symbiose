@@ -102,7 +102,7 @@
             }
         },
         "is_control_account": {
-            "label": "Compte collectif",
+            "label": "Compte collecteur",
             "description": "Indique si le compte regroupe des sous-comptes.",
             "help": "Indique si le compte regroupe des sous-comptes."
         },

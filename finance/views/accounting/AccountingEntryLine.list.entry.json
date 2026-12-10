@@ -31,6 +31,16 @@
             },
             {
                 "type": "field",
+                "value": "supplier_id",
+                "width": "15%"
+            },
+            {
+                "type": "field",
+                "value": "customer_id",
+                "width": "15%"
+            },
+            {
+                "type": "field",
                 "value": "debit",
                 "width": "15%"
             },

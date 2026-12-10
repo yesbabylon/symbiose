@@ -29,6 +29,21 @@
                                             },
                                             {
                                                 "type": "field",
+                                                "value": "organization_id",
+                                                "width": "100%"
+                                            },
+                                            {
+                                                "type": "field",
+                                                "value": "supplier_id",
+                                                "width": "50%"
+                                            },
+                                            {
+                                                "type": "field",
+                                                "value": "customer_id",
+                                                "width": "50%"
+                                            },
+                                            {
+                                                "type": "field",
                                                 "value": "journal_id",
                                                 "width": "100%"
                                             },

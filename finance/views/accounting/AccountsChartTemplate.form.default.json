@@ -4,6 +4,28 @@
     "access": {
         "groups": ["finance.default.users"]
     },
+    "actions": [
+        {
+            "id": "action.remove",
+            "label": "Remove",
+            "description": "Remove this chart of accounts template.",
+            "controller": "core_model_do",
+            "params": {
+                "entity": "finance\\accounting\\AccountsChartTemplate",
+                "action": "remove",
+                "ids": []
+            },
+            "confirm": true,
+            "on_error": {
+                "missing": {
+                    "context": {
+                        "entity": "finance\\accounting\\AccountsChartTemplate",
+                        "view": "list.default"
+                    }
+                }
+            }
+        }
+    ],
     "layout": {
         "groups": [
             {
