@@ -2285,7 +2285,8 @@
                 "es": "Clientes"
             },
             "account_type": "current_asset",
-            "is_control_account": true
+            "is_control_account": true,
+            "operation_assignment": "customers"
         },
         {
             "code": "401",

@@ -2120,7 +2120,8 @@
             "description": {
                 "fr": "Clients"
             },
-            "account_type": "current_asset"
+            "account_type": "current_asset",
+            "operation_assignment": "customers"
         },
         {
             "code": "4111",

@@ -190,7 +190,8 @@
                 "en": "Customers",
                 "fr": "Clients"
             },
-            "account_type": "current_asset"
+            "account_type": "current_asset",
+            "operation_assignment": "customers"
         },
         {
             "code": "418",

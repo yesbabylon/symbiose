@@ -1140,7 +1140,8 @@
             "description": {
                 "fr": "Usagers"
             },
-            "account_type": "current_asset"
+            "account_type": "current_asset",
+            "operation_assignment": "customers"
         },
         {
             "code": "4110",

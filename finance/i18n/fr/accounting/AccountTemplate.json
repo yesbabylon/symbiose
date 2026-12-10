@@ -119,6 +119,8 @@
                 "bank_fees": "Frais bancaires",
                 "bank_savings": "Compte d'épargne",
                 "bank_transfer": "Transferts bancaires",
+                "customers": "Clients",
+                "customers_customer": "Compte client individuel",
                 "deferred_expenses": "Charges à reporter",
                 "deferred_income": "Produits à reporter",
                 "pending_creditor_import": "Import créditeur en attente",
