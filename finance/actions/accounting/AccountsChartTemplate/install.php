@@ -10,7 +10,7 @@ use finance\accounting\AccountAbstract;
 use finance\accounting\AccountsChartTemplate;
 use finance\accounting\AccountTemplate;
 
-$catalog_codes = eQual::run('get', 'finance_accounting_accountscharttemplate_catalog');
+$catalog_codes = eQual::run('get', 'finance_accounting_AccountsChartTemplate_catalog');
 
 
 [$params, $providers] = eQual::announce([
@@ -46,7 +46,7 @@ if(!in_array($params['code'], $catalog_codes, true)) {
 
 $definition_file = EQ_BASEDIR
     . '/packages/finance/init/data/account-chart-templates/'
-    . $params['code'];
+    . $params['code'] . '.json';
 $definition_json = file_get_contents($definition_file);
 if($definition_json === false) {
     throw new Exception('account_chart_template_file_unreadable', EQ_ERROR_INVALID_CONFIG);

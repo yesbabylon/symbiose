@@ -25,14 +25,15 @@
 ['context' => $context] = $providers;
 
 $files = glob(EQ_BASEDIR . '/packages/finance/init/data/account-chart-templates/*.json') ?: [];
-$filenames = array_map(
-    static fn(string $file): string => basename($file),
+
+$result = array_map(
+    static fn(string $file): string => basename($file, '.json'),
     $files
 );
-sort($filenames, SORT_STRING);
+
+sort($result, SORT_STRING);
 
 $context
     ->httpResponse()
-    ->body($filenames)
+    ->body($result)
     ->send();
-
