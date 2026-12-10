@@ -11,7 +11,7 @@
             "label": "Import an account chart template",
             "icon": "download",
             "description": "Select the account chart template to import from the finance catalog.",
-            "controller": "finance_accounting_accountscharttemplate_install",
+            "controller": "finance_accounting_AccountsChartTemplate_install",
             "confirm": true
         }
     ],
