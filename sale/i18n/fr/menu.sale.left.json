@@ -5,35 +5,27 @@
             "label": "Clients",
             "help": ""
         },
-        "customers.all": {
-            "label": "Tous les clients",
+        "sales": {
+            "label": "Ventes",
             "help": ""
         },
-        "customers.archived": {
-            "label": "Clients archivés",
-            "help": ""
-        },
-        "commercial_activity": {
-            "label": "Activité commerciale",
-            "help": ""
-        },
-        "commercial_activity.orders": {
+        "sales.orders": {
             "label": "Commandes",
             "help": ""
         },
-        "commercial_activity.contracts": {
+        "sales.contracts": {
             "label": "Contrats",
             "help": ""
         },
-        "commercial_activity.subscriptions": {
+        "sales.subscriptions": {
             "label": "Abonnements",
             "help": ""
         },
-        "commercial_activity.service_accounts": {
+        "sales.service_accounts": {
             "label": "Comptes de Service",
             "help": ""
         },
-        "commercial_activity.sale_entries": {
+        "sales.sale_entries": {
             "label": "Entrées de vente",
             "help": ""
         },
@@ -46,7 +38,7 @@
             "help": ""
         },
         "billing.queues": {
-            "label": "Files de créances",
+            "label": "Files de facturation",
             "help": ""
         },
         "billing.receivables": {
@@ -81,15 +73,19 @@
             "label": "Familles",
             "help": ""
         },
-        "catalog.prices": {
-            "label": "Prix",
+        "pricing": {
+            "label": "Tarification",
             "help": ""
         },
-        "catalog.price_lists": {
+        "pricing.price_lists": {
             "label": "Listes de prix",
             "help": ""
         },
-        "catalog.sale_models": {
+        "pricing.prices": {
+            "label": "Prix",
+            "help": ""
+        },
+        "pricing.sale_models": {
             "label": "Modèles de vente",
             "help": ""
         },

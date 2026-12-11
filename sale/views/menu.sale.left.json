@@ -10,48 +10,26 @@
         "items": [
             {
                 "id": "customers",
-                "type": "parent",
+                "type": "entry",
                 "label": "Customers",
                 "icon": "face",
-                "description": "Customers parent menu.",
-                "children": [
-                    {
-                        "id": "customers.all",
-                        "type": "entry",
-                        "label": "All customers",
-                        "icon": "list",
-                        "description": "Display all customers.",
-                        "context": {
-                            "entity": "sale\\customer\\Customer",
-                            "view": "list.default",
-                            "order": "id",
-                            "sort": "asc"
-                        }
-                    },
-                    {
-                        "id": "customers.archived",
-                        "type": "entry",
-                        "label": "Archived customers",
-                        "icon": "inventory",
-                        "description": "Display archived customers.",
-                        "context": {
-                            "entity": "sale\\customer\\Customer",
-                            "view": "list.archived",
-                            "order": "id",
-                            "sort": "asc"
-                        }
-                    }
-                ]
+                "description": "Display all customers.",
+                "context": {
+                    "entity": "sale\\customer\\Customer",
+                    "view": "list.default",
+                    "order": "id",
+                    "sort": "asc"
+                }
             },
             {
-                "id": "commercial_activity",
+                "id": "sales",
                 "type": "parent",
-                "label": "Commercial activity",
+                "label": "Sales",
                 "icon": "handshake",
-                "description": "Commercial activity parent menu.",
+                "description": "Sales parent menu.",
                 "children": [
                     {
-                        "id": "commercial_activity.orders",
+                        "id": "sales.orders",
                         "type": "entry",
                         "label": "Orders",
                         "icon": "shopping_bag",
@@ -64,7 +42,7 @@
                         }
                     },
                     {
-                        "id": "commercial_activity.contracts",
+                        "id": "sales.contracts",
                         "type": "entry",
                         "label": "Contracts",
                         "icon": "description",
@@ -77,7 +55,7 @@
                         }
                     },
                     {
-                        "id": "commercial_activity.subscriptions",
+                        "id": "sales.subscriptions",
                         "type": "entry",
                         "label": "Subscriptions",
                         "icon": "subscriptions",
@@ -90,7 +68,7 @@
                         }
                     },
                     {
-                        "id": "commercial_activity.service_accounts",
+                        "id": "sales.service_accounts",
                         "type": "entry",
                         "label": "Service accounts",
                         "icon": "account_balance_wallet",
@@ -103,7 +81,7 @@
                         }
                     },
                     {
-                        "id": "commercial_activity.sale_entries",
+                        "id": "sales.sale_entries",
                         "type": "entry",
                         "label": "Sale entries",
                         "icon": "list_alt",
@@ -140,9 +118,9 @@
                     {
                         "id": "billing.queues",
                         "type": "entry",
-                        "label": "Receivables queues",
+                        "label": "Billing queues",
                         "icon": "queue",
-                        "description": "Display all receivables queues.",
+                        "description": "Display all billing queues.",
                         "context": {
                             "entity": "sale\\receivable\\ReceivablesQueue",
                             "view": "list.default",
@@ -246,22 +224,18 @@
                             "order": "id",
                             "sort": "asc"
                         }
-                    },
+                    }
+                ]
+            },
+            {
+                "id": "pricing",
+                "type": "parent",
+                "label": "Pricing",
+                "icon": "sell",
+                "description": "Pricing parent menu.",
+                "children": [
                     {
-                        "id": "catalog.prices",
-                        "type": "entry",
-                        "label": "Prices",
-                        "icon": "euro",
-                        "description": "Display all prices.",
-                        "context": {
-                            "entity": "sale\\price\\Price",
-                            "view": "list.default",
-                            "order": "id",
-                            "sort": "asc"
-                        }
-                    },
-                    {
-                        "id": "catalog.price_lists",
+                        "id": "pricing.price_lists",
                         "type": "entry",
                         "label": "Price lists",
                         "icon": "sell",
@@ -274,7 +248,20 @@
                         }
                     },
                     {
-                        "id": "catalog.sale_models",
+                        "id": "pricing.prices",
+                        "type": "entry",
+                        "label": "Prices",
+                        "icon": "euro",
+                        "description": "Display all prices.",
+                        "context": {
+                            "entity": "sale\\price\\Price",
+                            "view": "list.default",
+                            "order": "id",
+                            "sort": "asc"
+                        }
+                    },
+                    {
+                        "id": "pricing.sale_models",
                         "type": "entry",
                         "label": "Sale models",
                         "icon": "calculate",
