@@ -26,12 +26,12 @@ use equal\orm\Domain;
         ],
         'date_from' => [
             'type'              => 'date',
-            'description'       => 'Last date of the time interval.',
+            'description'       => 'Earliest subscription start date.',
             'default'           => strtotime('-20 Years')
         ],
         'date_to' => [
             'type'              => 'date',
-            'description'       => 'First date of the time interval.',
+            'description'       => 'Latest subscription start date.',
             'default'           => strtotime('+10 Years')
         ],
         'is_expired' => [
@@ -80,19 +80,15 @@ if(isset($params['price_max']) && $params['price_max'] > 0) {
     $domain[] = ['unit_price', '<=', $params['price_max']];
 }
 
-if(isset($params['date_from'], $params['date_to']) && $params['date_from'] > 0 && $params['date_to'] > 0) {
-    $domain[] = ['date_to', '>=', $params['date_from']];
+
+if(isset($params['date_from']) && $params['date_from'] > 0) {
+    $domain[] = ['date_from', '>=', $params['date_from']];
+}
+
+if(isset($params['date_to']) && $params['date_to'] > 0) {
     $domain[] = ['date_from', '<=', $params['date_to']];
 }
-else {
-    if(isset($params['date_from']) && $params['date_from'] > 0) {
-        $domain[] = ['date_from', '>=', $params['date_from']];
-    }
 
-    if(isset($params['date_to']) && $params['date_to'] > 0) {
-        $domain[] = ['date_to', '<=', $params['date_to']];
-    }
-}
 
 if(isset($params['is_expired']) && $params['is_expired']!= 'all') {
     $is_expired = $params['is_expired'] == 'yes' ? true : false;
