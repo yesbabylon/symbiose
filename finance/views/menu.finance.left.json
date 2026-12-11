@@ -1,5 +1,5 @@
 {
-    "name": "Accounting menu",
+    "name": "Finance menu",
     "access": {
       "groups": ["finance.default.users"]
     },
@@ -37,41 +37,22 @@
                 ]
             },
             {
-                "id": "fundings",
-                "type": "parent",
+                "id": "fundings.all",
+                "type": "entry",
                 "label": "Fundings",
                 "icon": "person",
-                "children": [
-                    {
-                        "id": "fundings.all",
-                        "type": "entry",
-                        "label": "All",
-                        "icon": "list",
-                        "context": {
-                            "entity": "sale\\pay\\Funding",
-                            "view": "list.default"
-                        }
-                    }
-                ]
+                "context": {
+                    "entity": "sale\\pay\\Funding",
+                    "view": "list.default"
+                }
             },
             {
                 "id": "bank",
-                "label": "Bank",
+                "label": "Banking",
                 "icon": "account_balance",
                 "description": "Bank statements & info.",
                 "type": "parent",
                 "children": [
-                    {
-                        "id": "finance.bank.bank_accounts",
-                        "type": "entry",
-                        "label": "Bank accounts",
-                        "icon": "account_balance",
-                        "description": "List and manage bank accounts.",
-                        "context": {
-                            "entity": "finance\\bank\\BankAccount",
-                            "view": "list.default"
-                        }
-                    },
                     {
                         "id": "bank_statements.all",
                         "type": "entry",
@@ -86,11 +67,22 @@
                     {
                         "id": "bank_statements.lines.all",
                         "type": "entry",
-                        "label": "Statements Lines",
+                        "label": "Bank transactions",
                         "icon": "list",
                         "description": "Display all bank statements lines.",
                         "context": {
                             "entity": "finance\\bank\\BankStatementLine",
+                            "view": "list.default"
+                        }
+                    },
+                    {
+                        "id": "finance.bank.bank_accounts",
+                        "type": "entry",
+                        "label": "Bank accounts",
+                        "icon": "account_balance",
+                        "description": "List and manage bank accounts.",
+                        "context": {
+                            "entity": "finance\\bank\\BankAccount",
                             "view": "list.default"
                         }
                     }
@@ -103,17 +95,6 @@
                 "icon": "edit_note",
                 "children": [
                     {
-                        "id": "finance.accounting.fiscal_years",
-                        "type": "entry",
-                        "label": "Fiscal years",
-                        "icon": "date_range",
-                        "description": "Manage and define fiscal years.",
-                        "context": {
-                            "entity": "finance\\accounting\\FiscalYear",
-                            "view": "list.default"
-                        }
-                    },
-                    {
                         "id": "finance.accounting.accounting_journals",
                         "type": "entry",
                         "label": "Journals",
@@ -121,28 +102,6 @@
                         "description": "Manage accounting journals.",
                         "context": {
                             "entity": "finance\\accounting\\Journal",
-                            "view": "list.default"
-                        }
-                    },
-                    {
-                        "id": "finance.accounting.accounts_charts",
-                        "type": "entry",
-                        "label": "Charts of accounts",
-                        "icon": "menu_book",
-                        "description": "Manage charts of accounts.",
-                        "context": {
-                            "entity": "finance\\accounting\\AccountsChart",
-                            "view": "list.default"
-                        }
-                    },
-                    {
-                        "id": "finance.accounting.account_chart",
-                        "type": "entry",
-                        "label": "Accounts",
-                        "icon": "account_tree",
-                        "description": "View and manage accounting accounts.",
-                        "context": {
-                            "entity": "finance\\accounting\\Account",
                             "view": "list.default"
                         }
                     },
@@ -167,6 +126,17 @@
                             "entity": "finance\\accounting\\AccountingEntry",
                             "view": "list.default"
                         }
+                    },
+                    {
+                        "id": "finance.accounting.account_chart",
+                        "type": "entry",
+                        "label": "Accounts",
+                        "icon": "account_tree",
+                        "description": "View and manage accounting accounts.",
+                        "context": {
+                            "entity": "finance\\accounting\\Account",
+                            "view": "list.default"
+                        }
                     }
                 ]
             },
@@ -177,6 +147,28 @@
                 "icon": "settings",
                 "description": "Settings parent menu.",
                 "children": [
+                    {
+                        "id": "finance.accounting.fiscal_years",
+                        "type": "entry",
+                        "label": "Fiscal years",
+                        "icon": "date_range",
+                        "description": "Manage and define fiscal years.",
+                        "context": {
+                            "entity": "finance\\accounting\\FiscalYear",
+                            "view": "list.default"
+                        }
+                    },
+                    {
+                        "id": "finance.accounting.accounts_charts",
+                        "type": "entry",
+                        "label": "Charts of accounts",
+                        "icon": "menu_book",
+                        "description": "Manage charts of accounts.",
+                        "context": {
+                            "entity": "finance\\accounting\\AccountsChart",
+                            "view": "list.default"
+                        }
+                    },
                     {
                         "id": "settings.accounting.accounts_chart_templates",
                         "type": "entry",
