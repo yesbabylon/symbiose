@@ -29,6 +29,13 @@
             },
             {
                 "type": "field",
+                "value": "date",
+                "width": "10%",
+                "readonly": true,
+                "sortable": true
+            },
+            {
+                "type": "field",
                 "value": "product_id",
                 "label": "Product (Catalog)",
                 "width": "20%",

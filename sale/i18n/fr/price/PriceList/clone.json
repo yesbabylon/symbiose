@@ -1,0 +1,32 @@
+{
+    "name": "Duplication d'une liste de prix",
+    "description": "Dupliquer une liste de prix et les prix qui lui sont liés.",
+    "model": {
+        "id": {
+            "label": "Liste de prix",
+            "description": "Liste de prix à dupliquer.",
+            "help": ""
+        },
+        "name": {
+            "label": "Nom",
+            "description": "Nom de la nouvelle liste de prix.",
+            "help": ""
+        },
+        "date_from": {
+            "label": "À partir de",
+            "description": "Date de début de validité de la nouvelle liste de prix.",
+            "help": ""
+        },
+        "date_to": {
+            "label": "Jusqu'à",
+            "description": "Date de fin de validité de la nouvelle liste de prix.",
+            "help": ""
+        }
+    },
+    "error": {
+        "errors": {
+            "invalid_date_range": "La date de début doit précéder la date de fin.",
+            "unknown_price_list": "La liste de prix à dupliquer n'a pas été trouvée."
+        }
+    }
+}

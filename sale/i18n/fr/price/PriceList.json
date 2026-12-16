@@ -59,7 +59,13 @@
         "form.default": {
             "name": "Liste de prix",
             "description": "",
-            "layout": {}
+            "layout": {},
+            "actions": {
+                "action.clone": {
+                    "label": "Dupliquer",
+                    "description": "Dupliquer la liste de prix et ses prix."
+                }
+            }
         },
         "list.default": {
             "name": "Liste de Prix",

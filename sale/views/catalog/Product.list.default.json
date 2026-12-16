@@ -21,7 +21,8 @@
             {
                 "type": "field",
                 "value": "id",
-                "width": "0%"
+                "width": "10%",
+                "visible": false
             },
             {
                 "type": "field",
