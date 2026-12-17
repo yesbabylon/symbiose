@@ -53,7 +53,14 @@ class RoleGrant extends Model {
             $transitions = [];
             if(is_array($workflow)) {
                 foreach($workflow as $definition) {
-                    foreach($definition['transitions'] ?? [] as $transition => $descriptor) {
+                    if(!is_array($definition)) {
+                        continue;
+                    }
+                    $def_transitions = $definition['transitions'] ?? [];
+                    if(!is_array($def_transitions)) {
+                        continue;
+                    }
+                    foreach(array_keys($def_transitions) as $transition) {
                         $transitions[$transition] = true;
                     }
                 }
