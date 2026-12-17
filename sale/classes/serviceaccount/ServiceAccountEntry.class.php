@@ -494,9 +494,9 @@ class ServiceAccountEntry extends \equal\orm\Model {
             $hfd_halfday = (float) Setting::get_value('sale', 'default', 'coefficient.c_halfday', 1.0);
             $hfd_fullday = (float) Setting::get_value('sale', 'default', 'coefficient.c_fullday', 1.0);
             // time in minutes (convert to seconds)
-            $hfd_halfday_min = self::computeTimeFromString(Setting::get_value('sale', 'default', 'duration.d_halfday_min', '03:00')) * 60;
-            $hfd_halfday_max = self::computeTimeFromString(Setting::get_value('sale', 'default', 'duration.d_halfday_max', '05:00')) * 60;
-            $hfd_fullday_min = self::computeTimeFromString(Setting::get_value('sale', 'default', 'duration.d_fullday_min', '06:00')) * 60;
+            $hfd_halfday_min = self::computeTimeFromString(Setting::get_value('sale', 'default', 'duration.d_halfday_min', '03:00'));
+            $hfd_halfday_max = self::computeTimeFromString(Setting::get_value('sale', 'default', 'duration.d_halfday_max', '05:00'));
+            $hfd_fullday_min = self::computeTimeFromString(Setting::get_value('sale', 'default', 'duration.d_fullday_min', '06:00'));
             // time in hours (convert to seconds)
             $hfd_morning_stop = Setting::get_value('sale', 'default', 'time.t_morning_stop', 14) * 3600;
             $hfd_afternoon_start = Setting::get_value('sale', 'default', 'time.t_afternoon_start', 12) * 3600;
