@@ -1,16 +1,13 @@
 {
     "name": "Menu de gauche du suivi des prestations",
     "view": {
-        "dashboard": {
-            "label": "Tableau de bord"
-        },
         "time_entries": {
             "label": "Prestations"
         },
-        "time_entries.user": {
+        "time_entries.my_entries": {
             "label": "Mes prestations"
         },
-        "time_entries.month_overview": {
+        "time_entries.my_month_overview": {
             "label": "Mon mois"
         },
         "time_entries.all": {

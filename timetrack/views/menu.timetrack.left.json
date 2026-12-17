@@ -3,17 +3,6 @@
     "layout": {
         "items": [
             {
-                "id": "dashboard",
-                "type": "entry",
-                "label": "Dashboard",
-                "icon": "dashboard",
-                "description": "Timetrack dashboard.",
-                "context": {
-                    "entity": "timetrack\\TimeEntry",
-                    "view": "dashboard.default"
-                }
-            },
-            {
                 "id": "time_entries",
                 "type": "parent",
                 "label": "Services",
@@ -21,7 +10,7 @@
                 "description": "Time entries.",
                 "children": [
                     {
-                        "id": "time_entries.user",
+                        "id": "time_entries.my_entries",
                         "type": "entry",
                         "label": "My entries",
                         "icon": "person",
@@ -36,7 +25,7 @@
                         }
                     },
                     {
-                        "id": "time_entries.month_overview",
+                        "id": "time_entries.my_month_overview",
                         "type": "entry",
                         "label": "My month",
                         "icon": "hourglass_top",
@@ -46,7 +35,7 @@
                             "view": "list.default",
                             "limit": 500,
                             "domain": [
-                                ["status", "<>", "charged"],
+                                ["user_id", "=", "user.id"],
                                 ["date", ">=", "date.this.month.first()"],
                                 ["date", "<=", "date.this.month.last()"]
                             ]
