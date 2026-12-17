@@ -23,7 +23,7 @@
             "description": "Ticket will be submitted and marked as open.",
             "controller": "support_ticket-submit",
             "confirm": true,
-            "visible": ["status", "=", "draft"]
+            "visible": ["status", "=", "pending"]
         },
         {
             "id": "action.awaiting",
@@ -31,7 +31,7 @@
             "description": "Ticket will be marked as waiting for external dependency.",
             "controller": "support_ticket-await",
             "confirm": true,
-            "visible": ["status", "in", ["open", "pending"]]
+            "visible": ["status", "in", ["open", "in_progress"]]
         },
         {
             "id": "action.close",
@@ -39,7 +39,7 @@
             "description": "Ticket will be submitted and marked as open.",
             "controller": "support_ticket-close",
             "confirm": true,
-            "visible": ["status", "in", ["open","waiting", "pending"]]
+            "visible": ["status", "in", ["open","waiting", "in_progress"]]
         }
     ],
     "layout": {
@@ -82,7 +82,7 @@
                                                 "value": "assignee_id",
                                                 "width": "25%",
                                                 "widget": {
-                                                    "visible": ["status", "<>", "draft"]
+                                                    "visible": ["status", "<>", "pending"]
                                                 }
                                             },
                                             {
@@ -90,7 +90,7 @@
                                                 "value": "reference",
                                                 "width": "25%",
                                                 "widget": {
-                                                    "visible": ["status", "<>", "draft"]
+                                                    "visible": ["status", "<>", "pending"]
                                                 }
                                             }
                                         ]
@@ -117,7 +117,7 @@
                 ]
             },
             {
-                "visible": ["status", "=", "draft"],
+                "visible": ["status", "=", "pending"],
                 "sections": [
                     {
                         "id": "section.description",
@@ -132,7 +132,7 @@
                                                 "type": "field",
                                                 "value": "description",
                                                 "width": "100%",
-                                                "visible": ["status", "=", "draft"],
+                                                "visible": ["status", "=", "pending"],
                                                 "widget": {
                                                     "height": 500
                                                 }
@@ -166,7 +166,7 @@
                 ]
             },
             {
-                "visible": ["status", "<>", "draft"],
+                "visible": ["status", "<>", "pending"],
                 "sections": [
                     {
                         "id": "section.entries",

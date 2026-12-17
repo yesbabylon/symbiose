@@ -1,53 +1,53 @@
 {
-    "name": "Timetrack menu de gauche",
+    "name": "Menu de gauche du suivi des prestations",
     "view": {
         "dashboard": {
             "label": "Tableau de bord"
         },
         "time_entries": {
-            "label": "Saisies de temps"
+            "label": "Prestations"
         },
-        "time_entries.new": {
-            "label": "Nouvelle"
+        "time_entries.user": {
+            "label": "Mes prestations"
+        },
+        "time_entries.month_overview": {
+            "label": "Mon mois"
         },
         "time_entries.all": {
             "label": "Toutes"
         },
-        "time_entries.by_day_user": {
-            "label": "Par jour et utilisateur"
-        },
-        "time_entries.user": {
-            "label": "Mes entrées"
-        },
-        "time_entries.month_overview": {
-            "label": "Mois en cours"
+        "validation": {
+            "label": "Validation"
         },
         "time_entries.submitted": {
-            "label": "À approuver"
+            "label": "À valider"
+        },
+        "billing": {
+            "label": "Facturation"
         },
         "time_entries.approved": {
-            "label": "À prendre en charge"
+            "label": "À facturer"
         },
         "time_entries.charged": {
-            "label": "Prises en charge"
-        },
-        "time_entries.archived": {
-            "label": "Archivées"
+            "label": "Facturées"
         },
         "projects": {
             "label": "Projets"
         },
-        "projects.new": {
-            "label": "Nouveau"
-        },
         "projects.all": {
-            "label": "Tous"
+            "label": "Actifs"
         },
         "projects.archived": {
             "label": "Archivés"
         },
+        "reports": {
+            "label": "Rapports"
+        },
+        "time_entries.by_day_user": {
+            "label": "Par jour et collaborateur"
+        },
         "settings": {
-            "label": "Paramètres"
+            "label": "Configuration"
         },
         "settings.sale_model": {
             "label": "Modèles de vente"

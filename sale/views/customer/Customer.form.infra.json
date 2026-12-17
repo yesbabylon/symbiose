@@ -5,8 +5,8 @@
         "groups": ["infra.default.users"]
     },
     "extends": {
-        "entity": "identity\\Partner",
-        "view": "form.default"
+        "entity": "identity\\Contact",
+        "view": "form.create"
     },
     "layout": {
         "remove": [

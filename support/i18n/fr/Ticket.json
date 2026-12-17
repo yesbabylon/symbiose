@@ -37,11 +37,11 @@
         "status": {
             "label": "Statut",
             "description": "Statut du ticket.",
-            "help": "Étape de traitement du ticket : brouillon, ouvert, en cours, puis résolu.",
+            "help": "Étape de traitement du ticket : en attente, ouvert, en cours, puis résolu.",
             "selection": {
-                "draft": "Brouillon",
+                "pending": "En attente",
                 "open": "Ouvert",
-                "pending": "En cours",
+                "in_progress": "En cours",
                 "closed": "Résolu"
             }
         },

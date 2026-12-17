@@ -20,7 +20,7 @@
             "description": "Ticket will be submitted and marked as open.",
             "controller": "support_ticket-submit",
             "confirm": true,
-            "visible": [["state", "<>", "draft"], ["status", "=", "draft"]]
+            "visible": [["state", "<>", "draft"], ["status", "=", "pending"]]
         }
     ],
     "layout": {

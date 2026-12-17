@@ -3,6 +3,11 @@
     "plural": "Fournisseurs",
     "description": "",
     "model": {
+        "code": {
+            "label": "Code",
+            "description": "Code interne du fournisseur.",
+            "help": "Ce code est attribué automatiquement et ne peut pas être modifié."
+        },
         "name": {
             "label": "Nom",
             "description": "Nom complet du fournisseur (lié à l'identité).",
@@ -22,6 +27,20 @@
             "label": "Partenariat",
             "description": "Le partenariat est fixé à 'fournisseur'.",
             "help": ""
+        },
+        "status": {
+            "label": "Statut",
+            "description": "Statut de validation du fournisseur.",
+            "help": "Un fournisseur doit être validé avant de pouvoir être utilisé.",
+            "selection": {
+                "pending": "Brouillon",
+                "validated": "Validé"
+            }
+        },
+        "is_active": {
+            "label": "Actif",
+            "description": "Indique si le fournisseur validé peut être utilisé.",
+            "help": "Ce champ est activé automatiquement lors de la validation du fournisseur."
         },
         "rate_class_id": {
             "label": "Catégorie tarifaire",
@@ -48,13 +67,39 @@
         "form.default": {
             "name": "Fournisseur",
             "description": "Formulaire de base pour afficher un fournisseur (Partenaire).",
+            "actions": {
+                "action.validate": {
+                    "label": "Valider",
+                    "description": "Valider le fournisseur et créer son compte comptable."
+                }
+            },
             "layout": {}
         },
         "list.default": {
             "name": "Fournisseurs",
             "description": "Liste de base des fournisseurs existants.",
+            "actions": {
+                "header.selection.actions.validate": {
+                    "label": "Valider",
+                    "description": "Valider les fournisseurs sélectionnés et créer leurs comptes comptables."
+                }
+            },
             "layout": {}
         }
     },
-    "error": {}
+    "error": {
+        "errors": {
+            "invalid_status": "Seuls les fournisseurs en attente peuvent être validés.",
+            "missing_organization": "Une organisation est requise pour valider le fournisseur.",
+            "missing_control_account": "Le plan comptable de l'organisation doit contenir un compte collectif fournisseurs.",
+            "ambiguous_control_account": "Le plan comptable de l'organisation doit contenir un seul compte collectif fournisseurs.",
+            "multiple_accounting_accounts": "Le fournisseur est lié à plusieurs comptes comptables.",
+            "invalid_accounting_account": "Le compte comptable existant du fournisseur n'est pas compatible avec le plan comptable de l'organisation.",
+            "account_code_too_long": "Le code de compte fournisseur généré dépasse la longueur autorisée.",
+            "account_code_conflict": "Le code de compte fournisseur généré est déjà utilisé.",
+            "invalid_initial_state": "Un nouveau fournisseur doit être en attente et inactif.",
+            "pending_supplier_active": "Un fournisseur en attente ne peut pas être actif.",
+            "validated_without_account": "Un fournisseur validé doit être lié à un compte comptable unique."
+        }
+    }
 }

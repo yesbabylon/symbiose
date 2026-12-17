@@ -60,8 +60,6 @@ Facet.identity_id = Identity.id
 
 The concrete facet classes enforce a unique `identity_id`, so an `Identity` can have at most one facet of each type. A contextual relationship that can occur several times, such as a contact working for several organizations, should instead be represented by a separate relation entity.
 
-`identity\Partner` is one such relation entity in the current codebase: it links an `owner_identity_id` to a `partner_identity_id`. It does not extend `IdentityFacet`, is not part of `MAP_FIELDS_FACETS`, and retains its own legacy synchronization behavior. The generic rules on this page apply only to registered `IdentityFacet` classes unless a model explicitly implements an equivalent contract.
-
 ## Canonical and role-specific fields
 
 Only fields listed in `IdentityAbstract::COMMON_IDENTITY_FIELDS` participate in generic synchronization. The current list covers:

@@ -54,9 +54,9 @@ Lors de la réception d’une demande, une réponse sera donnée dans le délai 
 
 ### Statut
 
-Lorsqu'un ticket est à l'état "brouillon", l'utilisateur qui en est l'auteur a la possibilité de le mofifier.
+Lorsqu'un ticket est au statut « En attente », l'utilisateur qui en est l'auteur a la possibilité de le modifier.
 
-L'action "SOUMETTRE" permet de valider un ticket et de faire passer son état de "brouillon" à "ouvert".
+L'action « SOUMETTRE » permet de valider un ticket et de faire passer son statut d'« En attente » à « Ouvert ».
 
 Lorsqu'un ticket est ouvert, il est relayé aux personnes concernées afin d'être pris en charge.
 

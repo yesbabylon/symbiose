@@ -1,6 +1,6 @@
 {
-    "name": "Customer",
-    "description": "This form holds the fields for creating a new Customer.",
+    "name": "Employee",
+    "description": "This form holds the fields for creating a new Employee.",
     "access": {
         "groups": ["hr.default.users"]
     },
@@ -12,7 +12,7 @@
         }
     },
     "extends": {
-        "entity": "identity\\Partner",
+        "entity": "identity\\Contact",
         "view": "form.create"
     },
     "layout": {

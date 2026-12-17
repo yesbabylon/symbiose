@@ -1,14 +1,11 @@
 {
     "name": "Service Provider",
-    "description": "Form holding basic information about a provider (Partner).",
+    "description": "Form holding basic information about a service provider.",
     "extends": {
-        "entity": "identity\\Partner",
-        "view": "form.create"
+        "entity": "purchase\\supplier\\Supplier",
+        "view": "form.default"
     },
     "layout": {
-        "remove": [
-            "group.partner_info"
-        ],
         "update": {
             "section.identity_info": {
                 "after": [

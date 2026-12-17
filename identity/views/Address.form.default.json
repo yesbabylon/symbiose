@@ -1,6 +1,6 @@
 {
-    "name": "Partner",
-    "description": "Basic form for displaying a Partner",
+    "name": "Address",
+    "description": "Basic form for displaying an address",
     "access": {
         "groups": ["order.default.users"]
     },

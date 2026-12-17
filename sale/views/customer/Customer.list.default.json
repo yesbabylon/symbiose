@@ -21,14 +21,41 @@
                     "description": "Simplified form to ease creation."
                 }
             ]
+        },
+        "selection": {
+            "default": false,
+            "actions": [
+                {
+                    "id": "header.selection.actions.validate",
+                    "label": "Validate",
+                    "icon": "check_circle",
+                    "controller": "core_model_transition",
+                    "params": {
+                        "entity": "sale\\customer\\Customer",
+                        "transition": "validate"
+                    }
+                }
+            ]
         }
     },
     "layout": {
         "items": [
             {
                 "type": "field",
+                "value": "code",
+                "width": "10%",
+                "sortable": true
+            },
+            {
+                "type": "field",
                 "value": "name",
-                "width": "25%"
+                "width": "20%"
+            },
+            {
+                "type": "field",
+                "value": "status",
+                "width": "10%",
+                "sortable": true
             },
             {
                 "type": "field",

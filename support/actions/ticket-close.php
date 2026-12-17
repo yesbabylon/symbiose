@@ -12,7 +12,7 @@ use support\Ticket;
     'params'        => [
         'id' => [
             'type'          => 'integer',
-            'description'   => 'Identifier of the ticket to submit (must be \'draft\').',
+            'description'   => 'Identifier of the ticket to close (must be \'open\', \'in_progress\', or \'waiting\').',
             'required'      => true
         ]
     ],
@@ -39,7 +39,7 @@ if(!$ticket) {
     throw new Exception('unknown_ticket', EQ_ERROR_UNKNOWN);
 }
 
-if(!in_array($ticket['status'], ['open', 'pending', 'waiting'])) {
+if(!in_array($ticket['status'], ['open', 'in_progress', 'waiting'])) {
     throw new Exception('invalid_status', EQ_ERROR_INVALID_PARAM);
 }
 

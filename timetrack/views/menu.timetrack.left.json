@@ -15,8 +15,8 @@
             },
             {
                 "id": "time_entries",
-                "type": "entry",
-                "label": "Time entries",
+                "type": "parent",
+                "label": "Services",
                 "icon": "timer",
                 "description": "Time entries.",
                 "children": [
@@ -38,7 +38,7 @@
                     {
                         "id": "time_entries.month_overview",
                         "type": "entry",
-                        "label": "Month overview",
+                        "label": "My month",
                         "icon": "hourglass_top",
                         "description": "Not charged entries for current month.",
                         "context": {
@@ -53,9 +53,31 @@
                         }
                     },
                     {
+                        "id": "time_entries.all",
+                        "type": "entry",
+                        "label": "All",
+                        "icon": "list",
+                        "description": "All time entries.",
+                        "context": {
+                            "entity": "timetrack\\TimeEntry",
+                            "view": "list.default",
+                            "order": "created",
+                            "sort": "desc"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "validation",
+                "type": "parent",
+                "label": "Validation",
+                "icon": "task_alt",
+                "description": "Time entry validation.",
+                "children": [
+                    {
                         "id": "time_entries.submitted",
                         "type": "entry",
-                        "label": "To approve",
+                        "label": "To validate",
                         "icon": "task_alt",
                         "description": "Entries waiting to be validated.",
                         "context": {
@@ -65,11 +87,20 @@
                                 ["status", "=", "submitted"]
                             ]
                         }
-                    },
+                    }
+                ]
+            },
+            {
+                "id": "billing",
+                "type": "parent",
+                "label": "Billing",
+                "icon": "payments",
+                "description": "Time entry billing.",
+                "children": [
                     {
                         "id": "time_entries.approved",
                         "type": "entry",
-                        "label": "To charge",
+                        "label": "To invoice",
                         "icon": "payments",
                         "description": "Entries waiting to be invoiced.",
                         "context": {
@@ -83,84 +114,20 @@
                         }
                     },
                     {
-                        "id": "time_entries.advanced",
+                        "id": "time_entries.charged",
                         "type": "entry",
-                        "label": "Advanced",
-                        "icon": "tune",
-                        "description": "",
-                        "children": [
-                            {
-                                "id": "time_entries.all",
-                                "type": "entry",
-                                "label": "All",
-                                "icon": "list",
-                                "description": "All time entries",
-                                "context": {
-                                    "entity": "timetrack\\TimeEntry",
-                                    "view": "list.default",
-                                    "order": "created",
-                                    "sort": "desc"
-                                }
-                            },
-                            {
-                                "id": "time_entries.by_day_user",
-                                "type": "entry",
-                                "label": "By day and user",
-                                "icon": "view_day",
-                                "description": "Time entries grouped by day and performed user.",
-                                "context": {
-                                    "entity": "timetrack\\TimeEntry",
-                                    "view": "list.grouped",
-                                    "order": "date,user_id,time_start",
-                                    "sort": "desc",
-                                    "limit": 500,
-                                    "domain": [
-                                        ["date", ">=", "date.this.month.first()"],
-                                        ["date", "<=", "date.this.month.last()"]
-                                    ]
-                                }
-                            },
-                            {
-                                "id": "time_entries.charged",
-                                "type": "entry",
-                                "label": "Charged",
-                                "icon": "price_check",
-                                "description": "Entries for which a receivable has been generated.",
-                                "context": {
-                                    "entity": "timetrack\\TimeEntry",
-                                    "view": "list.default",
-                                    "order": "created",
-                                    "sort": "asc",
-                                    "domain": [
-                                        [
-                                            "status",
-                                            "=",
-                                            "charged"
-                                        ]
-                                    ]
-                                }
-                            },
-                            {
-                                "id": "time_entries.archived",
-                                "type": "entry",
-                                "label": "Archived",
-                                "icon": "inventory",
-                                "description": "Archived entries",
-                                "context": {
-                                    "entity": "timetrack\\TimeEntry",
-                                    "view": "list.default",
-                                    "order": "created",
-                                    "sort": "desc",
-                                    "domain": [
-                                        [
-                                            "state",
-                                            "=",
-                                            "archive"
-                                        ]
-                                    ]
-                                }
-                            }
-                        ]
+                        "label": "Invoiced",
+                        "icon": "price_check",
+                        "description": "Entries for which a receivable has been generated.",
+                        "context": {
+                            "entity": "timetrack\\TimeEntry",
+                            "view": "list.default",
+                            "order": "created",
+                            "sort": "asc",
+                            "domain": [
+                                ["status", "=", "charged"]
+                            ]
+                        }
                     }
                 ]
             },
@@ -169,14 +136,14 @@
                 "type": "parent",
                 "label": "Projects",
                 "icon": "dataset",
-                "description": "Projects",
+                "description": "Projects.",
                 "children": [
                     {
                         "id": "projects.all",
                         "type": "entry",
-                        "label": "All",
+                        "label": "Active",
                         "icon": "list",
-                        "description": "All projects",
+                        "description": "Active projects.",
                         "context": {
                             "entity": "timetrack\\Project",
                             "view": "list.default",
@@ -189,7 +156,7 @@
                         "type": "entry",
                         "label": "Archived",
                         "icon": "inventory",
-                        "description": "Archived projects",
+                        "description": "Archived projects.",
                         "context": {
                             "entity": "timetrack\\Project",
                             "view": "list.archived",
@@ -200,16 +167,43 @@
                 ]
             },
             {
+                "id": "reports",
+                "type": "parent",
+                "label": "Reports",
+                "icon": "assessment",
+                "description": "Timetrack reports.",
+                "children": [
+                    {
+                        "id": "time_entries.by_day_user",
+                        "type": "entry",
+                        "label": "By day and collaborator",
+                        "icon": "view_day",
+                        "description": "Time entries grouped by day and performed user.",
+                        "context": {
+                            "entity": "timetrack\\TimeEntry",
+                            "view": "list.grouped",
+                            "order": "date,user_id,time_start",
+                            "sort": "desc",
+                            "limit": 500,
+                            "domain": [
+                                ["date", ">=", "date.this.month.first()"],
+                                ["date", "<=", "date.this.month.last()"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
                 "id": "settings",
                 "type": "parent",
-                "label": "Settings",
+                "label": "Configuration",
                 "icon": "settings",
-                "description": "Timetrack settings.",
+                "description": "Timetrack configuration.",
                 "children": [
                     {
                         "id": "settings.sale_model",
                         "type": "entry",
-                        "label": "Sale Models",
+                        "label": "Sale models",
                         "icon": "calculate",
                         "context": {
                             "entity": "sale\\SaleModel",

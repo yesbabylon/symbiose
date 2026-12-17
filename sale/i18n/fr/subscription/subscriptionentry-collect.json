@@ -5,7 +5,7 @@
             "description": "Statut des entrées d'abonnement à afficher.",
             "selection": {
                 "all": "Tous",
-                "pending": "En cours",
+                "pending": "Brouillion",
                 "submitted": "A valider",
                 "approved": "Validé",
                 "charged": "Pris en charge"

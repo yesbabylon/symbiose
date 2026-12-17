@@ -3,6 +3,11 @@
     "plural": "Clients",
     "description": "",
     "model": {
+        "code": {
+            "label": "Code",
+            "description": "Code interne du client.",
+            "help": "Ce code est attribué automatiquement et ne peut pas être modifié."
+        },
         "name": {
             "label": "Nom",
             "description": "Nom complet du client (lié à l'identité).",
@@ -42,6 +47,20 @@
             "label": "Partenariat",
             "description": "Le partenariat est fixé à 'client'.",
             "help": ""
+        },
+        "status": {
+            "label": "Statut",
+            "description": "Statut de validation du client.",
+            "help": "Un client doit être validé avant de pouvoir être utilisé.",
+            "selection": {
+                "pending": "Brouillon",
+                "validated": "Validé"
+            }
+        },
+        "is_active": {
+            "label": "Actif",
+            "description": "Indique si le client validé peut être utilisé.",
+            "help": "Ce champ est activé automatiquement lors de la validation du client."
         },
         "rate_class_id": {
             "label": "Catégorie tarifaire",
@@ -114,8 +133,28 @@
         "list.default": {
             "name": "Clients",
             "description": "Liste de base des clients existants.",
+            "actions": {
+                "header.selection.actions.validate": {
+                    "label": "Valider",
+                    "description": "Valider les clients sélectionnés et créer leurs comptes comptables."
+                }
+            },
             "layout": {}
         }
     },
-    "error": {}
+    "error": {
+        "errors": {
+            "invalid_status": "Seuls les clients en attente peuvent être validés.",
+            "missing_organization": "Une organisation est requise pour valider le client.",
+            "missing_control_account": "Le plan comptable de l'organisation doit contenir un compte collectif clients.",
+            "ambiguous_control_account": "Le plan comptable de l'organisation doit contenir un seul compte collectif clients.",
+            "multiple_accounting_accounts": "Le client est lié à plusieurs comptes comptables.",
+            "invalid_accounting_account": "Le compte comptable existant du client n'est pas compatible avec le plan comptable de l'organisation.",
+            "account_code_too_long": "Le code de compte client généré dépasse la longueur autorisée.",
+            "account_code_conflict": "Le code de compte client généré est déjà utilisé.",
+            "invalid_initial_state": "Un nouveau client doit être en attente et inactif.",
+            "pending_customer_active": "Un client en attente ne peut pas être actif.",
+            "validated_without_account": "Un client validé doit être lié à un compte comptable unique."
+        }
+    }
 }

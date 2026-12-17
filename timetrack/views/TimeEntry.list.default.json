@@ -25,6 +25,19 @@
             }
         }
     },
+    "filters": [
+        {
+            "id": "filter.current_month",
+            "label": "Current Month",
+            "description": "Left to charge for current month.",
+            "domain": [
+                ["status", "<>", "charged"],
+                ["date", ">=", "date.this.month.first()"],
+                ["date", "<=", "date.this.month.last()"]
+            ],
+            "default": false
+        }
+    ],
     "header": {
         "selection": {
             "show_inline": ["action.transition.submit"],

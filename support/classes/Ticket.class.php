@@ -30,12 +30,12 @@ class Ticket extends Model {
             'status' => [
                 'type'              => 'string',
                 'selection'         => [
-                    'draft',
-                    'open',
                     'pending',
+                    'open',
+                    'in_progress',
                     'closed'
                 ],
-                'default'           => 'draft'
+                'default'           => 'pending'
             ],
 
             'type' => [
@@ -107,7 +107,7 @@ class Ticket extends Model {
         if($tickets > 0 && count($tickets)) {
             foreach($tickets as $tid => $ticket) {
                 // if ticket status just changed to 'open',
-                if(isset($values['status']) && $values['status'] == 'open' && $ticket['status'] == 'draft') {
+                if(isset($values['status']) && $values['status'] == 'open' && $ticket['status'] == 'pending') {
                     // create a first ticket entry by duplicating the description
                     $entry_id = $om->create(TicketEntry::getType(), [
                             'creator'       => $ticket['creator'],
@@ -126,7 +126,7 @@ class Ticket extends Model {
     }
 
     protected static function onupdateAssigneeId($om, $oids, $values, $lang) {
-        $om->update(self::getType(), $oids, ['status' => 'pending']);
+        $om->update(self::getType(), $oids, ['status' => 'in_progress']);
     }
 
     /**

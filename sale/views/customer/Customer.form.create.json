@@ -12,7 +12,7 @@
         }
     },
     "extends": {
-        "entity": "identity\\Partner",
+        "entity": "identity\\Contact",
         "view": "form.create"
     },
     "layout": {
@@ -82,13 +82,8 @@
                                         "items": [
                                             {
                                                 "type": "field",
-                                                "value": "is_internal",
-                                                "width": "100%"
-                                            },
-                                            {
-                                                "type": "field",
-                                                "label": "Owner Identity",
-                                                "value": "owner_identity_id",
+                                                "label": "Identity of Customer",
+                                                "value": "identity_id",
                                                 "width": "100%"
                                             }
                                         ]
@@ -98,15 +93,9 @@
                                         "items": [
                                             {
                                                 "type": "field",
-                                                "label": "Identity of Customer",
-                                                "value": "partner_identity_id",
-                                                "width": "50%"
-                                            },
-                                            {
-                                                "type": "field",
-                                                "label": "Partner Organization",
+                                                "label": "Organization",
                                                 "value": "organization_id",
-                                                "width": "50%"
+                                                "width": "100%"
                                             }
                                         ]
                                     }

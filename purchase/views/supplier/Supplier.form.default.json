@@ -1,17 +1,38 @@
 {
     "name": "Supplier",
     "description": "A supplier is a company from which the organisation buys goods and services.",
+    "actions": [
+        {
+            "id": "action.validate",
+            "label": "Validate",
+            "description": "Validate the supplier and create its accounting account.",
+            "controller": "core_model_transition",
+            "visible": ["status", "=", "pending"],
+            "params": {
+                "entity": "purchase\\supplier\\Supplier",
+                "transition": "validate",
+                "ids": []
+            }
+        }
+    ],
     "layout": {
         "groups": [
             {
+                "id": "group.supplier",
                 "sections": [
                     {
+                        "id": "section.identity_info",
                         "rows": [
                             {
                                 "columns": [
                                     {
                                         "width": "100%",
                                         "items": [
+                                            {
+                                                "type": "field",
+                                                "value": "code",
+                                                "width": "100%"
+                                            },
                                             {
                                                 "type": "field",
                                                 "value": "name",
@@ -216,6 +237,14 @@
                                                 "type": "field",
                                                 "value": "relationship",
                                                 "width": "100%"
+                                            },
+                                            {
+                                                "type": "field",
+                                                "value": "status",
+                                                "width": "100%",
+                                                "widget": {
+                                                    "readonly": true
+                                                }
                                             }
                                         ]
                                     }

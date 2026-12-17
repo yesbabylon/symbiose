@@ -105,7 +105,7 @@ $tests = [
 
     '0103' => [
         'description' => 'Keep Facet-specific fields isolated.',
-        'help'        => 'Updates the Customer-only flag_latepayer field, then verifies that the common email remains unchanged on the Customer, Identity and Supplier.',
+        'help'        => 'Updates the Customer-only annual_revenue_target field, then verifies that the common email remains unchanged on the Customer, Identity and Supplier.',
         'arrange'     => function() {
             $suffix = str_replace('.', '', uniqid('', true));
             $email = "canonical.{$suffix}@example.com";
@@ -129,16 +129,16 @@ $tests = [
             ];
         },
         'act'         => function($args) {
-            Customer::id($args['customer_id'])->update(['flag_latepayer' => true]);
+            Customer::id($args['customer_id'])->update(['annual_revenue_target' => 123.45]);
 
             return array_merge($args, [
                 'identity' => Identity::id($args['identity_id'])->read(['email'])->first(true),
-                'customer' => Customer::id($args['customer_id'])->read(['email', 'flag_latepayer'])->first(true),
+                'customer' => Customer::id($args['customer_id'])->read(['email', 'annual_revenue_target'])->first(true),
                 'supplier' => Supplier::id($args['supplier_id'])->read(['email'])->first(true)
             ]);
         },
         'assert'      => function($args) {
-            return $args['customer']['flag_latepayer'] === true
+            return $args['customer']['annual_revenue_target'] === 123.45
                 && $args['identity']['email'] === $args['expected_email']
                 && $args['customer']['email'] === $args['expected_email']
                 && $args['supplier']['email'] === $args['expected_email'];

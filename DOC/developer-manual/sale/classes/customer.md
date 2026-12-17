@@ -2,7 +2,7 @@
 
 ## Customer
 
-Customer extends identity\Partner class, some of its fields are duplicates of identity\Identity fields.
+Customer extends `identity\IdentityFacetAbstract`; some of its fields are synchronized projections of `identity\Identity` fields.
 Those fields can be modified either in Customer or Identity, the data is automaticaly kept up to date between the two tables.
 
 ### Properties
@@ -24,9 +24,6 @@ Those fields can be modified either in Customer or Identity, the data is automat
 | subscriptions_ids     | one2many | List subscriptions of the customers                                                              |          |
 | invoices_ids          | one2many | List invoices of the customers                                                                   |          |
 | customer_external_ref | string   | External reference for the customer, if any                                                      |          |
-| flag_latepayer        | boolean  | Mark the customer as bad payer                                                                   |          |
-| flag_damage           | boolean  | Mark the customer with a damage history                                                          |          |
-| flag_nuisance         | boolean  | Mark the customer with a disturbances history                                                    |          |
 | is_tour_operator      | boolean  | Mark the customer as a Tour Operator                                                             |          |
 
 ## Customer Nature
