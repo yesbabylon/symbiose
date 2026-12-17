@@ -502,7 +502,7 @@ class ServiceAccountEntry extends \equal\orm\Model {
             $hfd_afternoon_start = Setting::get_value('sale', 'default', 'time.t_afternoon_start', 12) * 3600;
             // specific days coefficients
             $day_saturday = (float) Setting::get_value('sale', 'default', 'coefficient.c_saturday', 1.0);
-            $day_sunday = (float) Setting::get_value('sale', 'defaults', 'coefficient.c_sunday', 1.0);
+            $day_sunday = (float) Setting::get_value('sale', 'default', 'coefficient.c_sunday', 1.0);
             $day_dayoff = (float) Setting::get_value('sale', 'default', 'coefficient.c_dayoff', 1.0);
 
             // keep track of the operations (will be stored in the `calculation_log` field)
