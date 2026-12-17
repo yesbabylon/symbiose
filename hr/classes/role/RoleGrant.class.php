@@ -47,12 +47,20 @@ class RoleGrant extends Model {
     public static function onchange($event, $values, $view): array {
         $result = [];
 
-        if(isset($event['class_name']) && class_exists($event['class_name'])) {
-            $workflow = $event['class_name']::getWorkflow();
+        $class_name = $event['class_name'] ?? null;
+        if(is_string($class_name) && class_exists($class_name) && is_subclass_of($class_name, Model::class)) {
+            $workflow = $class_name::getWorkflow();
             $transitions = [];
             if(is_array($workflow)) {
                 foreach($workflow as $definition) {
-                    foreach($definition['transitions'] ?? [] as $transition => $descriptor) {
+                    if(!is_array($definition)) {
+                        continue;
+                    }
+                    $def_transitions = $definition['transitions'] ?? [];
+                    if(!is_array($def_transitions)) {
+                        continue;
+                    }
+                    foreach(array_keys($def_transitions) as $transition) {
                         $transitions[$transition] = true;
                     }
                 }

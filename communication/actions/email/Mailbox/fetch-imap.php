@@ -113,6 +113,10 @@ try {
     // limit requests on main inbox
     $inbox = $client->getFolder('INBOX');
 
+    if($inbox === null) {
+        throw new Exception('imap_inbox_unavailable', EQ_ERROR_UNKNOWN);
+    }
+
     // limit query to messages received since last sync
     $messages = $inbox->query()->since($mailbox['date_last_sync'])->get();
     $messages_buffer = [];
