@@ -135,12 +135,6 @@
         "form.default": {
             "name": "Saisie du temps",
             "description": "Formulaire de modification par défaut d'une saisie de temps.",
-            "filters": {
-                "filter.current_month": {
-                    "label": "Current Month",
-                    "description": "Left to charge for current month."
-                }
-            },
             "layout": {
                 "section.details": {
                     "label": "Détails",
@@ -159,6 +153,12 @@
         "list.default": {
             "name": "Saisies de temps",
             "description": "Liste des saisies de temps.",
+            "filters": {
+                "filter.current_month": {
+                    "label": "Current Month",
+                    "description": "Left to charge for current month."
+                }
+            },
             "actions": {
                 "action.create-empty": {
                     "label": "Nouveau",
