@@ -155,8 +155,8 @@
             "description": "Liste des saisies de temps.",
             "filters": {
                 "filter.current_month": {
-                    "label": "Current Month",
-                    "description": "Left to charge for current month."
+                    "label": "Mois en cours",
+                    "description": "A facturer pour le mois en cours."
                 }
             },
             "actions": {
